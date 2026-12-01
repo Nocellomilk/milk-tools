@@ -1,1 +1,969 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knock de Noël｜Adventure Calendar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&amp;family=Kiwi+Maru:wght@400;500&amp;family=Marcellus+SC&amp;family=Sacramento&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#efede8;color:#373633;font-family:"Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.7}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #7386aa;outline-offset:3px}.settings{max-width:1050px;margin:22px auto 18px;padding:20px 25px;background:#fff;border:1px solid #d9d5cd;border-radius:10px}.settings h1{font-size:16px;margin:0 0 3px}.settings p{font-size:12px;margin:0 0 12px;color:#666}.palette-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.palette{padding:9px 8px 8px;text-align:left;background:#fff;border:1px solid #d9d5cd;border-radius:6px;color:#333;min-width:0}.palette[aria-pressed=true]{outline:2px solid #5d5850;outline-offset:1px;background:#f7f6f3}.palette b{display:block;font-size:12px;margin-bottom:6px}.swatches{display:flex;height:20px;border-radius:3px;overflow:hidden;border:1px solid #0001}.swatches i{flex:1}.controls{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;align-items:center}.controls label{display:flex;gap:8px;align-items:center;font-size:12px}.controls select{padding:6px 10px;color:#373633;border:1px solid #ccc8c0;border-radius:5px;background:#fff}.preview{--bg:#f6f3eb;--paper:#fffdf8;--main:#0b2348;--ink:#20324b;--accent:#ac9363;--line:#dcd3c0;--muted:#657083;--headertext:#fffdf5;--buttontext:#fff;max-width:1050px;margin:0 auto 30px;background:var(--bg);border:1px solid var(--line);color:var(--ink);min-height:650px;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;transition:background .15s,color .15s;overflow:hidden;box-shadow:0 6px 24px #302b2110}.masthead{background:var(--main);color:var(--headertext);text-align:center;padding:32px 22px 28px;position:relative;border-bottom:4px solid var(--accent)}.masthead:before,.masthead:after{content:"";position:absolute;inset:7px;border:1px solid var(--accent);opacity:.75;pointer-events:none}.masthead:after{inset:11px;opacity:.35}.ornament{font-family:Georgia,serif;color:var(--accent);font-size:17px;letter-spacing:.48em}.masthead h2{font-size:clamp(23px,4vw,34px);letter-spacing:.13em;font-weight:600;margin:4px 0 8px}.subtitle{font-size:12px;letter-spacing:.11em;margin:0}.main{max-width:900px;margin:auto;padding:25px 25px 30px}.status{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:15px 20px;border-radius:5px}.status small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em}.status b{font-size:17px;font-weight:600}.date{font-family:Georgia,"Yu Mincho",serif;font-size:15px;letter-spacing:.1em;color:var(--main);margin:0 0 9px}.status .mark{border-left:1px solid var(--line);padding-left:18px}.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:22px 0 19px}.tab{border:0;background:none;color:var(--muted);font-family:inherit;padding:9px 20px;flex:1;border-bottom:2px solid transparent;cursor:default}.tab.active{color:var(--main);font-weight:bold;border-bottom-color:var(--main)}.sectionhead{display:flex;align-items:center;gap:12px;margin:0 0 5px}.sectionhead:after{content:"";flex:1;height:1px;background:var(--line)}.sectionhead h3{margin:0;font-size:21px;letter-spacing:.11em}.intro{font-size:13px;color:var(--muted);margin:0 0 17px}.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.world{border:1px solid var(--wline);background:var(--wbg);color:var(--wink);border-radius:6px;overflow:hidden}.worldhead{background:var(--wmain);color:var(--wtext);padding:14px 17px;border-bottom:3px solid var(--waccent);display:flex;align-items:center;justify-content:space-between;gap:8px}.worldhead h4{margin:0;font-size:19px;font-weight:600;letter-spacing:.1em}.worldhead small{font:11px Georgia,serif;letter-spacing:.1em;opacity:.9}.worldbody{padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.place{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;min-width:0;aspect-ratio:1/1;background:var(--wpaper);border:1px solid var(--wline);border-radius:4px;width:100%;text-align:center;color:var(--wink);font-family:inherit}.place:hover{border-color:var(--wmain)}.place[aria-pressed=true]{outline:2px solid var(--wmain);outline-offset:-2px;background:var(--wbg)}.place span{display:block}.place b{font-size:clamp(12px,1.4vw,15px);font-weight:600;letter-spacing:.03em;overflow-wrap:anywhere}.place .number{font:normal clamp(22px,3vw,32px)/1.15 Georgia,serif;color:var(--wmain);letter-spacing:.04em}.action{margin-top:19px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line);background:var(--paper);border-radius:5px}.action small{color:var(--muted);display:block;font-size:11px}.action b{font-size:15px}.dispatch{background:var(--main);color:var(--headertext);border:1px solid var(--main);padding:10px 26px;border-radius:4px;font-family:inherit;letter-spacing:.1em;white-space:nowrap}.note{margin:10px 0 0;text-align:center;font-size:11px;color:var(--muted)}.footer{text-align:center;padding:15px;border-top:1px solid var(--line);font:11px Georgia,serif;color:var(--muted);letter-spacing:.16em}.preview-label{max-width:1050px;margin:0 auto 6px;font-size:11px;color:#777;letter-spacing:.08em}.notice{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:1.7em;text-align:center}
+@media(max-width:1080px){.settings,.preview,.preview-label{margin-left:12px;margin-right:12px}}@media(max-width:780px){.worlds{grid-template-columns:1fr;gap:12px}.worldbody{gap:10px}.place b{font-size:14px}}@media(max-width:620px){.settings{padding:14px;margin-top:10px}.palette-list{grid-template-columns:repeat(3,minmax(0,1fr))}.controls{gap:8px}.controls label{flex-wrap:wrap}.controls select{max-width:100%}.main{padding:16px 13px 22px}.masthead{padding:26px 12px 24px}.worlds{grid-template-columns:1fr;gap:12px}.status{padding:12px;gap:10px}.status .mark{padding-left:9px}.status b{font-size:14px}.tab{padding:8px 5px;font-size:12px}.action{padding:11px;gap:8px}.dispatch{padding:9px 14px;font-size:13px}.worldhead h4{font-size:17px}.worldbody{padding:9px;gap:6px}.place{padding:6px 3px;gap:4px}.place b{font-size:12px}}
 
+[hidden]{display:none!important} .preview{margin-top:22px}.tab{cursor:pointer}.place.done{opacity:.64}.place.running{outline:2px solid var(--wmain);outline-offset:-2px}.place .state-label{font-size:10px;color:var(--wink)}.place:disabled{cursor:default}.panel{padding:20px;border:1px solid var(--line);border-radius:5px;background:var(--paper);margin:16px 0}.panel h3{margin:0 0 12px;font-size:20px}.panel p{margin:8px 0}.register{max-width:520px;margin:0 auto}.field{display:block;margin:16px 0}.field span{display:block;font-size:13px;margin-bottom:4px}.field input,.field select{font:inherit;display:block;width:100%;padding:9px 12px;color:var(--ink);border:1px solid var(--line);border-radius:4px;background:#fff}.buttonline{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.secondary{background:var(--paper);color:var(--main);border:1px solid var(--line);padding:9px 16px;border-radius:4px;font-family:inherit}.dispatch:disabled{opacity:.5;cursor:default}.savebar{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:22px}.savebar button{font-size:12px;padding:7px 12px}.progress{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--progress,var(--main));width:0%;transition:width .2s}.scene-line{font-size:14px;color:var(--muted);min-height:1.7em}.running-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.running-top b{font-size:17px}.remaining{font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-size:20px}.records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.record{padding:15px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow-wrap:anywhere}.record small{color:var(--muted);font-size:11px}.record h4{font-size:16px;margin:5px 0}.record p{font-size:13px;margin:5px 0}.result-group{margin:16px 0}.result-group h4{margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}.result-group .record{margin:7px 0}.dialog{width:min(500px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper);padding:24px;font-family:inherit}.dialog::backdrop{background:#101a25a0}.dialog h3{font-size:21px;margin:0 0 12px}.dialog p{white-space:pre-wrap}.dialog .buttonline{margin-top:20px}.trial{font-size:12px;color:var(--muted);text-align:center;margin:0 0 17px}.error{color:#a43232;font-size:12px;white-space:pre-wrap}.status b{overflow-wrap:anywhere}.status>div{min-width:0;max-width:100%}.place.done .number{opacity:.6}.place:focus-visible{outline:2px solid var(--wmain);outline-offset:2px}@media(max-width:620px){.preview{margin-top:12px}.panel{padding:15px}.records{grid-template-columns:1fr}.dialog{padding:18px}.status b{overflow-wrap:anywhere}}
+.masthead{padding:27px 15px 23px;min-height:188px;display:flex;flex-direction:column;align-items:center;justify-content:center}.ornament{font:14px/1.3 Georgia,serif;letter-spacing:.48em;color:var(--headertext);opacity:.8;margin-bottom:7px}.series{font:400 13px/1.4 var(--series-font),Georgia,serif;letter-spacing:.19em;text-transform:uppercase;margin:0 0 6px}.masthead h2.logo{font-family:Sacramento,Georgia,serif;font-weight:400;font-size:clamp(36px,8vw,72px);line-height:1.35;letter-spacing:0;margin:0;white-space:nowrap;max-width:100%;padding:0 3px}.reading{font:11px/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.15em;opacity:.88;margin-top:4px}
+:root{--series-font:"Marcellus SC"}body{background:#efede8}.preview{margin-top:22px;--pink:#F0CABF}.preview[data-mode="sword"] .tab.active{background:linear-gradient(transparent 83%,var(--pink) 83%)}.worldhead{min-height:58px}.worldhead small{white-space:nowrap}.worldbody .place b{word-break:normal}.world-info{padding:0 12px 12px;font-size:12px}.world-info p{margin:0 0 7px}.world-info details{border-top:1px solid var(--wline);padding-top:8px}.world-info summary{cursor:pointer;font-weight:600}.world-info details p{margin:8px 0;line-height:1.85}.register .intro{white-space:pre-line}.help{font-size:13px;margin:18px 0 6px;border-top:1px solid var(--line);padding-top:10px}.help summary{cursor:pointer;font-weight:600}.help p{margin:8px 0}.dialog .buttonline{justify-content:flex-end}.place .state-label{line-height:1.2}.place .number{font-size:clamp(22px,3vw,32px)}@media(max-width:620px){.masthead{min-height:162px;padding:22px 12px 19px}.masthead h2.logo{font-size:clamp(34px,9vw,60px)}.series{font-size:12px}.worldhead small{font-size:10px}.main{padding:16px 13px 22px}.place b{font-size:12px}}
+
+/* ===== Cute Christmas redesign (colors kept, layout/type only) ===== */
+.preview{--round:"Kiwi Maru","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif;--soft:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-family:var(--soft);font-weight:500;line-height:1.8;border-radius:30px;border:2px solid var(--line);box-shadow:0 10px 30px color-mix(in srgb,var(--main) 18%,transparent);background-color:var(--bg);background-image:radial-gradient(circle at 20px 20px,color-mix(in srgb,var(--accent) 14%,transparent) 2px,transparent 2.5px),radial-gradient(circle at 60px 56px,color-mix(in srgb,var(--main) 8%,transparent) 1.6px,transparent 2px);background-size:80px 80px}
+.preview h3,.preview h4,.dispatch,.secondary,.tab,.reading,.record h4{font-family:var(--round)}
+.preview input,.preview select{font-family:var(--soft)}
+/* header */
+.masthead{overflow:hidden;border-bottom:0;padding:30px 18px 26px;min-height:196px;background-image:radial-gradient(circle at 12% 30%,#fff2 0 3px,transparent 3.5px),radial-gradient(circle at 84% 20%,#fff2 0 2.5px,transparent 3px),radial-gradient(circle at 70% 78%,#fff2 0 3px,transparent 3.5px),radial-gradient(circle at 25% 85%,#fff2 0 2px,transparent 2.5px),radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--headertext) 14%,transparent),transparent 65%)}
+.masthead:before{inset:10px;border:2px dashed color-mix(in srgb,var(--headertext) 38%,transparent);border-radius:22px;opacity:1}
+.masthead:after{display:none}
+.snow{position:absolute;color:var(--headertext);opacity:.5;pointer-events:none;line-height:1;font-family:var(--soft)}
+.s1{top:20%;left:7%;font-size:22px}.s2{top:16%;left:20%;font-size:12px;color:var(--accent);opacity:.95}.s3{bottom:22%;left:14%;font-size:15px}.s4{top:24%;right:18%;font-size:13px;color:var(--accent);opacity:.95}.s5{top:14%;right:7%;font-size:24px}.s6{bottom:20%;right:12%;font-size:16px}
+.ornament{font:14px/1.3 var(--soft);letter-spacing:.5em;color:var(--headertext);opacity:.9}
+.ornament{padding-left:.5em}
+.series{font:400 13px/1.4 var(--series-font),Georgia,serif;letter-spacing:.2em}
+.masthead h2.logo{text-shadow:0 3px 0 color-mix(in srgb,var(--accent) 75%,transparent),0 0 18px color-mix(in srgb,var(--headertext) 25%,transparent);transform:rotate(-2deg);margin:2px 0 4px}
+.reading{font-size:12px;letter-spacing:.3em;padding:2px 14px;border-radius:999px;background:color-mix(in srgb,var(--headertext) 14%,transparent);opacity:1}
+.candy{height:12px;background:repeating-linear-gradient(-45deg,var(--accent) 0 10px,var(--paper) 10px 20px);border-bottom:2px solid color-mix(in srgb,var(--main) 25%,transparent)}
+/* body */
+.main{padding:24px 24px 30px}
+.date{display:flex;justify-content:center;align-items:center;gap:12px;font:400 17px/1.4 "Marcellus SC",Georgia,serif;letter-spacing:.22em;color:var(--main);margin:0 0 14px}
+.date:before,.date:after{content:"✦";font:12px var(--soft);color:var(--accent);letter-spacing:0}
+.trial{display:table;margin:0 auto 18px;padding:2px 16px;border-radius:999px;background:var(--paper);border:1px dashed var(--accent);color:var(--muted)}
+.status{border-radius:22px;border:2px dashed var(--line);padding:14px 22px;box-shadow:0 4px 0 color-mix(in srgb,var(--line) 70%,transparent);gap:14px}
+.status .mark{border-left:2px dotted var(--accent);padding-left:18px}
+.status small{font-size:11px;letter-spacing:.1em}
+.status b{font-family:var(--round);font-weight:500;color:var(--main)}
+.tabs{gap:8px;border-bottom:0;margin:22px 0 20px;padding:5px;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:999px}
+.tab{border:0;border-radius:999px;padding:9px 12px;font-size:14px;letter-spacing:.12em;transition:background .15s,color .15s,transform .15s}
+.tab:hover{color:var(--main);background:var(--paper)}
+.tab.active,.preview[data-mode="sword"] .tab.active{background:var(--main);color:var(--headertext);box-shadow:0 3px 0 var(--accent);font-weight:500}
+.tab.active:before{content:"❄︎ ";font-size:.85em}
+.sectionhead{gap:12px;margin-bottom:6px}
+.sectionhead:before{content:"✦";color:var(--accent);font-size:15px}
+.sectionhead:after{height:0;background:none;border-top:3px dotted var(--accent);opacity:.55}
+.sectionhead h3{font-size:21px;font-weight:500;letter-spacing:.1em;color:var(--main)}
+.intro,.note{color:var(--muted)}
+.intro{line-height:1.85}
+/* world cards */
+.worlds{gap:20px}
+.world{border-radius:26px;border:2px solid var(--wline);box-shadow:0 5px 0 var(--wline),0 10px 20px color-mix(in srgb,var(--wmain) 12%,transparent);background:var(--wbg)}
+.worldhead{position:relative;min-height:64px;padding:14px 20px;border-bottom:0;background-image:radial-gradient(circle at 18px 12px,color-mix(in srgb,var(--wtext) 28%,transparent) 2px,transparent 2.5px),radial-gradient(circle at 70% 70%,color-mix(in srgb,var(--wtext) 18%,transparent) 2px,transparent 2.5px);background-size:44px 36px}
+.worldhead:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:radial-gradient(circle at 10px 0,var(--wmain) 9px,transparent 9.5px) 0 0/20px 10px repeat-x}
+.worldhead h4{font-weight:500;font-size:20px;letter-spacing:.1em}
+.worldhead h4:before{content:"❄︎ ";font-size:.8em;color:var(--waccent)}
+.worldhead small{font:400 11px "Marcellus SC",Georgia,serif;letter-spacing:.14em;padding:2px 10px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--wtext) 65%,transparent)}
+.worldbody{padding:22px 14px 14px;gap:10px}
+/* 探索地点ボタン：長谷部版の小窓デザイン */
+.place{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:10px 6px;
+  min-width:0;
+  aspect-ratio:1/1;
+  background:var(--wpaper);
+  border:1px solid var(--wline);
+  border-radius:10px;
+  width:100%;
+  text-align:center;
+  color:var(--wink);
+  font-family:inherit;
+  position:relative;
+  box-shadow:0 2px 5px rgba(0,0,0,.03);
+}
+/* カレンダー扉の内側ステッチ枠 */
+.place:before{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px dashed color-mix(in srgb, var(--wline) 85%, var(--wmain));
+  border-radius:7px;
+  pointer-events:none;
+  transition:border-color .18s ease;
+}
+.place:hover:not(:disabled){
+  border-color:var(--wmain);
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(0,0,0,.08);
+}
+.place:hover:not(:disabled):before{
+  border-color:var(--waccent);
+}
+.place[aria-pressed=true]{
+  outline:2px solid var(--wmain);
+  outline-offset:-2px;
+  background:var(--wbg);
+}
+.place span{display:block;position:relative;z-index:1}
+.place b{
+  font-size:clamp(12px,1.35vw,14px);
+  font-weight:500;
+  font-family:var(--round);
+  letter-spacing:.03em;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.35;
+  position:relative;
+  z-index:1;
+}
+.place .number{
+  font:italic 600 clamp(24px,3.1vw,34px)/1.05 "Cormorant Garamond",Georgia,serif;
+  color:var(--wmain);
+  letter-spacing:.03em;
+}
+.place .state-label{
+  font-size:10px;
+  line-height:1.2;
+  color:var(--wink);
+  background:color-mix(in srgb, var(--wbg) 85%, var(--waccent));
+  padding:2px 7px;
+  border-radius:999px;
+  margin-top:1px;
+}
+.place.done{
+  opacity:.72;
+  background:color-mix(in srgb, var(--wpaper) 65%, var(--wbg));
+}
+.place.done:after{
+  content:"✦";
+  position:absolute;
+  top:6px;
+  right:8px;
+  font-size:11px;
+  color:var(--waccent);
+}
+.place.done .number{opacity:.65}
+.place.running{
+  outline:2px solid var(--wmain);
+  outline-offset:-2px;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--waccent) 35%, transparent);
+}
+.place:disabled{cursor:default}
+.place:focus-visible{outline:2px solid var(--wmain);outline-offset:2px}
+.world-info{padding:2px 16px 16px;font-size:12.5px;line-height:1.85}
+.world-info>p{padding:9px 13px;margin:0 0 10px;border-radius:14px;background:var(--wpaper);border:1px dashed var(--wline)}
+.world-info details{border-top:0;padding:0}
+.world-info summary{padding:6px 13px;border-radius:999px;background:var(--wpaper);border:1px solid var(--wline);list-style:none;display:inline-block;font-family:var(--round);font-weight:500}
+.world-info summary::-webkit-details-marker{display:none}
+.world-info summary:before{content:"✦ ";color:var(--waccent)}
+.world-info details[open] summary{background:var(--wmain);color:var(--wtext);border-color:var(--wmain)}
+.world-info details p{padding-left:4px}
+/* panels, buttons */
+.panel{border-radius:24px;border:2px dashed var(--line);box-shadow:0 4px 0 color-mix(in srgb,var(--line) 60%,transparent);padding:22px}
+.panel h3{font-weight:500;color:var(--main)}
+.register h3:before{content:"✦ ";color:var(--accent);font-size:.8em}
+.field span{font-weight:700;color:var(--main);font-size:13px}
+.field input,.field select{border-radius:14px;border:2px solid var(--line);padding:10px 14px;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus{border-color:var(--main);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 28%,transparent)}
+.dispatch{border-radius:999px;padding:11px 28px;border:2px solid var(--main);box-shadow:0 4px 0 var(--accent);letter-spacing:.12em;transition:transform .12s,box-shadow .12s}
+.dispatch:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 var(--accent)}
+.dispatch:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--accent)}
+.dispatch:disabled{box-shadow:none}
+.secondary{border-radius:999px;border:2px solid var(--line);padding:8px 18px;color:var(--main);transition:border-color .15s,background .15s}
+.secondary:hover{border-color:var(--main);background:var(--bg)}
+.savebar{margin-top:26px}
+.savebar button{font-size:12.5px}
+.notice{font-weight:500}
+.footer{border-top:0;padding:18px 15px 22px;font:400 11px "Marcellus SC",Georgia,serif;letter-spacing:.3em;background:repeating-linear-gradient(90deg,transparent 0 8px,color-mix(in srgb,var(--accent) 45%,transparent) 8px 10px,transparent 10px 20px) top/100% 3px no-repeat}
+.footer:before,.footer:after{content:"❄︎";margin:0 12px;color:var(--accent);font-family:var(--soft);letter-spacing:0}
+.action{border-radius:20px}
+.help{border-top:2px dotted var(--line);font-size:13px}
+.help summary{font-family:var(--round);font-weight:500;color:var(--main)}
+/* progress: candy cane */
+.progress{height:16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);padding:1px}
+.progress>div{border-radius:999px;background:repeating-linear-gradient(-45deg,var(--progress,var(--main)) 0 9px,color-mix(in srgb,var(--progress,var(--main)) 55%,#fff) 9px 18px);background-size:25.5px 100%;animation:candy 1.2s linear infinite}
+@keyframes candy{to{background-position:25.5px 0}}
+.running-top b{font-family:var(--round);font-weight:500;color:var(--main)}
+.remaining{font:400 21px "Marcellus SC",Georgia,serif;letter-spacing:.08em;color:var(--main)}
+.scene-line{font-weight:500}
+/* records */
+.records{gap:14px}
+.record{position:relative;border-radius:18px;border:2px dashed var(--line);padding:16px 16px 14px 18px;box-shadow:0 3px 0 color-mix(in srgb,var(--line) 60%,transparent)}
+.record h4{font-weight:500;color:var(--main);font-size:16px}
+.record h4:before{content:"✦ ";color:var(--accent);font-size:.8em}
+.record small{display:inline-block;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--line) 55%,transparent)}
+.result-group h4{font-weight:500;border-bottom:3px dotted var(--accent);color:var(--main)}
+/* dialogs */
+.dialog{border-radius:28px;border:2px solid var(--line);padding:34px 26px 24px;background:repeating-linear-gradient(-45deg,var(--accent) 0 9px,var(--paper) 9px 18px) top/100% 10px no-repeat,var(--paper);box-shadow:0 14px 40px #0004;line-height:1.85}
+.dialog h3{font-weight:500;color:var(--main);font-size:21px}
+.dialog h3:before{content:"❄︎ ";color:var(--accent);font-size:.8em}
+.dialog::backdrop{background:#0f1a22b0;backdrop-filter:blur(2px)}
+@media(max-width:620px){.preview{border-radius:22px}.masthead{padding:24px 12px 20px;min-height:170px}.masthead:before{inset:7px;border-radius:16px}.s1{left:4%}.s5{right:4%}.main{padding:16px 12px 22px}.status{padding:12px 14px}.status .mark{padding-left:10px}.tabs{margin:18px 0 16px}.tab{font-size:13px;letter-spacing:.06em;padding:8px 4px}.tab.active:before{display:none}.worlds{gap:16px}.worldbody{padding:20px 9px 10px;gap:7px}.place{padding:6px 4px;gap:3px}.place b{font-size:12px}.world-info{padding:2px 10px 14px}.sectionhead h3{font-size:19px}.panel{padding:16px}.dialog{padding:30px 18px 18px}}
+@media(prefers-reduced-motion:reduce){.progress>div{animation:none}.place,.dispatch,.tab{transition:none}.place:hover,.dispatch:hover:not(:disabled){transform:none}}
+
+/* v4: A–F design adjustments */
+/* A */
+.preview{border-radius:16px;background-image:none;box-shadow:0 4px 16px rgba(48,43,33,.055);--head-frame:#F0CABF;--stripe-light:#F0CABF}
+.preview[data-mode="academy"]{--head-frame:#CBC593;--stripe-light:#FAF7EF}
+.masthead:before,.masthead:after{content:"";display:block;inset:9px;border:1px solid var(--head-frame);border-radius:10px;opacity:.85;pointer-events:none}
+.masthead:after{inset:14px;border-style:dashed;border-radius:7px;opacity:.65}
+.masthead h2.logo{transform:none}
+@media(min-width:621px){.reading{background:none}}
+/* B: registration controls only */
+.panel{border-radius:14px}
+.field input,.field select{border-radius:0}
+.register .buttonline{gap:12px;align-items:stretch}
+.register .buttonline>button{flex:1 1 150px;min-height:44px;padding:10px 18px;border:0;font-size:14px;font-weight:500;line-height:1.6;letter-spacing:.08em}
+.register .buttonline>.secondary{background:color-mix(in srgb,var(--line) 33%,var(--paper));box-shadow:0 4px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.register .buttonline>.secondary:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.register .buttonline>.secondary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.help{border-top:1px solid var(--line)}
+/* C: status and consistent star typography */
+.date:before,.date:after{font:500 15px/1.2 var(--soft);letter-spacing:0}
+.status{border-radius:14px;box-shadow:none;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr);align-items:center;gap:0}
+.status>div{min-width:0}
+.status .mark{padding-left:18px}
+.status>div:first-child{padding-right:12px}
+.tab.active:before{content:none;display:none}
+/* D */
+.world{border-radius:16px;box-shadow:none}
+.worldhead{background-image:none}
+.worldhead small{display:none}
+.place .number{font-weight:700}
+.place:hover:not(:disabled):before{border-color:var(--wmain)}
+.place.done:after{font:500 15px/1.2 var(--soft)}
+.world-info>p{padding:0;margin:0 0 10px;border:0;border-radius:0;background:none}
+/* E */
+#activePanel{box-shadow:none}
+.progress>div{background-image:repeating-linear-gradient(-45deg,var(--accent) 0 9px,var(--stripe-light) 9px 18px)}
+.dialog{border-radius:16px}
+.record{border-radius:14px;box-shadow:none}
+.result-group h4{border-bottom:0;padding-bottom:0}
+/* F */
+.footer{border-top:1px solid var(--line);background:none;font-size:13px}
+.footer:before,.footer:after{font-size:13px}
+@media(max-width:620px){
+ .preview{border-radius:16px}
+ .masthead:before{inset:7px;border-radius:9px}
+ .masthead:after{inset:12px;border-radius:6px}
+ .status{padding:12px 14px;gap:0}
+ .status .mark{padding-left:10px}
+ .status>div:first-child{padding-right:8px}
+ .footer{letter-spacing:.2em}
+ .footer:before,.footer:after{margin:0 8px}
+}
+@media(prefers-reduced-motion:reduce){.register .buttonline>.secondary{transition:none}.register .buttonline>.secondary:hover,.register .buttonline>.secondary:active{transform:none}}
+
+/* v5: readability and result sharing */
+#entryIntro{font-size:15px;line-height:1.9;white-space:pre-line;margin:12px 0 20px}
+.help-content{margin-top:12px;line-height:1.85;font-size:14px}
+.help-content h4{font-family:var(--round);font-size:14px;color:var(--main);margin:16px 0 4px;font-weight:500}
+.help-content ul{padding-left:1.5em;margin:4px 0 12px}
+.help-content li+li{margin-top:5px}
+.remaining.complete{font-family:var(--round);font-weight:500;letter-spacing:.06em}
+.progress>div{background-image:repeating-linear-gradient(-45deg,var(--accent) 0 9px,var(--paper) 9px 18px)}
+</style></head><body><div class="preview" id="preview">
+<header class="masthead"><span class="snow s1" aria-hidden="true">❄︎</span><span class="snow s3" aria-hidden="true">❄︎</span><span class="snow s5" aria-hidden="true">❄︎</span><span class="snow s6" aria-hidden="true">❄︎</span><div class="ornament" aria-hidden="true">❄︎</div><div class="series">Adventure Calendar</div><h2 class="logo">Knock de Noël</h2><div class="reading">ノック・ド・ノエル</div></header><div class="candy" aria-hidden="true"></div>
+<main class="main">
+<div class="date" id="currentDate"></div>
+<section id="entry" class="panel register"><h3>情報登録</h3><p class="intro" id="entryIntro"></p><form id="registration"><label class="field"><span id="nameLabel">刀剣男士名（必須）</span><input id="name" required maxlength="80" autocomplete="off"></label><label id="ownerField" class="field"><span>審神者名（任意）</span><input id="owner" maxlength="80" autocomplete="off"></label><label id="classField" class="field" hidden><span>所属クラス（必須）</span><select id="classSelect"><option value="">選択してください</option><option>RED</option><option>GREEN</option><option>BLUE</option><option>CYAN</option><option>MAGENTA</option><option>YELLOW</option><option>BLACK</option></select></label><div class="buttonline"><button class="dispatch" type="submit">探索を始める</button><button class="secondary" id="entryLoad" type="button">データ読み込み</button></div><p class="intro">セーブデータは手動でJSONファイルに保存します。</p><p class="error" id="entryError" role="alert"></p></form><details class="help"><summary>遊び方・データ保存について</summary><div class="help-content"><h4>探索について</h4><ul><li>刀剣男士を一人登録し、好きな探索地点を選んで出発してください。</li><li>一度に探索できるのは一地点のみで、各地点への訪問は一度きりです。</li><li>初回の探索は30分、2回目以降の探索は12時間かかります。画面を閉じている間も時間は経過します。</li></ul><h4>アイテム・思い出・異界の記録</h4><ul><li>帰還後に探索結果を確認すると、アイテムと思い出がそれぞれ1～2種類記録され、次の探索に出発できます。</li><li>同じ異界を探索するごとに、その異界についての記録が少しずつ明らかになります。</li></ul><h4>データ保存について</h4><ul><li>オートセーブはありません。</li><li>探索開始後・結果確認後には「データ保存」からJSONファイルを保存してください。</li><li>再開時は「データ読み込み」から読み込んでください。</li><li>別の刀剣男士で遊ぶ場合は、別々のファイルで管理できます。</li><li>保存したデータは今後の探索先の追加後も使用できます。</li></ul></div></details></section>
+<section id="game" hidden>
+<div class="status"><div><small>探索者</small><b id="explorer"></b><small id="extraName"></small></div><div class="mark"><small>現在の状況</small><b id="statusText">探索可能</b></div><div class="mark"><small>探索済み</small><b id="count">0 地点</b></div></div>
+<div class="panel" id="activePanel" hidden><div class="running-top"><b id="activeName"></b><span class="remaining" id="remaining"></span></div><div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div><p class="scene-line" id="scene" aria-live="off"></p><button id="showResult" class="dispatch" hidden>探索結果を確認する</button><p class="intro" id="activeHint">画面を閉じる前にデータを保存してください。</p></div>
+<nav class="tabs" aria-label="画面切り替え"><button class="tab active" data-tab="explore" aria-pressed="true">探索</button><button class="tab" data-tab="items" aria-pressed="false">アイテム</button><button class="tab" data-tab="memories" aria-pressed="false">思い出</button></nav>
+<section id="explore"><div class="sectionhead"><h3>探索先を選ぶ</h3></div><p class="intro"><span id="durationText">行き先をひとつ選んでください。初回の探索は30分、2回目以降は12時間です。</span></p><div class="worlds" id="worlds"></div><p class="note">各探索地点を訪問できるのは一度きりです。</p></section>
+<section id="items" hidden><div class="sectionhead"><h3>アイテム</h3></div><p class="intro">探索で持ち帰ったアイテムの記録。</p><div class="records" id="itemList"></div></section>
+<section id="memories" hidden><div class="sectionhead"><h3>思い出</h3></div><p class="intro">探索で出会った出来事の記録。</p><div class="records" id="memoryList"></div></section>
+<div class="savebar"><button class="secondary" id="save">データ保存</button><button class="secondary" id="load">データ読み込み</button><button class="secondary" id="newGame">登録画面へ</button></div><p class="notice" id="notice" role="status"></p><p class="note">オートセーブはありません。探索開始後・結果確認後はデータを保存してください。</p><details class="help"><summary>遊び方・データ保存について</summary><div class="help-content"><h4>探索について</h4><ul><li>刀剣男士を一人登録し、好きな探索地点を選んで出発してください。</li><li>一度に探索できるのは一地点のみで、各地点への訪問は一度きりです。</li><li id="gameHelpDuration">初回の探索は30分、2回目以降の探索は12時間かかります。画面を閉じている間も時間は経過します。</li></ul><h4>アイテム・思い出・異界の記録</h4><ul><li>帰還後に探索結果を確認すると、アイテムと思い出がそれぞれ1～2種類記録され、次の探索に出発できます。</li><li>同じ異界を探索するごとに、その異界についての記録が少しずつ明らかになります。</li></ul><h4>データ保存について</h4><ul><li>オートセーブはありません。</li><li>探索開始後・結果確認後には「データ保存」からJSONファイルを保存してください。</li><li>再開時は「データ読み込み」から読み込んでください。</li><li>別の刀剣男士で遊ぶ場合は、別々のファイルで管理できます。</li><li>保存したデータは今後の探索先の追加後も使用できます。</li></ul></div></details></section>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<dialog class="dialog" id="detail"><h3 id="detailTitle"></h3><p id="detailDesc"></p><p class="intro" id="detailStatus"></p><div class="buttonline"><button class="dispatch" id="dispatch">探索を開始する</button><button class="secondary" id="closeDetail">戻る</button></div></dialog>
+<dialog class="dialog" id="report"><h3 id="reportTitle">探索帰還報告</h3><p id="reportSummary"></p><div class="result-group"><h4>アイテム</h4><div id="reportItems"></div></div><div class="result-group"><h4>思い出</h4><div id="reportMemories"></div></div><div class="buttonline"><button class="secondary" type="button" id="shareResult">探索結果をシェア</button><button class="dispatch" id="acceptResult">確認する</button></div></dialog>
+</main><footer class="footer">ADVENTURE CALENDAR</footer></div><script>
+// 公開後は異界・地点・報酬IDを変更せず、新規データを追加してください。
+const FIXED_MODE='sword';
+// 固定公開URL
+const SHARE_PUBLIC_URL={sword:'https://milk-tools.com/games/christmas/',academy:'https://milk-tools.com/mulberry/christmas/'};
+const DURATION_MS=12*60*60*1000;
+const FIRST_DURATION_MS=30*60*1000;
+const FIRST_NOTICE={sword:'初回は試験的な探索のため、30分で帰還します。',academy:'初回は異界渡航の練習を兼ねているため、30分で帰還します。'};
+const SCENE_INTERVAL_MS=60000;
+const SAVE_FORMAT='knock-de-noel-v1';
+const CLASSES=['RED','GREEN','BLUE','CYAN','MAGENTA','YELLOW','BLACK'];
+const MODE_INTRO={sword:'年末を迎える本丸に、時の政府から少し早いクリスマスの贈り物が届きました。\n\n冬季は襲撃や怪異による被害が増えるため、政府は安全が確認されている異界への探索を限定的に許可しています。異界の主による加護や、その気配を持ち帰ることが、本丸を守る一助になると考えられているためです。\n\n普段は訪れる者の少ない異界の主たちも、珍しい客人の来訪を楽しみにしているようです。まずは刀剣男士一振りで、冬の異界を訪ねてみましょう。',academy:'マルベリー魔法学院から、少し早いクリスマスの贈り物が届きました。\n\n小さな異世界旅行の魔法を実際に体験してみる、冬休みの課題です。先生たちが十分な検証を重ねた異界を訪れ、不思議な品や思い出を持ち帰りましょう。ちなみに、万が一の際には先生たちがすぐに駆けつけ、学院へ連れ戻してくれます。\n\nどうぞ、楽しい冬の旅を。'};
+const palettes=[{"main": "#35422F", "accent": "#C35E58", "bg": "#F8F5EC", "paper": "#FFFCF7", "ink": "#35422F", "muted": "#7D504B", "line": "#D9CBBE", "text": "#FFF8F3"}, {"main": "#1E5343", "accent": "#B61829", "bg": "#E4DFD3", "paper": "#FAF7EF", "ink": "#21212F", "muted": "#64574B", "line": "#C5B8A2", "text": "#FFFDF3"}, {"main": "#234563", "accent": "#6AB5AD", "bg": "#EAF8FB", "paper": "#D8F2FD", "ink": "#234563", "line": "#9CC8D0", "text": "#D8F2FD"}, {"main": "#29271E", "accent": "#FFF4CB", "bg": "#E2E7EB", "paper": "#A9D0DF", "ink": "#263D4C", "line": "#747984", "text": "#FFF4CB"}];
+const WORLDS=[
+  {
+    "id": "snowfield",
+    "name": "樹氷の雪原",
+    "palette": 2,
+    "desc": "雪原と森が広がる、美しい冬の異界。訪れる者を穏やかに迎えてくれる場所です。",
+    "lore": [
+      "かつて異国には、この雪原と森が実在していました。子供たちは冬になるとここで遊び、クリスマスには木々に飾りをつけて楽しんでいました。しかし、土地開発によって雪原と森は失われてしまいました。",
+      "失われた景色を惜しむ人々が、幼い頃の思い出を懐かしむうちに、その記憶と土地に蓄積されていた霊力が結びつき、異界が生まれました。そして、その土地の意思にも似た、力の弱い穏やかな神が生まれたのです。",
+      "神は姿を見せることはほとんどありませんが、人を見守ることが好きで、かつてのように誰かが遊びに来てくれるのを待っています。冬には夢を通じて人を招くこともありますが、訪れた人を引き留めたり、害したりすることはありません。人々が夢の中で遊んだ記憶を語り、残すことで、この異界と神は今も存続しています。"
+    ],
+    "places": [
+      {
+        "id": "lake",
+        "name": "きらめきの湖",
+        "desc": "雪深い森のそばにある、澄んだ水をたたえた湖。岸辺には薄氷が張り、雪と光を受けて宝石のようにきらめいています。湖畔には静かに羽を休める冬鳥の姿もあり、美しい景色を眺めながらゆっくりと過ごすことができます。",
+        "scenes": [
+          "○○は湖のほとりを散策しています……。",
+          "○○は水面に映る雪山を眺めています……。",
+          "○○は岸辺に張った薄氷を覗き込んでいます……。",
+          "○○は雪の上に残る小さな足跡を辿っています……。",
+          "○○は湖畔の木に結ばれた赤いリボンを見つめています……。"
+        ],
+        "items": [
+          [
+            "解けない氷の欠片",
+            "暖かな場所に持ち帰っても解けることのない、透き通った氷。"
+          ],
+          [
+            "湖色の小石",
+            "湖の水を閉じ込めたような、淡い青色の丸い石。"
+          ],
+          [
+            "真白な羽根",
+            "湖畔で拾った美しい白い羽根。触れるとほんのり暖かい。"
+          ],
+          [
+            "雪の結晶飾り",
+            "雪の結晶をかたどった、銀色の小さなオーナメント。"
+          ],
+          [
+            "赤いリボン",
+            "湖畔の木の枝に結ばれていたリボン。どこか懐かしい気配がする。"
+          ],
+          [
+            "星形の硝子玉",
+            "湖の浅瀬で見つけた硝子玉。光に透かすと金色に輝く。"
+          ],
+          [
+            "銀色の鈴",
+            "湖畔の木に吊るされていた小さな鈴。振ると優しい音が響く。"
+          ],
+          [
+            "冬苺",
+            "雪の中で見つけた真っ赤な木の実。冷たい果肉には、ほのかな甘みがある。"
+          ],
+          [
+            "雪景色の絵葉書",
+            "この湖の風景が描かれた古い絵葉書。裏面には何も書かれていない。"
+          ],
+          [
+            "氷花の小瓶",
+            "氷でできた小さな花が入った硝子瓶。花びらの一枚一枚が繊細に輝いている。"
+          ]
+        ],
+        "memories": [
+          [
+            "鏡のような湖",
+            "風が止み、湖面に雪山と空が映り込んだ。どちらが本物の空なのか分からないほど美しい光景だった。"
+          ],
+          [
+            "湖畔の雪遊び",
+            "岸辺に小さな雪だるまを作った。帰る頃には、その隣にもう一つ、小さな雪だるまが並んでいた。"
+          ],
+          [
+            "冬鳥の訪れ",
+            "白い鳥が湖に舞い降りた。しばらくの間、その優雅な姿を眺めて過ごした。"
+          ],
+          [
+            "氷の音楽",
+            "岸辺の薄氷が揺れるたび、鈴を鳴らしたような澄んだ音が響いた。"
+          ],
+          [
+            "誰かの笑い声",
+            "遠くから楽しげな子供たちの笑い声が聞こえた。振り返っても、そこには美しい雪景色が広がるばかりだった。"
+          ],
+          [
+            "冬の日の贈り物",
+            "湖畔で休んでいると、木々の間から柔らかな日差しが降り注いだ。不思議と寒さを忘れるひとときだった。"
+          ],
+          [
+            "氷上の散歩",
+            "凍った湖の一角を歩いた。足元の透き通った氷を通して、泳ぐ小魚の姿を見ることができた。"
+          ],
+          [
+            "雪うさぎとの出会い",
+            "湖畔で一羽の白いうさぎに出会った。しばらく傍らを跳ね回った後、森の奥へと帰っていった。"
+          ],
+          [
+            "湖畔の休息",
+            "雪の積もっていない古い木のベンチを見つけた。腰を下ろし、美しい湖を眺めながらゆっくりと過ごした。"
+          ],
+          [
+            "七色のきらめき",
+            "日差しを受けた湖面が、虹色にきらめいた。辺りの雪までが淡い七色に染まる、幻想的な光景だった。"
+          ]
+        ],
+        "summaries": [
+          "○○は美しい湖の景色を堪能したようです。",
+          "○○にとって、穏やかで心安らぐひとときとなりました。",
+          "○○は冬ならではの風景を楽しんだようです。",
+          "○○はどこか名残惜しそうに湖を後にしました。",
+          "○○は、この場所から歓迎されているような気がしたそうです。"
+        ]
+      },
+      {
+        "id": "path",
+        "name": "灯りの小道",
+        "desc": "雪深い森の中を通る小道。木々には色とりどりの飾りが吊るされ、暖かな灯りが点々と続いています。誰かが訪れるのを待っているかのような、優しい光に包まれた場所です。",
+        "scenes": [
+          "○○は灯りに導かれるように小道を歩いています……。",
+          "○○は木々に吊るされた色とりどりの飾りを眺めています……。",
+          "○○は雪をかぶった小さなランタンを見つけました……。",
+          "○○はどこからか聞こえてくる鈴の音に耳を澄ませています……。",
+          "○○は柔らかな灯りに照らされた雪景色を楽しんでいます……。"
+        ],
+        "items": [
+          [
+            "ともしびのランタン",
+            "火を灯さずとも、暖かな光を放ち続ける小さなランタン。"
+          ],
+          [
+            "金色の星飾り",
+            "木の枝に吊るされていた星形の飾り。表面には細かな傷がある。"
+          ],
+          [
+            "聖夜のキャンドル",
+            "火を灯すと、甘い香りが辺りに漂う白い蝋燭。"
+          ],
+          [
+            "柊のリース",
+            "赤い実と金色のリボンで飾られた、小さな柊のリース。"
+          ],
+          [
+            "木彫りのトナカイ",
+            "素朴な造りのトナカイの飾り。どこか愛嬌のある顔をしている。"
+          ],
+          [
+            "縞模様のキャンディ",
+            "赤と白の縞模様が可愛らしい、杖の形をしたキャンディ。"
+          ],
+          [
+            "灯火の欠片",
+            "小道を照らす灯りから零れ落ちた、小さな琥珀色の結晶。"
+          ],
+          [
+            "聖夜のオルゴール",
+            "蓋を開けると、懐かしさを覚える穏やかな旋律が流れる。"
+          ],
+          [
+            "毛糸の小さな靴下",
+            "赤い毛糸で編まれた靴下。中には星形のクッキーが一枚入っている。"
+          ],
+          [
+            "手作りの天使飾り",
+            "紙と糸で作られた天使の飾り。羽根の形が少し不揃いである。"
+          ]
+        ],
+        "memories": [
+          [
+            "灯りに導かれて",
+            "小道を歩いていると、行く先の灯りが一つずつともり始めた。まるで道案内をしてくれているようだった。"
+          ],
+          [
+            "聖夜の飾り付け",
+            "雪の上に落ちていた飾りを木の枝に結び直した。すると、その木を彩る灯りが一層明るく輝いた。"
+          ],
+          [
+            "小さな演奏会",
+            "風が吹くたび、木々に吊るされた鈴が美しい音色を奏でた。足を止め、しばらくその音に聞き入った。"
+          ],
+          [
+            "温かなもてなし",
+            "小道の途中に小さな休憩所があった。温かい飲み物と焼き菓子が用意されており、身体を温めることができた。"
+          ],
+          [
+            "光のトンネル",
+            "枝と枝が重なり合った場所に、無数の小さな灯りがともっていた。頭上に広がる光の下をゆっくりと歩いた。"
+          ],
+          [
+            "雪の上のお絵描き",
+            "積もった雪に絵を描いて遊んだ。しばらくして戻ってくると、隣に小さな星の絵が描き足されていた。"
+          ],
+          [
+            "森のクリスマスツリー",
+            "小道の先に、たくさんの飾りをつけた大きな樅の木があった。枝に積もった雪まで美しく輝いていた。"
+          ],
+          [
+            "懐かしい歌声",
+            "どこからか子供たちの歌声が聞こえてきた。知らない言葉の歌だったが、不思議と温かな気持ちになった。"
+          ],
+          [
+            "お揃いの飾り",
+            "木々の飾りを眺めていると、肩に小さな星飾りが落ちてきた。それを身につけたまま、残りの小道を歩いた。"
+          ],
+          [
+            "見送りの灯り",
+            "帰路につくと、通り過ぎた木々の灯りが優しく瞬いた。振り返れば、遠くの灯りまで名残惜しそうに揺れていた。"
+          ]
+        ],
+        "summaries": [
+          "○○は暖かな灯りに包まれ、楽しいひとときを過ごしたようです。",
+          "○○は色とりどりの飾りを眺めながら、ゆっくりと散策を楽しみました。",
+          "○○にとって、寒さも忘れるような心温まる探索となりました。",
+          "○○は誰かにもてなされているような、不思議な心地がしたそうです。",
+          "○○はいつかまた訪れたいと思いながら、小道を後にしました。"
+        ]
+      },
+      {
+        "id": "forest",
+        "name": "雪降る森",
+        "desc": "柔らかな粉雪が降り続ける、静かな冬の森。雪化粧をした木々の間には、小さな動物たちの足跡が残されています。降り積もった雪はふかふかで、童心に返って遊びたくなるような場所です。",
+        "scenes": [
+          "○○は降ってくる粉雪を見上げています……。",
+          "○○は雪を踏みしめながら森の中を歩いています……。",
+          "○○は木の枝で羽を休める小鳥を眺めています……。",
+          "○○は手のひらに舞い降りた雪の結晶を見つめています……。",
+          "○○は雪の上に続く動物の足跡を辿っています……。"
+        ],
+        "items": [
+          [
+            "雪色の木の実",
+            "真っ白な殻に包まれた木の実。ほんのりと甘い香りがする。"
+          ],
+          [
+            "冬の松ぼっくり",
+            "粉雪をまとった大きな松ぼっくり。不思議なことに、雪が解けることはない。"
+          ],
+          [
+            "銀色の葉",
+            "雪の下から見つかった美しい銀色の葉。繊細な葉脈まで輝いている。"
+          ],
+          [
+            "樹氷の小枝",
+            "氷の結晶に覆われた小枝。持ち帰っても美しい姿を保っている。"
+          ],
+          [
+            "雪兎の置物",
+            "白い石で作られた小さなうさぎの置物。赤い木の実のような瞳をしている。"
+          ],
+          [
+            "赤い手袋",
+            "雪の中で見つけた、片方だけの小さな手袋。丁寧に編まれている。"
+          ],
+          [
+            "冬森の香袋",
+            "針葉樹の葉や木の実が詰められた布袋。冬の森の澄んだ香りがする。"
+          ],
+          [
+            "木彫りの小鳥",
+            "手のひらに収まる小さな木彫りの鳥。背中には雪の結晶が刻まれている。"
+          ],
+          [
+            "蜜雪の結晶",
+            "淡い金色をした雪の結晶。口に含むと蜂蜜のような甘さが広がる。"
+          ],
+          [
+            "思い出の小箱",
+            "木の根元で見つけた古い宝物箱。中には色とりどりの石や木の実が大切にしまわれている。"
+          ]
+        ],
+        "memories": [
+          [
+            "ふかふかの雪",
+            "深く積もった雪の上に寝転んでみた。見上げた空から、柔らかな粉雪が次々と舞い降りてきた。"
+          ],
+          [
+            "小鳥のお友達",
+            "丸々とした白い小鳥が肩にとまった。すっかり気に入られたようで、しばらく一緒に森を散策した。"
+          ],
+          [
+            "雪合戦",
+            "木々の間から小さな雪玉が飛んできた。試しに投げ返してみると、また別の場所から雪玉が飛んできた。姿の見えない遊び相手と、しばらく雪合戦を楽しんだ。"
+          ],
+          [
+            "森の滑り台",
+            "雪の積もったなだらかな斜面を滑って遊んだ。思いのほか楽しく、何度も斜面を登っては滑り降りた。"
+          ],
+          [
+            "子狐の道案内",
+            "真っ白な子狐が何度もこちらを振り返るので、後をついていった。辿り着いた先には、美しい樹氷が一面に広がっていた。"
+          ],
+          [
+            "雪の天使",
+            "雪の上に寝転び、手足を動かして天使の形を作った。立ち上がって眺めてみると、なかなか見事な出来栄えだった。"
+          ],
+          [
+            "冬の木漏れ日",
+            "雪が降り止み、木々の隙間から日差しが差し込んだ。枝から落ちる雪が、無数の光の粒となって輝いていた。"
+          ],
+          [
+            "森の秘密基地",
+            "木々の奥に、小さな木造の小屋を見つけた。中には毛布や古い絵本があり、しばらくのんびりと過ごした。"
+          ],
+          [
+            "森の小さな食卓",
+            "切り株の上に木の実を並べておくと、どこからともなく動物たちが集まってきた。夢中で木の実を食べる姿を眺めて過ごした。"
+          ],
+          [
+            "また遊ぼうね",
+            "帰り際、振り返ると雪の上に小さな手形がいくつも並んでいた。手を振ってみると、木々の枝が優しく揺れた。"
+          ]
+        ],
+        "summaries": [
+          "○○は童心に返って、冬の森を満喫したようです。",
+          "○○にとって、小さな出会いに恵まれた楽しい探索となりました。",
+          "○○はすっかり雪遊びに夢中になっていたようです。",
+          "○○は静かな森で、穏やかな時間を過ごすことができました。",
+          "○○はどこか懐かしい気持ちを胸に、森を後にしました。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mooncity",
+    "name": "月明かりの街",
+    "palette": 3,
+    "desc": "美しい月が照らす、明けることのない夜の街。影の住人たちが静かに暮らしています。",
+    "lore": [
+      "古い時代、聖なる祭りを控えたある街に、教会から聖職者たちがやって来ました。彼らは一人の女性を悪しき魔女と疑い、処刑しようとしました。しかし街の人々は、彼女の不思議な力で怪我や病を癒やしてもらった恩があり、彼女を助けたいと願いました。",
+      "女性は確かに魔女でしたが、誰も傷つける気はありませんでした。それでもついていくと答えた人々に魔法を教えました。聖職者たちが彼女を火あぶりにすると、人々は一斉に呪文を唱え、黒く変じた炎が聖職者も街も包み込んで大きく燃え上がりました。",
+      "炎が消えた後、現実には焼け焦げた街の跡だけが残りました。けれど、美しい月夜に魔女への礼節をもって門の跡をくぐると、明けない月夜の街へ辿り着きます。影の姿となった住人たちは言葉を発しません。街の主である魔女は穏やかで、来る者を拒まず、去る者を追いません。よそ者を警戒する住人もいるものの、この街は礼節ある来訪者を迎え入れています。"
+    ],
+    "places": [
+      {
+        "id": "plaza",
+        "name": "夜空の広場",
+        "desc": "美しい月と満天の星が照らす、石畳の広場。中央には噴水があり、周囲には色とりどりの灯りがともっています。時折、人の形をした影が広場を横切っていきますが、辺りは静けさに包まれています。",
+        "scenes": [
+          "○○は広場の中央から夜空を見上げています……。",
+          "○○は月明かりを映す噴水を眺めています……。",
+          "○○は石畳に描かれた不思議な模様を観察しています……。",
+          "○○は広場を行き交う影たちを眺めています……。",
+          "○○は街灯のそばのベンチで一休みしています……。"
+        ],
+        "items": [
+          [
+            "月光の銀貨",
+            "三日月の模様が刻まれた古い銀貨。月明かりの下で美しく輝く。"
+          ],
+          [
+            "夜空の水晶",
+            "深い紺色の水晶。内部には星のような小さな光が瞬いている。"
+          ],
+          [
+            "月映しの雫",
+            "噴水から掬い上げた水の雫。宝石のように固まり、淡い光を放っている。"
+          ],
+          [
+            "星詠みの石盤",
+            "星座の模様が刻まれた、手のひらほどの小さな石盤。"
+          ],
+          [
+            "夜咲きの花",
+            "広場の花壇に咲いていた淡い紫色の花。夜になると甘い香りを放つ。"
+          ],
+          [
+            "魔女の祝福札",
+            "黒猫と月の絵が描かれた小さな護符。穏やかな魔力が宿っている。"
+          ],
+          [
+            "星降りの紙片",
+            "星形に切り抜かれた金色の紙片。聖なる祭りの飾りだったらしい。"
+          ],
+          [
+            "夜色の風船",
+            "小さな星々が浮かぶ紺色の風船。不思議なことに、いつまでも萎まない。"
+          ],
+          [
+            "古い街の絵地図",
+            "この街の建物や通りが細かく描かれた地図。ところどころに手書きの印がある。"
+          ],
+          [
+            "月兎の焼き菓子",
+            "月と並んで座るうさぎをかたどった焼き菓子。優しいバターの香りがする。"
+          ]
+        ],
+        "memories": [
+          [
+            "満天の星",
+            "広場の中央に立ち、夜空を見上げた。どれほど眺めていても飽きることのない、美しい星空だった。"
+          ],
+          [
+            "月を映す噴水",
+            "噴水の水面に映った月を眺めていると、水の中の月だけがゆっくりと満ち欠けを繰り返していた。"
+          ],
+          [
+            "小さな影の挨拶",
+            "子供ほどの大きさの影とすれ違った。こちらが手を振ると、影も小さく手を振り返してくれた。"
+          ],
+          [
+            "夜空の舞踏会",
+            "広場の一角で、影たちが楽しそうに踊っていた。一体の影に手招きされ、しばらく踊りの輪に加わった。"
+          ],
+          [
+            "黒猫とのひととき",
+            "街灯の下に座っていると、猫の形をした影が膝の上に乗ってきた。不思議と温かなその重みを感じながら、しばらく過ごした。"
+          ],
+          [
+            "星の風船",
+            "小さな影が風船の紐を差し出してきた。一緒に手を離すと、風船は夜空へ昇り、やがて本物の星のように輝き始めた。"
+          ],
+          [
+            "恥ずかしがり屋",
+            "物陰からこちらを覗いている小さな影がいた。近づくと隠れてしまったが、立ち去る際にはこっそりと手を振ってくれた。"
+          ],
+          [
+            "月夜のお絵描き",
+            "広場の石畳に、影の子供たちが白いチョークで絵を描いていた。差し出されたチョークを受け取り、一緒に絵を描いて遊んだ。"
+          ],
+          [
+            "夜空の演奏会",
+            "楽器を手にした影たちが、広場の片隅で演奏を始めた。静かな街に響く美しい旋律に、しばらく耳を傾けた。"
+          ],
+          [
+            "魔女への花束",
+            "広場に立つ女性の像は、色とりどりの花で飾られていた。花を飾る影たちに倣い、一輪の花を添えると、影たちは嬉しそうに手を振ってくれた。"
+          ]
+        ],
+        "summaries": [
+          "○○は美しい月と星の下で、穏やかな時間を過ごしました。",
+          "影の住人たちとの不思議な交流を楽しんだようです。",
+          "○○にとって、静かな夜の街での素敵なひとときとなりました。",
+          "○○は言葉を交わさずとも通じ合えることを、嬉しく思ったようです。",
+          "美しい夜空をもう一度見上げてから、広場を後にしました。"
+        ]
+      },
+      {
+        "id": "shop",
+        "name": "星屑の雑貨店",
+        "desc": "星形の看板が目印の、小さな雑貨店。店内には硝子細工や装飾品、不思議な魔力を宿した品々が所狭しと並んでいます。カウンターの向こうでは、店主らしき影が静かに来客を迎えています。",
+        "scenes": [
+          "○○は棚に並んだ不思議な雑貨を眺めています……。",
+          "○○は美しい硝子細工を手に取っています……。",
+          "○○は店主の影が差し出した品物を眺めています……。",
+          "○○は小さな宝石箱の中を覗き込んでいます……。",
+          "○○は店内に流れるオルゴールの音色に耳を傾けています……。"
+        ],
+        "items": [
+          [
+            "星屑の小瓶",
+            "小さな星のような光が詰まった硝子瓶。暗い場所では一層美しく輝く。"
+          ],
+          [
+            "魔女の手鏡",
+            "黒い蔓草の装飾が施された手鏡。鏡の縁には小さな月が刻まれている。"
+          ],
+          [
+            "月夜の万年筆",
+            "深い青色の軸を持つ万年筆。書いた文字が乾くまで、星屑のようにきらめく。"
+          ],
+          [
+            "星座の懐中時計",
+            "文字盤に星座が描かれた銀色の懐中時計。秒針が動くたびに小さな星が瞬く。"
+          ],
+          [
+            "黒猫のぬいぐるみ",
+            "金色の瞳と紺色のリボンが可愛らしい黒猫のぬいぐるみ。時折、尻尾が揺れる。"
+          ],
+          [
+            "月光の香水",
+            "三日月形の瓶に入った香水。夜に咲く花のような、柔らかな香りがする。"
+          ],
+          [
+            "魔法仕掛けの絵本",
+            "ページをめくると、描かれた動物や草花が小さく動き出す絵本。"
+          ],
+          [
+            "星織りのリボン",
+            "銀糸で星の模様が織り込まれた紺色のリボン。見る角度によって色が変わる。"
+          ],
+          [
+            "夜空のスノードーム",
+            "月明かりの街を模したスノードーム。振ると雪の代わりに小さな星が舞う。"
+          ],
+          [
+            "お守りの鍵",
+            "月と星の装飾が施された古い鍵。何を開けるものかは分からないが、優しい魔力を感じる。"
+          ]
+        ],
+        "memories": [
+          [
+            "小さな宝探し",
+            "棚から棚へと見て回った。隅々まで珍しい品物が並んでおり、時間を忘れて見入ってしまった。"
+          ],
+          [
+            "店主のおすすめ",
+            "どの品物を手に取ろうか迷っていると、店主の影が棚から一つの品物を選び、そっと差し出してくれた。"
+          ],
+          [
+            "硝子の星空",
+            "窓辺に吊るされた硝子細工が月明かりを受け、店内の壁や天井に無数の星を映し出した。"
+          ],
+          [
+            "不思議な試着",
+            "店主の影に勧められ、星の刺繍が入った帽子をかぶってみた。鏡を覗くと、帽子の周りを小さな星々がくるくると回っていた。"
+          ],
+          [
+            "動き出すぬいぐるみ",
+            "棚に並んだぬいぐるみの一つが、小さく手を振ってきた。振り返すと、ほかのぬいぐるみたちも次々と手を振り始めた。"
+          ],
+          [
+            "お揃いの宝物",
+            "同じ品物を眺めていた小さな影と目が合った。互いにその品物を指差すと、影は楽しそうに身体を揺らした。"
+          ],
+          [
+            "言葉のいらない買い物",
+            "品物を指差したり、身振りを交えたりしながら店主とやり取りした。言葉がなくても、案外うまく意思を伝えられるものだった。"
+          ],
+          [
+            "手のひらの流れ星",
+            "店主の影が小さな箱を開けて見せてくれた。中から光の粒が飛び出し、手のひらの上を流れ星のように駆け抜けた。"
+          ],
+          [
+            "影たちの贈り物選び",
+            "何体かの影が、色とりどりのリボンや包装紙を選んでいた。互いの贈り物を見せ合う楽しげな様子を、微笑ましく眺めた。"
+          ],
+          [
+            "お土産の包み紙",
+            "帰り際、店主の影が小さな包みを手渡してくれた。丁寧に結ばれたリボンには、手書きの星の絵が添えられていた。"
+          ]
+        ],
+        "summaries": [
+          "○○は珍しい品々に囲まれ、楽しい時間を過ごしたようです。",
+          "不思議な雑貨の数々に、すっかり夢中になっていました。",
+          "○○にとって、好奇心をくすぐられる探索となりました。",
+          "○○は店主の影との穏やかな交流を楽しんだようです。",
+          "小さな宝物を手に、満足そうに店を後にしました。"
+        ]
+      },
+      {
+        "id": "cafe",
+        "name": "月影の喫茶店",
+        "desc": "月明かりが差し込む、大きな窓のある小さな喫茶店。店内には甘い焼き菓子と紅茶の香りが漂っています。影の店員たちが静かに働く店内で、美しい夜景を眺めながらゆっくりと過ごすことができます。",
+        "scenes": [
+          "○○は窓辺の席から月夜の街並みを眺めています……。",
+          "○○は運ばれてきた温かい飲み物を楽しんでいます……。",
+          "○○は硝子ケースに並んだ美しいお菓子を眺めています……。",
+          "○○は店内に流れる穏やかな音楽に耳を傾けています……。",
+          "○○は影の店員が差し出したメニューを覗き込んでいます……。"
+        ],
+        "items": [
+          [
+            "三日月のクッキー",
+            "三日月をかたどった、さくさくとした焼き菓子。ほのかに蜂蜜の香りがする。"
+          ],
+          [
+            "星屑の角砂糖",
+            "小さな星の形をした角砂糖。温かい飲み物に入れると、金色の光を放ちながら溶けていく。"
+          ],
+          [
+            "月夜の紅茶",
+            "深い青色の茶葉。淹れると美しい紫色になり、花のような香りが広がる。"
+          ],
+          [
+            "黒猫のマグカップ",
+            "黒猫の尻尾を模した持ち手が可愛らしいマグカップ。飲み物がなかなか冷めない。"
+          ],
+          [
+            "星空の金平糖",
+            "夜空の色をした小さな金平糖。口に含むと一粒ずつ異なる果実の味がする。"
+          ],
+          [
+            "満月のチーズケーキ",
+            "満月のように丸い、小さなチーズケーキ。表面には淡い金色の粉砂糖がかかっている。"
+          ],
+          [
+            "魔女の林檎ジャム",
+            "深紅の林檎ジャム。甘酸っぱく、食べると身体がぽかぽかと温まる。"
+          ],
+          [
+            "月花のティースプーン",
+            "夜に咲く花の装飾が施された銀のスプーン。かき混ぜると飲み物の表面に花の模様が浮かぶ。"
+          ],
+          [
+            "夜空のボンボン",
+            "艶やかなチョコレート菓子。中には星空のように輝く甘いシロップが入っている。"
+          ],
+          [
+            "月影のレシピ帳",
+            "喫茶店のお菓子の作り方が記された小さな冊子。丁寧な挿絵が添えられている。"
+          ]
+        ],
+        "memories": [
+          [
+            "月夜のティータイム",
+            "窓辺の席で温かい紅茶と焼き菓子を楽しんだ。美しい月夜を眺めながら、ゆったりとした時間を過ごした。"
+          ],
+          [
+            "カップの中の星空",
+            "運ばれてきた飲み物を覗き込むと、カップの中に小さな星空が広がっていた。スプーンで混ぜると、星々がゆっくりと渦を巻いた。"
+          ],
+          [
+            "黒猫のラテアート",
+            "飲み物の泡に描かれた黒猫が、小さく伸びをした。やがて丸くなって眠り始めたので、崩してしまうのが少し惜しくなった。"
+          ],
+          [
+            "お菓子選びのひととき",
+            "硝子ケースに並んだ色とりどりのお菓子を前に、どれにしようか散々迷った。どれも食べてみたくなるほど美味しそうだった。"
+          ],
+          [
+            "相席のお誘い",
+            "大きなケーキを前にした小さな影に手招きされた。向かいの席に座ると、影は嬉しそうにケーキを切り分けてくれた。"
+          ],
+          [
+            "小さなお菓子作り",
+            "店員の影に招かれ、クッキーの型抜きを手伝った。焼き上がったクッキーを一緒に眺め、互いに満足そうに頷いた。"
+          ],
+          [
+            "月夜のピアノ",
+            "店の片隅に置かれたピアノを、一体の影が弾き始めた。美しい旋律を聴きながら、ゆっくりと飲み物を味わった。"
+          ],
+          [
+            "不思議なおかわり",
+            "カップが空になると、卓上のティーポットがひとりでに傾き、紅茶を注いでくれた。お礼を言うと、蓋が小さく揺れた。"
+          ],
+          [
+            "魔女との相席",
+            "大きな帽子をかぶった女性の影が、向かいの席に腰を下ろした。言葉を交わすことはなかったが、二人で同じ月を眺め、静かにお茶を楽しんだ。"
+          ],
+          [
+            "小さな手土産",
+            "帰り際、店員の影が焼きたてのお菓子を紙袋に詰めてくれた。袋には月と星の絵が描かれ、可愛らしいリボンが結ばれていた。"
+          ]
+        ],
+        "summaries": [
+          "○○は美味しい飲み物とお菓子を心ゆくまで楽しんだようです。",
+          "○○にとって、月明かりの下での心安らぐひとときとなりました。",
+          "○○は不思議な喫茶店のもてなしに、すっかり満足したようです。",
+          "影たちとともに、穏やかな時間を過ごしました。",
+          "甘い香りの残る喫茶店を、名残惜しそうに後にしました。"
+        ]
+      }
+    ]
+  }
+];
+const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLACES=WORLDS.flatMap(w=>w.places.map(p=>({...p,world:w.id,worldName:w.name,palette:w.palette})));const placeById=id=>PLACES.find(p=>p.id===id);
+let state=null,tab='explore',selected=null,sceneIndex=-1,sceneTick=-1,dirty=false;
+function setPalette(el,p,prefix=''){for(const k of ['bg','paper','main','ink','accent','line','muted'])el.style.setProperty('--'+prefix+k,p[k]);el.style.setProperty(prefix?'--wtext':'--headertext',p.text)}
+function theme(mode){const academy=mode==='academy';setPalette($('preview'),palettes[academy?1:0]);$('preview').dataset.mode=mode;$('entryIntro').textContent=MODE_INTRO[mode];$('nameLabel').textContent=academy?'学生名（必須）':'刀剣男士名（必須）';$('ownerField').hidden=academy;$('classField').hidden=!academy;$('classSelect').required=academy;}
+function updateDate(){const now=new Date();$('currentDate').textContent=now.toLocaleDateString('en-US',{month:'long'}).toUpperCase()+' '+String(now.getDate()).padStart(2,'0');}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function makeRewards(p,kind,count){const candidates=p[kind].map((r,i)=>({id:p.id+'-'+kind+'-'+i,name:r[0],desc:r[1]})).filter(r=>!state.history.some(h=>h[kind].some(x=>x.id===r.id||x.name===r.name)));const result=[];while(result.length<count&&candidates.length){result.push(candidates.splice(Math.floor(Math.random()*candidates.length),1)[0]);}return result;}
+function named(s){return s.replaceAll('○○',()=>state.name)}
+function enter(s){state=s;tab='explore';selected=null;sceneIndex=-1;sceneTick=-1;$('entry').hidden=true;$('game').hidden=false;theme(FIXED_MODE);render();}
+function render(){if(!state)return;$('gameHelpDuration').textContent=(state.history.length===0?'初回の探索は30分、2回目以降の探索は12時間かかります。':'探索には12時間かかります。')+'画面を閉じている間も時間は経過します。';$('durationText').textContent='行き先をひとつ選んでください。'+(state.history.length===0?FIRST_NOTICE[state.mode]+' 2回目以降の探索には12時間かかります。':'探索には12時間かかります。');$('explorer').textContent=state.name;$('extraName').textContent=state.mode==='academy'?state.className:state.owner?'審神者：'+state.owner:'';$('count').textContent=state.history.length+' 地点';document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});for(const t of ['explore','items','memories'])$(t).hidden=t!==tab;renderWorlds();renderRecords();updateActive();}
+function loreHTML(w){const count=Math.min(w.lore.length,state.history.filter(h=>w.places.some(p=>p.id===h.place)).length);return `<div class="world-info"><p>${esc(w.desc)}</p><details><summary>異界の記録（${count}/${w.lore.length}）</summary>${count?w.lore.slice(0,count).map(s=>`<p>${esc(s)}</p>`).join(''):'<p>探索を終えると、この異界の記録が少しずつ明らかになります。</p>'}</details></div>`;}
+function renderWorlds(){const done=new Set(state.history.map(h=>h.place));$('worlds').innerHTML=WORLDS.map((w,i)=>`<section class="world" data-world="${i}"><header class="worldhead"><h4>${esc(w.name)}</h4></header><div class="worldbody">${w.places.map(p=>{const visited=done.has(p.id),running=state.active?.place===p.id;return `<button type="button" class="place${visited?' done':''}${running?' running':''}" data-place="${esc(p.id)}"><span class="number" aria-hidden="true">${String(PLACES.findIndex(x=>x.id===p.id)+1).padStart(2,'0')}</span><b>${esc(p.name)}</b>${visited||running?`<span class="state-label">${visited?'探索済み':'探索中'}</span>`:''}</button>`}).join('')}</div>${loreHTML(w)}</section>`).join('');document.querySelectorAll('.world').forEach(el=>setPalette(el,palettes[WORLDS[Number(el.dataset.world)].palette],'w'));document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>showDetail(b.dataset.place));}
+function recordHTML(r,source=''){return `<article class="record">${source?`<small>${esc(source)}</small>`:''}<h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p></article>`;}
+function renderRecords(){for(const [kind,id] of [['items','itemList'],['memories','memoryList']]){$(id).innerHTML=state.history.flatMap(h=>h[kind].map(r=>recordHTML(r,h.worldName+' ／ '+h.placeName))).join('')||'<p class="intro">まだ記録はありません。</p>';}}
+function showDetail(id){selected=id;const p=placeById(id);$('detailTitle').textContent=p.worldName+' ／ '+p.name;$('detailDesc').textContent=p.desc;const done=state.history.some(h=>h.place===id);$('dispatch').disabled=done||!!state.active;$('detailStatus').textContent=done?'探索済みの地点です。':state.active?'現在、別の探索を開始することはできません。':'この地点を探索できるのは一度きりです。'+(state.history.length===0?FIRST_NOTICE[state.mode]:'探索には12時間かかります。');$('detail').showModal();}
+function dispatch(){if(!state||state.active||!selected||state.history.some(h=>h.place===selected))return;const p=placeById(selected);if(!p)return;const now=Date.now(),items=makeRewards(p,'items',1+(Math.random()<.25?1:0)),memories=makeRewards(p,'memories',1+(Math.random()<.25?1:0));state.active={place:p.id,placeName:p.name,worldName:p.worldName,start:now,end:now+(state.history.length===0?FIRST_DURATION_MS:DURATION_MS),items,memories,summary:pick(p.summaries)};dirty=true;sceneIndex=-1;sceneTick=-1;$('detail').close();$('notice').textContent='探索を開始しました。画面を閉じる前にデータを保存してください。';render();}
+function updateActive(){if(!state)return;const a=state.active;$('activePanel').hidden=!a;if(!a){$('statusText').textContent='探索可能';return;}const p=placeById(a.place),left=Math.max(0,a.end-Date.now()),pct=Math.max(0,Math.min(100,100*(1-left/(a.end-a.start))));$('statusText').textContent=left?'探索中':'帰還済み';$('activeName').textContent=a.worldName+' ／ '+a.placeName;$('bar').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',String(Math.floor(pct)));$('activePanel').style.setProperty('--progress',palettes[p?.palette??(state.mode==='academy'?1:0)].main);$('showResult').hidden=!!left;$('activeHint').textContent=left?'画面を閉じる前にデータを保存してください。':'探索結果を確認すると、次の探索が可能になります。';const s=Math.ceil(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);$('remaining').classList.toggle('complete',!left);$('remaining').textContent=left?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:'探索完了';if(!left){$('scene').textContent=state.name+'が帰還しました。';return;}const interval=a.end-a.start<=60000?2500:SCENE_INTERVAL_MS,tick=Math.floor((Date.now()-a.start)/interval),scenes=p?.scenes||['○○は探索を続けています……。'];if(tick!==sceneTick||sceneIndex<0||sceneIndex>=scenes.length){sceneTick=tick;const options=scenes.map((_,i)=>i).filter(i=>i!==sceneIndex);sceneIndex=options.length?pick(options):0;}$('scene').textContent=named(scenes[sceneIndex]);}
+function showReport(){const a=state?.active;if(!a||Date.now()<a.end)return;$('reportTitle').textContent=a.placeName+'　帰還報告';$('reportSummary').textContent=named(a.summary);$('reportItems').innerHTML=a.items.map(r=>recordHTML(r)).join('');$('reportMemories').innerHTML=a.memories.map(r=>recordHTML(r)).join('');$('report').showModal();}
+function shareResult(){
+  const a=state?.active;if(!a||Date.now()<a.end)return;
+  const summary=named(a.summary);
+  const who=a.summary.includes('○○')?'':state.name+'は、';
+  const text='【Knock de Noël】\n'+a.worldName+'／'+a.placeName+'を訪れました。\n\n'+who+summary+'\n#Knock_de_Noel '+SHARE_PUBLIC_URL[state.mode];
+  const intent=new URL('https://twitter.com/intent/tweet');
+  intent.searchParams.set('text',text);
+  window.open(intent.href,'_blank','noopener,noreferrer');
+}
+function acceptResult(){const a=state?.active;if(!a||Date.now()<a.end)return;state.history.push({place:a.place,placeName:a.placeName,worldName:a.worldName,items:a.items,memories:a.memories,summary:a.summary,start:a.start,end:a.end});state.active=null;dirty=true;$('report').close();$('notice').textContent='探索結果を記録しました。データを保存してください。';render();}
+function save(){if(!state)return;const blob=new Blob([JSON.stringify({format:SAVE_FORMAT,...state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='探索記録_'+state.name.replace(/[\\/:*?"<>|]/g,'_')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);dirty=false;$('notice').textContent='保存ファイルを書き出しました。';}
+function validate(raw){const text=(v,max=1000)=>typeof v==='string'&&v.length<=max,record=r=>r&&text(r.id,200)&&text(r.name,200)&&text(r.desc),event=h=>h&&text(h.place,200)&&text(h.placeName,200)&&text(h.worldName,200)&&text(h.summary)&&Number.isFinite(h.start)&&Number.isFinite(h.end)&&h.end>h.start&&['items','memories'].every(k=>Array.isArray(h[k])&&h[k].length>=1&&h[k].length<=2&&h[k].every(record));if(!raw||raw.format!==SAVE_FORMAT||raw.mode!==FIXED_MODE||!text(raw.name,80)||!raw.name.trim()||!text(raw.owner,80)||!text(raw.className,40)||(raw.mode==='academy'&&!CLASSES.includes(raw.className))||!Array.isArray(raw.history)||!raw.history.every(event)||new Set(raw.history.map(h=>h.place)).size!==raw.history.length||!(raw.active===null||event(raw.active))||(raw.active&&raw.history.some(h=>h.place===raw.active.place)))throw Error('対応する探索記録のJSONファイルではありません。');return {mode:raw.mode,name:raw.name,owner:raw.owner,className:raw.className,history:raw.history,active:raw.active};}
+function confirmDiscard(){return !dirty||confirm('未保存の変更があります。保存せずに移動しますか？');}
+function loadPrompt(){if(!confirmDiscard())return;$('file').value='';$('file').click();}
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{const s=validate(JSON.parse(await f.text()));enter(s);dirty=false;$('notice').textContent='データを読み込みました。';$('entryError').textContent='';}catch(e){(state?$('notice'):$('entryError')).textContent='読み込みに失敗しました。'+e.message;}};
+$('registration').onsubmit=e=>{e.preventDefault();const mode=FIXED_MODE,name=$('name').value.trim();if(mode==='academy'&&!CLASSES.includes($('classSelect').value)){$('entryError').textContent='所属クラスを選択してください。';return;}if(!name){$('entryError').textContent='探索者名を入力してください。';return;}enter({mode,name,owner:mode==='sword'?$('owner').value.trim():'',className:mode==='academy'?$('classSelect').value:'',history:[],active:null});dirty=true;$('notice').textContent='';};
+$('dispatch').onclick=dispatch;$('closeDetail').onclick=()=>$('detail').close();$('showResult').onclick=showReport;$('acceptResult').onclick=acceptResult;$('shareResult').onclick=shareResult;$('save').onclick=save;$('load').onclick=loadPrompt;$('entryLoad').onclick=loadPrompt;$('newGame').onclick=()=>{if(!confirmDiscard())return;state=null;dirty=false;$('game').hidden=true;$('entry').hidden=false;$('registration').reset();theme(FIXED_MODE);$('entryError').textContent='';};
+$('report').addEventListener('cancel',e=>e.preventDefault());document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();});window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+updateDate();theme(FIXED_MODE);setInterval(()=>{updateDate();updateActive();},250);
+</script></body></html>
