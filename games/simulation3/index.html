@@ -101,7 +101,13 @@ h1,#bookHeading{font-family:var(--title-font)}
 #cardView{width:min(92vw,780px);box-sizing:border-box;padding:16px;background:#300f20;color:var(--cream);border:1px solid var(--gold);font-family:var(--body-font)}
 #cardView::backdrop{background:#100611ce}
 #cardView img{display:block;width:100%;height:auto;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
-</style><main><span class="left-sparkle" aria-hidden="true">✦</span><header><small>刀剣乱舞 二次創作ブラウザゲーム</small><h1>聖夜に結ぶ</h1><svg class="thread" viewBox="0 0 600 48" aria-hidden="true"><path d="M0 26 C76 26 111 8 177 17 C233 25 260 37 289 25 C326 9 290 -3 284 13 C279 28 304 37 324 26 C363 5 395 14 439 23 C499 36 550 26 600 26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></header><nav id="gameTools" aria-label="ゲームメニュー"><button id="saveGame" hidden>セーブ</button><button id="loadGame">ロード</button><button id="openBook">END図鑑</button></nav><div id="clock"></div><h2 id="eventTitle" hidden></h2><section id="scene"></section><div id="actions"></div><section id="stats" class="stats"></section><footer>全200END</footer></main><dialog id="cardView" aria-label="記念画像"><img id="cardPNG" alt="聖夜に結ぶ END記念画像"><p>スマートフォンでは画像を長押しして保存できます。</p><button id="cardSave">PNGをダウンロード</button> <button id="cardClose">閉じる</button></dialog><dialog id="bookDialog" aria-labelledby="bookHeading"><div class="book-head"><h2 id="bookHeading">END図鑑</h2><button id="closeBook">閉じる</button></div><div id="bookCount"></div><progress id="bookProgress" max="200" value="0" aria-label="END回収進捗"></progress><div id="bookError" role="alert"></div><div id="bookContent"></div></dialog><input id="gameFile" type="file" accept=".json,application/json" hidden><input id="bookFile" type="file" accept=".json,application/json" hidden><script>
+
+.title-attention{min-width:0;margin:0 0 6px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);background:rgba(112,25,52,.13);color:var(--ink);font-size:clamp(14px,2.1vw,16px);line-height:1.8;letter-spacing:normal;overflow-wrap:anywhere}
+.title-attention h2{margin:0 0 12px;color:var(--gold);font-size:clamp(16px,2.5vw,18px);font-weight:700;letter-spacing:.04em}
+.title-attention p{margin:0}
+.title-attention ul{list-style:none;padding:0;margin:12px 0}
+.title-attention li{margin:4px 0;padding-left:1em;text-indent:-1em}
+</style><main><span class="left-sparkle" aria-hidden="true">✦</span><header><small>刀剣乱舞 二次創作ブラウザゲーム</small><h1>聖夜に結ぶ</h1><svg class="thread" viewBox="0 0 600 48" aria-hidden="true"><path d="M0 26 C76 26 111 8 177 17 C233 25 260 37 289 25 C326 9 290 -3 284 13 C279 28 304 37 324 26 C363 5 395 14 439 23 C499 36 550 26 600 26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></header><nav id="gameTools" aria-label="ゲームメニュー"><button id="saveGame" hidden>セーブ</button><button id="loadGame">ロード</button><button id="openBook">END図鑑</button></nav><div id="clock"></div><h2 id="eventTitle" hidden></h2><section id="scene"></section><div id="actions"></div><section id="stats" class="stats"></section></main><dialog id="cardView" aria-label="記念画像"><img id="cardPNG" alt="聖夜に結ぶ END記念画像"><p>スマートフォンでは画像を長押しして保存できます。</p><button id="cardSave">PNGをダウンロード</button> <button id="cardClose">閉じる</button></dialog><dialog id="bookDialog" aria-labelledby="bookHeading"><div class="book-head"><h2 id="bookHeading">END図鑑</h2><button id="closeBook">閉じる</button></div><div id="bookCount"></div><progress id="bookProgress" max="200" value="0" aria-label="END回収進捗"></progress><div id="bookError" role="alert"></div><div id="bookContent"></div></dialog><input id="gameFile" type="file" accept=".json,application/json" hidden><input id="bookFile" type="file" accept=".json,application/json" hidden><script>
 const EVENTS={
   "day01": {
     "title": "知らない天井",
@@ -3914,6 +3920,14 @@ function title(){
  if(replaying)throw Error("選択履歴がタイトル画面に戻っています。");
  s=null;preview=false;run=null;endResult=null;
  render('クリスマスを間近に控え、記憶を失ってしまった審神者。\nそんなあなたの前に、恋人を名乗る刀剣男士たちが現れる。\n\n聖夜を共に過ごす相手は、あなた自身が選ばなければならない。',[['男士を指定して始める',setup],['完全ランダムで始める',()=>start([])]],'')
+ const attention=el('section',undefined,'title-attention');
+ attention.setAttribute('aria-labelledby','attention-title');
+ const heading=el('h2','ATTENTION｜事前注意事項');heading.id='attention-title';
+ attention.append(heading,el('p','本作品は『刀剣乱舞ONLINE』の非公式二次創作ゲームです。公式および関係各所とは一切関係ありません。'));
+ const warnings=el('ul');
+ ['・刀剣男士と審神者の恋愛要素','・独自の本丸設定、キャラクター解釈','・記憶喪失、虚偽、執着などの描写','・暴力、監禁、刀剣破壊、死亡などの描写','・ホラー要素および倫理的に問題のある展開'].forEach(t=>warnings.append(el('li',t)));
+ attention.append(warnings,el('p','以上の要素を含みます。苦手な方はご注意ください。'));
+ $('actions').prepend(attention);
 }
 function setup(){
  render('最初に恋人を名乗る三振りを選んでください。役割は選択後に抽選されます。');
