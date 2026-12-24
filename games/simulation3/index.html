@@ -3913,7 +3913,7 @@ function initialize(names){s={day:19,time:'朝',active:[],people:Object.fromEntr
 function title(){
  if(replaying)throw Error("選択履歴がタイトル画面に戻っています。");
  s=null;preview=false;run=null;endResult=null;
- render('クリスマスを間近に控え、記憶を失ってしまった審神者。\nそんなあなたの前に、恋人を名乗る刀剣男士たちが現れる。\n\n聖夜を共に過ごす相手は、あなた自身が選ばなければならない。',[['男士を指定して始める',setup],['完全ランダムで始める',()=>start([])]],'');nameInput()
+ render('クリスマスを間近に控え、記憶を失ってしまった審神者。\nそんなあなたの前に、恋人を名乗る刀剣男士たちが現れる。\n\n聖夜を共に過ごす相手は、あなた自身が選ばなければならない。',[['男士を指定して始める',setup],['完全ランダムで始める',()=>start([])]],'')
 }
 function setup(){
  render('最初に恋人を名乗る三振りを選んでください。役割は選択後に抽選されます。');
@@ -4135,7 +4135,7 @@ function randomDraw(){
  if(replaying){if(replaying.pos>=replaying.draws.length)throw Error('乱数履歴が不足しています。');const x=replaying.draws[replaying.pos++];run.draws.push(x);return x}
  const x=Math.random();if(run&&!preview)run.draws.push(x);return x
 }
-function start(chosen,registered=playerName){
+function start(chosen,registered='審神者'){
  playerName=registered.trim()||'審神者';if(!safeName(playerName))throw Error('審神者名が長すぎるか、使用できない文字が含まれています。');
  run={chosen:[...chosen],playerName,draws:[],trace:[]};endResult=null;preview=false;startCore(chosen);
 }
@@ -4313,7 +4313,7 @@ function replayPicker(id){
 }
 function resultText(rec){
  const real=rec.real===null?'未確定':rec.real==='F'?'なし（過去の恋人）':rec.people[rec.real];
- return ['聖夜に結ぶ',endLabel(rec.id,rec.title),'審神者名：'+rec.playerName,'主役：'+rec.main,'到達日：12月'+rec.day+'日　'+rec.time,'','配役：',...slots.map(k=>k+'：'+rec.people[k]+(rec.active.includes(k)?'（登場）':'（未登場）')),'本物の恋人：'+real,'怪異の宿主：'+rec.people.F,'最終選択：'+(rec.selectedName||'（途中終了）'),...(rec.subRole?['サブ枠：'+rec.subRole]:[]),...(rec.partnerRole?['和泉守兼定の配役：'+rec.partnerRole]:[]),...(rec.reportTarget?['政府長義の相談対象：'+rec.people[rec.reportTarget]+'（'+rec.reportTarget+'）']:[]),...Object.entries(rec.subLocks).filter(([g,n])=>n).map(([g,n])=>'サブ固定 '+g+'：'+n),'','【END本文】',rec.body].join('\n')
+ return ['聖夜に結ぶ',endLabel(rec.id,rec.title),'主役：'+rec.main,'到達日：12月'+rec.day+'日　'+rec.time,'','配役：',...slots.map(k=>k+'：'+rec.people[k]+(rec.active.includes(k)?'（登場）':'（未登場）')),'本物の恋人：'+real,'怪異の宿主：'+rec.people.F,'最終選択：'+(rec.selectedName||'（途中終了）'),...(rec.subRole?['サブ枠：'+rec.subRole]:[]),...(rec.partnerRole?['和泉守兼定の配役：'+rec.partnerRole]:[]),...(rec.reportTarget?['政府長義の相談対象：'+rec.people[rec.reportTarget]+'（'+rec.reportTarget+'）']:[]),...Object.entries(rec.subLocks).filter(([g,n])=>n).map(([g,n])=>'サブ固定 '+g+'：'+n),'','【END本文】',rec.body].join('\n')
 }
 function shareText(rec){
  return ['【刀剣乱舞・非公式ファンメイド】冬の恋愛シミュレーション「聖夜に結ぶ」','エンド：'+displayNo(rec.id),'刀剣男士：'+rec.main,SHARE_CONFIG.hashtag+' '+SHARE_CONFIG.url].join('\n')
@@ -4355,10 +4355,7 @@ function showEnd(id,k,main=null,variant=id){
  if(!replaying&&!preview)registerEnd(id,k,rec.main);
  render(rec.body,[['テキスト保存',()=>saveResult(rec)],...(RELEASE.images?[['画像保存（PNG）',()=>previewCard(rec)]]:[]),['Xでシェア',()=>shareEnd(rec)],['END図鑑を開く',openBook],['タイトルへ',title]],'END · '+displayNo(id),RELEASE.titles?rec.title:'','end:'+id);
 }
-function nameInput(){
- const wrap=el('label','審神者名（任意）','book-field'),input=el('input');input.type='text';input.maxLength=80;input.value=playerName==='審神者'?'':playerName;input.placeholder='審神者';input.autocomplete='off';
- input.oninput=()=>{playerName=input.value.trim()||'審神者'};wrap.append(input);$('actions').prepend(wrap);
-}
+
 
 
 readBook();
