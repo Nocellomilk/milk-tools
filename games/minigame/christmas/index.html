@@ -1,1 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>クリスます・マーケット</title>
+<style>
+:root{--paper:#fffaf0;--cream:#f8f0df;--ink:#28463e;--green:#31584c;--deep:#173e35;--wine:#a63f44;--red:#7d3037;--gold:#be9660;--line:#d7c5a8;--muted:#766d59;--shadow:0 8px 26px #33351d0c}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(90deg,#31584c0b 50%,transparent 50%),linear-gradient(#31584c0b 50%,transparent 50%),#f5edda;background-size:24px 24px;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #bd943d;outline-offset:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 20px 32px}
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff7df;text-align:center;padding:28px 20px 24px;border:1px solid #1e4b3c;border-radius:16px 16px 6px 6px;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(135deg,#9b3e41 0 10px,#fff1ce 10px 20px,#285344 20px 30px,#fff1ce 30px 40px)}
+.hero:before{top:0}.hero:after{bottom:0}
+.ornament{color:#e3c48a;letter-spacing:.6em;font-size:14px;margin:0 0 5px 7px}
+.english{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,6vw,48px);line-height:1.07;letter-spacing:.025em;font-weight:normal;margin:0}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:600;font-size:clamp(15px,3vw,22px);letter-spacing:.15em;margin:8px 0 0}
+.tag{display:inline-block;background:#fff2d9;color:var(--red);border:1px solid #eacb9b;border-radius:99px;padding:3px 12px;font-size:11px;font-weight:bold;letter-spacing:.08em;margin-top:12px}
+.note{margin:12px 0 16px;background:#fff9ee;border-left:4px solid var(--red);padding:9px 12px;border-radius:0 8px 8px 0;color:#5b5549;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:17px}
+.board-panel{grid-row:1 / span 2;min-width:0}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}
+h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:18px;letter-spacing:.06em;margin:0;font-weight:600}
+.en{font-family:Georgia,serif;color:var(--muted);font-size:11px;letter-spacing:.15em}
+.startrow{display:flex;align-items:center;gap:8px;margin-bottom:11px;font-size:12px;color:var(--muted)}
+.start{border:1px solid var(--line);background:#fffdf5;border-radius:8px;padding:6px 12px;font-family:Georgia,serif;font-weight:bold;letter-spacing:.12em;color:var(--green)}
+.start.current{background:var(--wine);color:#fff;border-color:var(--red)}
+.startrow .down{color:var(--gold);font-size:19px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;padding:4px 0}
+.cell{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:69px;aspect-ratio:1.08;border:1px solid #d8c7a7;border-radius:8px;background:#fff9eb;color:var(--ink);box-shadow:inset 0 -3px #eadcc1;transition:background .15s,color .15s;isolation:isolate}
+.cell:nth-child(4n+2){background:#f0f4e9}
+.cell:nth-child(4n+3){background:#f7eddf}
+.cell .num{font-family:Georgia,serif;font-size:clamp(19px,4vw,29px);line-height:1;font-weight:normal;font-variant-numeric:tabular-nums}
+.cell .small{font-size:9px;line-height:1.3;color:var(--muted);margin-top:4px;white-space:nowrap}
+.cell.passed{background:#f1eee4;color:#8d897a;box-shadow:none}
+.cell.visited{background:#e0ecd9;border-color:#8da88b;color:#254e3d;box-shadow:inset 0 -3px #bfceb4}
+.cell.visited .small{color:#31584c}
+.cell.current{background:var(--wine);border:2px solid var(--red);color:#fffdf5;box-shadow:0 0 0 2px #dbbe82,inset 0 -3px #7d3037;z-index:2}
+.cell.current .small{color:#ffebc2;font-weight:bold}
+.cell.finish:not(.current):not(.visited){border-color:var(--gold);background:#f8e8c9}
+.cell[data-dir]:after{position:absolute;z-index:3;display:grid;place-items:center;width:11px;height:11px;line-height:1;font-size:12px;font-weight:bold;color:#a88450;pointer-events:none}
+.cell[data-dir="right"]:after{content:"›";right:-12px;top:calc(50% - 5px)}
+.cell[data-dir="left"]:after{content:"‹";left:-12px;top:calc(50% - 5px)}
+.cell[data-dir="down"]:after{content:"⌄";bottom:-12px;left:calc(50% - 5px)}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #d0c0a3;border-radius:3px;vertical-align:-1px;background:#fff9eb}
+.dot.now{background:var(--wine);border-color:var(--wine)}.dot.vis{background:#e0ecd9;border-color:#8da88b}.dot.pass{background:#f1eee4;color:#a39a88}
+.statuses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:#f5ecdc;border:1px solid #eee0c6;border-radius:8px;text-align:center;padding:9px 7px}
+.stat-label{font-size:11px;color:var(--muted);display:block}
+.stat strong{font-family:Georgia,"Yu Mincho",serif;font-size:27px;line-height:1.2;font-weight:normal}
+.stat small{font-size:12px;color:var(--muted)}
+.dice-tray{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0 16px}
+.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:7px;aspect-ratio:1;border:1px solid #ceb997;border-radius:7px;background:#fffdf6;box-shadow:0 3px #dfc9a7}
+.die:not(.used){display:grid;place-items:center;grid-template-columns:1fr;grid-template-rows:1fr;color:#988461;font-family:Georgia,serif;font-size:18px;}
+.die.used{background:#e9eddf;border-color:#b5c4ac;box-shadow:0 3px #c5ceb8}
+.die.last{background:#a63f44;border-color:#7d3037;box-shadow:0 3px #7d3037}
+.pip{border-radius:50%;background:transparent;aspect-ratio:1;align-self:center;justify-self:center;width:100%;max-width:8px}
+.pip.on{background:#31584c}.last .pip.on{background:#fff7df}
+.roll{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wine);color:#fff8e7;border:1px solid var(--red);padding:12px 10px;border-radius:8px;width:100%;font-size:17px;font-weight:bold;letter-spacing:.06em;box-shadow:0 3px var(--red);}
+.roll:not(:disabled):hover{background:#8e323c;transform:translateY(-1px)}
+.roll:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.roll:disabled{background:#d4cabb;color:#746d60;border-color:#b8ad9b;box-shadow:0 3px #b8ad9b;cursor:default}
+.message{border:1px dashed #c7b38f;margin:14px 0 0;border-radius:8px;background:#fffdf5;min-height:65px;padding:10px 12px;font-size:13px;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.message b{color:var(--red)}
+.message.finished{background:#f0f4e9;border-color:#8fa48c}
+.controls{display:flex;justify-content:flex-end;margin-top:10px}
+.secondary{color:var(--green);background:transparent;border:1px solid #cdbb9f;border-radius:6px;padding:5px 10px;font-size:12px}
+.secondary:hover{background:#f2e8d6}
+.log{list-style:none;margin:0;padding:0;max-height:290px;overflow:auto}
+.log li{padding:10px 0;border-bottom:1px dashed #ded0b7;display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:center;font-size:13px}
+.log li:last-child{border-bottom:none}
+.log .turn{font-family:Georgia,serif;color:var(--muted);font-size:13px}
+.log strong{color:var(--wine);font-weight:bold}
+.empty{font-size:13px;color:var(--muted);margin:4px 0 0}
+.footer{text-align:center;font-size:11px;color:var(--muted);margin:18px 0 0}
+@media(max-width:730px){
+.wrap{padding:11px 11px 25px}.hero{padding:22px 10px 19px}.layout{grid-template-columns:minmax(0,1fr);gap:11px}.panel{padding:12px}.board-panel{grid-row:auto;order:2}.play-panel{order:1}.log-panel{order:3}
+.statuses{margin-bottom:8px}.stat{padding:5px}.stat strong{font-size:24px}
+.dice-tray{max-width:310px;margin:9px auto 12px}.die{min-width:0;max-height:42px;padding:6px}
+.roll{padding:10px;font-size:16px}.message{min-height:0;padding:8px 10px;margin-top:10px}.controls{margin-top:7px}.section-title{margin-bottom:8px}
+.cell{min-height:44px;aspect-ratio:1.05;border-radius:6px}.board{gap:8px}.cell[data-dir="right"]:after{right:-10px}.cell[data-dir="left"]:after{left:-10px}.cell[data-dir="down"]:after{bottom:-10px}.cell .small{font-size:8px;margin-top:3px}.legend{gap:8px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--red:#790C30;--wine:#A23C5C;--green:#304F3A;--sage:#8EAA79;--cream:#F5EFE2;--pink:#C58F98;--ink:var(--green);--jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+[hidden]{display:none!important}
+body{background:radial-gradient(#a23c5c19 1px,transparent 1px) center/15px 15px var(--cream);font:16px/1.75 var(--jp);overflow-wrap:anywhere;min-height:100vh;display:flex;flex-direction:column}
+body:before,body:after{content:'';height:19px;border-block:3px double var(--sage);background:linear-gradient(90deg,#790c3080 50%,transparent 50%),linear-gradient(#790c3080 50%,transparent 50%),var(--pink);background-size:20px 20px}
+body:after{margin-top:auto}.wrap{width:100%}
+.hero{background:var(--cream);color:var(--red);border-color:var(--pink);margin-bottom:16px;padding-block:18px}
+.hero:before,.hero:after{height:1px;background:var(--sage);margin:5px}
+.english{font:normal clamp(26px,6vw,54px)/1.1 "Yeseva One",Georgia,serif;letter-spacing:0}
+.ornament{color:var(--wine)}h1,h2{font-family:var(--jp)}h1{color:var(--green);font-size:17px}
+.en{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px "Cormorant Garamond",Georgia,serif;color:var(--green);letter-spacing:.1em}
+.en:before,.en:after{content:'';width:1.7em;border-top:1px solid var(--sage)}
+.panel{outline:1px dashed var(--pink);outline-offset:-6px;min-width:0}
+.card{max-width:640px;margin:auto;padding:24px clamp(17px,4vw,36px)}
+.card .en{font-size:23px;color:var(--red)}
+button,button.roll{background:var(--green);color:var(--cream);border:4px double var(--cream);border-radius:9px;padding:9px;width:100%;min-height:46px;touch-action:manipulation;font-weight:bold;box-shadow:none;overflow-wrap:anywhere}
+button:hover,button.roll:hover{background:var(--red)}
+.secondary{width:auto;color:var(--green);min-height:40px;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+label{display:flex;align-items:center;gap:6px;padding:8px;background:var(--cream);border-radius:7px;cursor:pointer;min-height:46px;font-size:15px}
+input{accent-color:var(--red);min-width:0;margin:0}input[type=radio]{flex:none}
+label:has(:checked){box-shadow:inset 0 0 0 1px var(--wine);color:var(--red);background:#f8e7e4}
+.names label{font:bold 19px Georgia;color:var(--red);background:none;padding:0}
+.names input{font:16px var(--jp);padding:10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);width:100%}
+fieldset{min-width:0;border:0;border-top:1px solid var(--line);padding:0;margin:18px 0 6px}legend{padding-right:12px;font-weight:bold}
+#resume{margin-bottom:16px}#warning,#notice,#people,#title{text-align:center;white-space:pre-wrap;color:var(--red);margin-bottom:10px}#warning:empty{display:none}
+#title{font-size:23px;border-block:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--red);padding:8px 0}
+#full,#ending,.prose{white-space:pre-wrap;line-height:1.85}
+.message{font-size:16px;display:block}.message h2{color:var(--red);margin:5px 0 10px}.message button{margin-top:8px}.message small{display:block;font-size:14px}
+.log{max-height:420px}.log details{border-bottom:1px dotted var(--pink)}
+.board .cell{background:var(--tile);color:#233529;box-shadow:inset 0 -3px #0001;width:100%;min-height:0}
+.cell .small,.cell.current .small{color:inherit;font-size:12px}
+.cell.passed{background:linear-gradient(#fff8,#fff8),var(--tile);border-style:dashed}
+.cell.visited{border:2px solid var(--green)}
+.cell.current{background:var(--red);color:white;border-color:var(--paper);box-shadow:0 0 0 2px var(--red)}
+.cell:before{content:attr(data-mark) attr(data-time);position:absolute;left:3px;top:0;font:bold 11px var(--jp)}
+.cell.passed:before{font-size:16px;line-height:1}
+.legend{color:var(--ink);font-size:13px;gap:8px}
+.die{min-width:0;padding:5px;gap:2px}.die.last{background:var(--wine)}
+@media(max-width:900px){.cell .num{font-size:20px}.cell .small{font-size:10px;margin-top:1px}.cell:before{font-size:9px}.cell{padding-top:7px}.section-title .en:before,.section-title .en:after{display:none}}
+@media(max-width:450px){#relations{grid-template-columns:1fr}.pair label{font-size:14px}.cell .num{font-size:16px}.cell .small{font-size:9px}.cell:before{font-size:8px;left:1px}.board{gap:7px}.board .cell{min-height:41px}.section-title .en{font-size:11px}.card .en{font-size:18px}.section-title h2{font-size:16px}.panel{padding:14px}.pair button{font-size:14px}}
 
+.cell.happening .small{font-size:10px;font-weight:700;letter-spacing:-.04em}
+@media(max-width:450px){.cell.happening .small{font-size:clamp(6px,2.15vw,10px)}}
+@media(prefers-reduced-motion:no-preference){.rolling .last{animation:pop .28s ease-out}@keyframes pop{from{transform:rotate(-45deg) scale(.65)}}}
+</style><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Yeseva+One&amp;family=Zen+Maru+Gothic:wght@400;700&amp;display=swap">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<p class="ornament" aria-hidden="true">✧ ❅ ✧</p>
+<p class="english">Christmasu Market</p>
+<h1>クリスます・マーケット</h1>
+</header>
+<div id="warning" role="alert"></div>
+<form id="setup" class="panel card">
+<button type="button" id="resume" hidden>続きから</button>
+<div class="en">Invitation</div>
+<p>ダイスを6個、ひとつずつ振って、二人で全36マスのマーケットを巡ります。1が続けて出たら、一度だけダイスを1個プレゼント！</p>
+
+<div class="pair names"><label>A<input id="a" maxlength="80" placeholder="名前を入力" required></label><label>B<input id="b" maxlength="80" placeholder="名前を入力" required></label></div>
+<fieldset><legend>二人の関係</legend><div class="pair" id="relations"></div></fieldset>
+<button id="begin">マーケットへ出かける</button>
+</form>
+<section hidden class="panel card" id="end">
+<div class="en">Christmas Memories</div>
+<div id="people"></div><h2 id="title"></h2>
+<p id="ending"></p>
+<details><summary>思い出ログを読む</summary><div id="full"></div></details>
+<div class="pair"><button id="txt">ログを保存（TXT）</button><button id="png">思い出画像を保存</button><button id="share">Xでシェア</button><button id="again">もう一度遊ぶ</button></div>
+<div id="notice" role="status"></div>
+</section>
+<main hidden id="game" class="layout">
+<section class="panel board-panel" aria-labelledby="board-title">
+<div class="section-title"><h2 id="board-title">クリスマスマーケット</h2><span class="en">36 SPACES</span></div>
+<div class="startrow"><span id="start" class="start current" aria-current="location">START</span><span class="down" aria-hidden="true">↓</span><span>1番のマスへ進みます</span></div>
+<div id="board" class="board" aria-label="36マスのすごろく盤面"></div>
+<div class="legend" id="legend"></div>
+</section>
+<section class="panel play-panel" aria-labelledby="play-title">
+<div class="section-title"><h2 id="play-title">ダイス</h2><span class="en">DICE</span></div>
+<div class="statuses"><div class="stat"><span class="stat-label">残りダイス</span><strong id="remaining">6</strong><small> / 6 個</small></div><div class="stat"><span class="stat-label">現在地</span><strong id="position">START</strong><small id="position-unit"></small></div></div>
+<div id="dice-tray" class="dice-tray" aria-label="ダイスの使用状況"></div>
+<button id="roll" class="roll" type="button"><span aria-hidden="true">⚄</span><span>ダイスを振る</span></button>
+<div class="message" id="message" role="status" aria-live="polite">ダイスを振ると、出た目の分だけ進みます。</div>
+<div class="controls"><button id="reset" type="button" class="secondary">はじめから</button></div>
+</section>
+<section class="panel log-panel" aria-labelledby="log-title">
+<div class="section-title"><h2 id="log-title">今回の足あと</h2><span class="en">MEMORIES</span></div>
+<p id="empty" class="empty">まだダイスを振っていません。</p>
+<ol class="log" id="log" aria-label="出目と停止マスのログ"></ol>
+</section>
+</main>
+</div><script>
+"use strict";const KEY="christmasu.original.v1";
+const [D,E,areas]=[{"f01": {"k": 0, "title": "雪だるまのフランクフルト", "a": 0, "time": "昼夕方夜", "v": [["串に刺さった丸いソーセージが、雪だるまのように可愛らしく飾りつけられている。二人はそれぞれ一串ずつ購入した。食べてしまうのが少し惜しい見た目だが、焼きたてのソーセージは期待以上のおいしさだった。", [], ""]]}, "f02": {"k": 0, "title": "冬のごちそう", "a": 0, "time": "昼夕方夜", "v": [["大きな鍋から、ビーフシチューのいい香りが漂ってくる。柔らかく煮込まれた牛肉と野菜、濃厚なソース。パンを浸して食べれば、冷えた身体もお腹の中から温まっていく。", [], ""]]}, "f03": {"k": 0, "title": "黄金色のシュニッツェル", "a": 0, "time": "昼夕方夜", "v": [["注文を受けてから揚げる、大きなシュニッツェルの屋台を見つけた。薄く伸ばした肉を包む衣は、驚くほど軽くてサクサクだ。", [["レモンを搾る", "爽やかな酸味が加わり、最後までさっぱりと食べられた。"], ["特製ソースをかける", "店自慢の濃厚なソースと、香ばしい衣の組み合わせを堪能した。"]], ""]]}, "f04": {"k": 0, "title": "大きなプレッツェル", "a": 0, "time": "昼夕方夜", "v": [["顔ほどもある大きなプレッツェルが売られている。せっかくなので一つ購入し、二人で分けて食べることにした。表面にまぶされた岩塩が、噛むほどに広がるパンの甘みを引き立てている。", [], ""]]}, "f05": {"k": 0, "title": "とろけるチーズ", "a": 0, "time": "昼夕方夜", "v": [["大きなチーズの断面を温め、とろけた部分を削り取って料理にかけてくれる店だ。二人は目の前で流れ落ちるラクレットチーズに釘付けになった。", [["じゃがいもを選ぶ", "ほくほくのじゃがいもに濃厚なチーズが絡む、冬にぴったりの一皿だ。"], ["バゲットを選ぶ", "香ばしく焼かれたバゲットと、とろけるチーズの食感を楽しんだ。"]], ""]]}, "f06": {"k": 0, "title": "ソーセージ食べ比べ", "a": 0, "time": "昼夕方夜", "v": [["ハーブ入り、燻製、粗挽きなど、様々な種類のソーセージを少しずつ楽しめる盛り合わせを注文した。それぞれ異なる香りや食感を味わいながら、二人でお気に入りの味を探した。", [], ""]]}, "f07": {"k": 0, "title": "焼きたてのパン", "a": 0, "time": "昼夕方夜", "v": [["小さな屋台の奥から、焼きたてのパンが運ばれてくる。冷たい冬の空気の中では、その香りがいっそう魅力的に感じられた。", [["ガーリックバターのパン", "香ばしいガーリックと溶けたバターの風味を楽しんだ。"], ["チーズ入りのパン", "パンを割ると、中から温かなチーズが顔を覗かせた。"], ["シナモンシュガーのパン", "甘く香るシナモンが、クリスマス気分を盛り上げてくれた。"]], ""]]}, "f08": {"k": 0, "title": "冬のスープ屋さん", "a": 0, "time": "昼夕方夜", "v": [["湯気を立てるスープの鍋がいくつも並んでいる。二人は気になるスープを注文し、少し足を休めることにした。", [["オニオンスープ", "じっくり炒めた玉ねぎの甘みが身体に染み渡る。"], ["クラムチャウダー", "魚介の旨味とクリーミーな味わいを堪能した。"], ["かぼちゃのポタージュ", "優しい甘さと滑らかな口当たりに、ほっと一息ついた。"]], ""]]}, "f09": {"k": 0, "title": "揚げたてチュロス", "a": 1, "time": "昼夕方夜", "v": [["目の前で揚げられたチュロスに、たっぷりと砂糖がまぶされていく。二人はそれぞれ好きな味を選び、まだ温かいうちに食べ歩きを楽しんだ。", [["シナモンシュガー"], ["チョコレート"], ["ストロベリー"]], ""]]}, "f10": {"k": 0, "title": "クリスマスの焼き菓子", "a": 1, "time": "昼夕方夜", "v": [["星やハート、クリスマスツリーの形をしたレープクーヘンが並ぶ屋台。色鮮やかなアイシングの飾りが、どれも可愛らしい。二人は気に入ったものを選び、香辛料の効いた独特の味わいを楽しんだ。", [], ""]]}, "f11": {"k": 0, "title": "雪化粧のシュトレン", "a": 1, "time": "昼夕方夜", "v": [["粉砂糖をまとったシュトレンが、薄く切り分けられて売られている。生地に練り込まれたドライフルーツやナッツの風味を、少しずつ噛みしめながら味わった。クリスマスならではのお菓子に、二人ともすっかり満足した。", [], ""]]}, "f12": {"k": 0, "title": "星降るワッフル", "a": 1, "time": "昼夕方夜", "v": [["星形の焼きたてワッフルに、好きなトッピングを乗せてもらえるらしい。ショーケースには色とりどりのソースや果物が並んでいる。", [["ベリーとホイップクリーム", "赤と白の華やかな、クリスマスカラーのワッフルが完成した。"], ["チョコレートとナッツ", "濃厚なチョコレートに、ナッツの香ばしさがよく合う。"], ["メープルシロップとバター", "シンプルながらも間違いのない組み合わせを堪能した。"]], ""]]}, "f13": {"k": 0, "title": "林檎のお菓子", "a": 1, "time": "昼夕方夜", "v": [["薄い生地で林檎を包んだ、アップルシュトゥルーデルを購入した。温かな林檎の甘酸っぱさとシナモンの香りが、口いっぱいに広がる。添えられたバニラソースまで、残さずおいしくいただいた。", [], ""]]}, "f14": {"k": 0, "title": "焼きマシュマロ", "a": 1, "time": "昼夕方夜", "v": [["串に刺したマシュマロを、自分で炙って食べられる屋台を見つけた。二人は焼き加減に気をつけながら、マシュマロをくるくると回す。こんがり焼けた表面の下には、とろとろに溶けた甘いマシュマロが待っていた。", [], ""]]}, "f15": {"k": 0, "title": "真冬のアイスクリーム", "a": 1, "time": "昼夕方夜", "v": [["温かい料理が並ぶ中、あえてアイスクリームを販売している店があった。寒空の下で食べる冷たいデザートも、これはこれで悪くない。", [["濃厚バニラ"], ["ラムレーズン"], ["ピスタチオ"]], "選んだアイスクリームを味わった後は、二人揃って温かい飲み物が恋しくなった。"]]}, "f16": {"k": 0, "title": "小さなお菓子の家", "a": 1, "time": "昼夕方夜", "v": [["クッキーの壁、チョコレートの屋根、砂糖菓子の煙突。手のひらに収まるほどの小さなお菓子の家が売られていた。\n\n二人は一軒を購入し、少しずつ解体しながら食べることにした。可愛らしい家は、あっという間に跡形もなくなってしまった。", [], ""]]}, "f17": {"k": 0, "title": "グリューワイン", "a": 2, "time": "昼夕方夜", "v": [["赤いワインに果物や香辛料を加えた、クリスマスマーケット定番の飲み物だ。ノンアルコールのものも用意されているらしい。", [["グリューワイン", "果実の甘みとスパイスの芳醇な香りを楽しんだ。"], ["ノンアルコールグリューワイン", "葡萄の豊かな風味と香辛料の香りが、身体をじんわりと温めてくれた。"]], ""]]}, "f18": {"k": 0, "title": "冬の果実のポンチ", "a": 2, "time": "昼夕方夜", "v": [["オレンジや林檎、ベリーなどを使った、温かなフルーツポンチを注文した。色鮮やかな果物が浮かぶカップは、見た目にも楽しい。甘酸っぱい飲み物をゆっくり味わい、二人は再び歩き出した。", [], ""]]}, "f19": {"k": 0, "title": "山盛りホットココア", "a": 2, "time": "昼夕方夜", "v": [["カップからこぼれ落ちそうなほど、たくさんのトッピングが乗ったホットココアが売られている。", [["山盛りホイップクリーム", "ふわふわのクリームを少しずつ溶かしながら、濃厚なココアを楽しんだ。"], ["山盛りマシュマロ", "温かなココアに浮かぶマシュマロが、次第に柔らかく溶けていった。"], ["両方乗せる", "クリームとマシュマロで埋め尽くされた、なんとも贅沢な一杯になった。"]], ""]]}, "f20": {"k": 0, "title": "聖夜の紅茶", "a": 2, "time": "昼夕方夜", "v": [["クリスマス限定のブレンドティーを扱う店に立ち寄った。並べられた茶葉は、どれも冬らしい華やかな香りがする。", [["オレンジとシナモン", "爽やかな柑橘と甘いスパイスの香りを楽しんだ。"], ["ストロベリーとバニラ", "お菓子のような甘い香りに包まれた。"], ["林檎と蜂蜜", "優しくまろやかな風味に、ゆったりとした気持ちになった。"]], ""]]}, "f21": {"k": 0, "title": "スパイス香る珈琲", "a": 2, "time": "昼夕方夜", "v": [["珈琲の香ばしさに誘われ、二人は小さなドリンクスタンドを訪れた。冬限定のアレンジメニューが充実しているようだ。", [["ジンジャーブレッドラテ", "生姜やシナモンの香りが、クリスマスのお菓子を思わせる。"], ["キャラメルナッツラテ", "キャラメルの甘みとナッツの風味がよく調和している。"], ["シナモンコーヒー", "すっきりとした苦みに、シナモンの芳香が加わった。"]], ""]]}, "f22": {"k": 0, "title": "温かな林檎", "a": 2, "time": "昼夕方夜", "v": [["林檎を使ったホットドリンクの屋台を見つけた。甘酸っぱい林檎の果汁に、シナモンスティックが添えられている。両手でカップを包みながら飲むと、指先まで少しずつ温かくなっていく。", [], ""]]}, "f23": {"k": 0, "title": "乾杯の時間", "a": 2, "time": "昼夕方夜", "v": [["様々な飲み物を扱う屋台で、二人はそれぞれ好きなものを注文した。\n\nせっかくのクリスマスなのだからと、互いのカップを軽く合わせる。小さな乾杯を済ませ、今日という特別な日のひとときを味わった。", [], ""]]}, "f24": {"k": 0, "title": "夜景と温かな一杯", "a": 9, "time": "夜", "v": [["飲み物を片手に、会場を見渡せる高台までやってきた。眼下には明かりを灯した屋台が並び、クリスマスマーケット全体が宝石箱のように輝いている。\n\n二人は美しい景色を眺めながら、温かな飲み物をゆっくりと味わった。", [], ""]]}, "s01": {"k": 1, "title": "クリスマスの菓子缶", "a": 1, "time": "昼夕方夜", "v": [["雪景色やクリスマスの街並みが描かれた、美しい菓子缶が並んでいる。中にはクッキーやチョコレートが詰められているらしい。食べ終わった後も小物入れとして使えそうだ。", [["赤い缶", "暖炉のある部屋とクリスマスツリーが描かれた、温かみのある菓子缶を購入した。"], ["青い缶", "雪の降る夜の街並みが描かれた、幻想的な菓子缶を購入した。"], ["緑の缶", "森の動物たちのクリスマスを描いた、可愛らしい菓子缶を購入した。"]], ""]]}, "s02": {"k": 1, "title": "お揃いのマグカップ", "a": 4, "time": "昼夕方夜", "v": [["クリスマスマーケット限定のマグカップが売られていた。今日の記念に、二人で一つずつ購入することにした。", [["同じ柄にする", "まったく同じデザインのマグカップを二つ購入した。"], ["色違いにする", "赤と緑の、クリスマスらしい色違いのマグカップを選んだ。"], ["対になる柄にする", "二つ並べると一枚の絵になる、素敵なマグカップを選んだ。"]], ""]]}, "s03": {"k": 1, "title": "テディベアの店", "a": 4, "time": "昼夕方夜", "v": [["サンタクロースやトナカイの衣装を着たテディベアが、店先にずらりと並んでいる。大きさも表情も様々で、眺めているだけでも楽しい。二人はしばらく足を止め、お気に入りの一体を探した。", [], ""]]}, "s04": {"k": 1, "title": "小さなクリスマスツリー", "a": 4, "time": "昼夕方夜", "v": [["手軽に飾れる卓上サイズのクリスマスツリーが売られている。小さいながらも飾りつけは本格的で、部屋の一角を華やかに彩ってくれそうだ。", [["王道のクリスマスカラー", "赤と金のオーナメントが輝く、伝統的なツリーを選んだ。"], ["ホワイトクリスマス", "雪をまとった枝に銀色の飾りが揺れる、清楚なツリーを選んだ。"], ["お菓子のクリスマス", "キャンディやクッキーを模した飾りがついた、愉快なツリーを選んだ。"]], ""]]}, "s05": {"k": 1, "title": "ツリーを彩るもの", "a": 4, "time": "昼夕方夜", "v": [["硝子玉、金色の星、木彫りの天使。様々なオーナメントが吊り下げられ、店先を彩っている。二人は気に入った飾りをそれぞれ選んだ。今年のクリスマスの思い出が、また一つ増えた。", [], ""]]}, "s06": {"k": 1, "title": "花を閉じ込めたツリー", "a": 4, "time": "昼夕方夜", "v": [["透明な硝子で作られた、小さなクリスマスツリーを見つけた。その内側には色とりどりのドライフラワーが閉じ込められている。", [["赤い花", "華やかな赤い花を閉じ込めたツリーを購入した。"], ["白い花", "繊細な白い花を閉じ込めた、雪景色のようなツリーを購入した。"], ["色とりどりの花", "小さな花畑を閉じ込めたような、彩り豊かなツリーを購入した。"]], ""]]}, "s07": {"k": 1, "title": "ガラスの動物たち", "a": 4, "time": "昼夕方夜", "v": [["手のひらに収まる小さなガラス細工の動物たちが、店の明かりを反射してきらきらと輝いている。", [["白い兎"], ["青い小鳥"], ["琥珀色の狐"], ["透明なトナカイ"]], "丁寧に包んでもらったガラス細工を、大切に持ち帰ることにした。"]]}, "s08": {"k": 1, "title": "冬の香り", "a": 4, "time": "昼夕方夜", "v": [["アロマキャンドルの専門店に立ち寄った。蓋を開けると、それぞれ異なる冬の香りが漂ってくる。", [["林檎とシナモン", "温かなアップルパイを思わせる、甘い香りのキャンドル。"], ["モミの木", "冬の森を散策しているような、すっきりとした香りのキャンドル。"], ["バニラと蜂蜜", "暖かな部屋で過ごすひとときに似合う、優しい香りのキャンドル。"]], "二人は気に入った香りのキャンドルを購入した。"]]}, "s09": {"k": 1, "title": "聖夜の音色", "a": 4, "time": "昼夕方夜", "v": [["小さなオルゴールが並ぶ店から、聞き覚えのあるクリスマスの旋律が流れてくる。店員は気になる品を手に取って、実際に音色を聴かせてくれた。\n\n二人はしばらく耳を傾け、特に気に入った一品を購入した。", [], ""]]}, "s10": {"k": 1, "title": "温かな手袋", "a": 4, "time": "昼夕方夜", "v": [["ふわふわの毛糸で編まれた手袋が並んでいる。試しに手を入れてみると、冷えていた指先がすぐに温かくなった。", [["ミトン型", "丸みのある可愛らしい手袋を選んだ。"], ["五本指型", "使い勝手のよさそうな手袋を選んだ。"], ["指先の出る型", "ちょっとした作業にも便利な手袋を選んだ。"]], ""]]}, "s11": {"k": 1, "title": "マフラーの試着", "a": 4, "time": "昼夕方夜", "v": [["色とりどりのマフラーが並ぶ店で、二人は互いに似合いそうなものを探すことにした。普段なら自分で選ばない色や柄も、実際に巻いてみれば意外によく似合う。思いがけない発見のある買い物になった。", [], ""]]}, "s12": {"k": 1, "title": "冬の装い", "a": 4, "time": "昼夕方夜", "v": [["冬物の帽子やイヤーマフを扱う店に立ち寄った。防寒はもちろん、見た目にも楽しい品物が揃っている。", [["ポンポンのついたニット帽"], ["ふわふわのイヤーマフ"], ["クラシカルなベレー帽"], ["トナカイの角がついた帽子"]], "二人は選んだ品を試着し、鏡を覗き込んだ。"]]}, "s13": {"k": 1, "title": "木彫りの人形", "a": 4, "time": "昼夕方夜", "v": [["兵隊の姿をしたくるみ割り人形や、煙突掃除人、森の動物たち。精巧な木彫りの人形が並んでいる。店員からそれぞれの人形にまつわる話を聞きながら、二人はゆっくりと店内を見て回った。", [], ""]]}, "s14": {"k": 1, "title": "小さな銀世界", "a": 4, "time": "昼夕方夜", "v": [["スノードームの中に、小さな冬の世界が広がっている。ひっくり返すと、細かな雪がゆっくりと降り積もっていく。", [["雪に覆われた洋館"], ["煌びやかなクリスマスツリー"], ["プレゼントを運ぶサンタクロース"], ["冬の森に佇む鹿"]], "二人はお気に入りの景色を選び、小さな雪景色を持ち帰ることにした。"]]}, "s15": {"k": 1, "title": "クリスマスカード", "a": 4, "time": "昼夕方夜", "v": [["箔押しの美しいカードや、開くと立体的な飾りが飛び出すカードが並ぶ店を見つけた。誰かに贈るのも、自分の手元に残すのも素敵だ。", [["大切な人へ贈る", "相手の喜ぶ顔を想像しながら、ぴったりの絵柄を選んだ。"], ["今日の記念にする", "クリスマスマーケットの思い出と一緒に残しておきたい一枚を選んだ。"]], ""]]}, "s16": {"k": 1, "title": "冬の宝石", "a": 4, "time": "昼夕方夜", "v": [["雪の結晶や星、月をかたどったアクセサリーが、ベルベットの上に飾られている。華奢なものから存在感のあるものまで、どれも冬の装いによく似合いそうだ。\n\n二人は気になる品を手に取って、細かな細工や石の輝きを楽しんだ。", [], ""]]}, "s17": {"k": 1, "title": "限定ブレンドの茶葉", "a": 2, "time": "昼夕方夜", "v": [["クリスマス限定の紅茶缶が並ぶ店を訪れた。店員が茶葉の見本を開けて、それぞれの香りを試させてくれる。", [["アップルダージリン", "林檎の甘い香りと、ダージリンの華やかな風味を楽しめる茶葉を購入した。"], ["クリスマススパイス", "オレンジやシナモンを合わせた、冬らしい茶葉を購入した。"], ["ホワイトベリーティー", "ベリーと白い花の香りを合わせた、優雅な茶葉を購入した。"]], ""]]}, "s18": {"k": 1, "title": "珈琲のお土産", "a": 2, "time": "昼夕方夜", "v": [["クリスマス限定の珈琲豆が売られている。袋には雪景色やサンタクロースのイラストが描かれ、贈り物にもよさそうだ。二人は好みの焙煎や香りについて店員に相談しながら、持ち帰る珈琲豆を選んだ。", [], ""]]}, "s19": {"k": 1, "title": "おうちでクリスマス", "a": 8, "time": "昼夕方夜", "v": [["持ち帰り用の焼き菓子を販売する店には、リボンで飾られた箱が積み上げられている。家に帰ってからも、クリスマスマーケットの味を楽しめそうだ。", [["シュトレン"], ["クリスマスクッキーの詰め合わせ"], ["チョコレートの詰め合わせ"]], "綺麗に包装されたお菓子を受け取り、帰宅後の楽しみが一つ増えた。"]]}, "s20": {"k": 1, "title": "お土産選び", "a": 8, "time": "昼夕方夜", "v": [["せっかくクリスマスマーケットに来たのだからと、二人はお土産を探すことにした。お菓子や雑貨、ちょっとした実用品まで、贈り物にぴったりの品々が揃っている。\n\n何を選ぼうかと相談しながら店内を巡る時間も、楽しい思い出の一部になった。", [], ""]]}, "s21": {"k": 1, "title": "今年だけの記念品", "a": 8, "time": "昼夕方夜", "v": [["今年の開催を記念して作られた、限定グッズの販売所を見つけた。年号とマーケットのロゴが入った品物は、今年しか手に入らないものらしい。", [["記念ピンバッジ"], ["記念キーホルダー"], ["記念プレート"], ["記念ポストカード"]], "二人は今日という日を形に残す、小さな記念品を手に入れた。"]]}, "s22": {"k": 1, "title": "秘密の福袋", "a": 8, "time": "昼夕方夜", "v": [["赤や緑、金色の袋に包まれたクリスマス福袋が並んでいる。中身は開けてみてのお楽しみだ。", [["赤い袋", "クリスマス柄の靴下、マグカップ、焼き菓子が入っていた。"], ["緑の袋", "木製オーナメント、小さなキャンドル、紅茶が入っていた。"], ["金色の袋", "ガラス細工、星形のブローチ、チョコレートが入っていた。"]], "思いがけない品物との出会いに、二人は開封のひとときを楽しんだ。"]]}, "s23": {"k": 1, "title": "互いへのプレゼント", "a": 8, "time": "昼夕方夜", "v": [["二人は今日の記念に、互いへの小さなクリスマスプレゼントを選ぶことにした。相手が使っているところや、喜んでくれる姿を想像しながら、店内を見て回る。\n\n選んだ品はそれぞれ綺麗に包装してもらった。贈り物の中身は、開けてからのお楽しみだ。", [], ""]]}, "s24": {"k": 1, "title": "最後の一品", "a": 8, "time": "昼夕方夜", "v": [["人気商品の棚に、最後の一つだけが残っている。マーケット限定の、小さなテディベアがついたスノードームだ。", [["購入する", "せっかくの巡り合わせだと、最後の一品を購入した。今日の幸運を形にしたような、素敵な記念品になった。"], ["購入せずに見送る", "可愛らしいスノードームを目に焼きつけ、店を後にした。きっと次に訪れた誰かの、素敵なクリスマスプレゼントになるだろう。"]], ""]]}, "t01": {"k": 2, "title": "手作りキャンドル", "a": 5, "time": "昼夕方夜", "v": [["色とりどりの蝋や香料が並ぶ、キャンドル作りの体験コーナーを訪れた。好きな材料を組み合わせ、自分だけのキャンドルを作ることができるらしい。", [["赤と金のキャンドル", "クリスマスらしい華やかなキャンドルが完成した。"], ["白と水色のキャンドル", "冬の雪景色を思わせる、涼やかなキャンドルが完成した。"], ["色とりどりのキャンドル", "様々な色が重なった、世界に一つだけのキャンドルが完成した。"]], ""]]}, "t02": {"k": 2, "title": "冬のリース", "a": 5, "time": "昼夕方夜", "v": [["モミの枝を土台に、木の実やリボン、様々な飾りを取りつけていく。二人は材料を吟味しながら、思い思いのクリスマスリースを作った。", [["木の実と赤いリボン", "温かみのある伝統的なリースが完成した。"], ["白い花と銀色の飾り", "雪をまとったような上品なリースが完成した。"], ["ドライオレンジとシナモン", "見た目だけでなく、香りも楽しめるリースが完成した。"]], ""]]}, "t03": {"k": 2, "title": "手のひらの銀世界", "a": 5, "time": "昼夕方夜", "v": [["透明な容器の中に、好きな風景を作るスノードームのワークショップだ。小さな飾りを配置し、雪に見立てた細かな粒を加えて仕上げる。", [["雪の降る街並み"], ["動物たちの住む冬の森"], ["プレゼントが並ぶクリスマスツリー"]], "完成したスノードームをそっと振ると、二人が作った小さな世界に雪が舞い始めた。"]]}, "t04": {"k": 2, "title": "世界に一つのオーナメント", "a": 5, "time": "昼夕方夜", "v": [["無地のオーナメントに、自由に絵を描いたり飾りをつけたりできるコーナーを見つけた。二人は好きな色や模様を選び、それぞれのオーナメントを仕上げた。\n\n市販のものとはひと味違う飾りが、今年のクリスマスの思い出になりそうだ。", [], ""]]}, "t05": {"k": 2, "title": "お菓子の家づくり", "a": 5, "time": "昼夕方夜", "v": [["クッキーの壁や屋根、色とりどりの砂糖菓子を組み合わせて、小さな家を作ることになった。アイシングで部品を接着しながら、屋根や窓を飾りつけていく。", [["雪をかぶった山小屋"], ["キャンディで飾ったお菓子屋さん"], ["チョコレートでできた小さなお城"]], "食べてしまうのが惜しいほど、可愛らしいお菓子の家が完成した。"]]}, "t06": {"k": 2, "title": "クッキーのお絵描き", "a": 5, "time": "昼夕方夜", "v": [["焼き上がったクッキーに、色つきのアイシングで絵を描く体験に参加した。星や雪だるま、トナカイなど、様々な形のクッキーが用意されている。\n\n二人は細かな模様を描き加えながら、個性豊かなクリスマスクッキーを完成させた。", [], ""]]}, "t07": {"k": 2, "title": "小さなぬいぐるみ", "a": 5, "time": "昼夕方夜", "v": [["好きなぬいぐるみを選び、衣装や小物を組み合わせて仕上げるワークショップだ。", [["サンタクロースの衣装"], ["トナカイの着ぐるみ"], ["毛糸の帽子とマフラー"], ["星の飾りがついたケープ"]], "冬の装いに着替えたぬいぐるみは、なんだか誇らしげに見えた。"]]}, "t08": {"k": 2, "title": "手作りのクリスマスカード", "a": 5, "time": "昼夕方夜", "v": [["色紙やレース、金銀の箔、様々なシールが用意されたカード作りのコーナー。二人は好きな材料を選び、切ったり貼ったりしながらカードを仕上げた。\n\n誰かに贈るにしても、自分の手元に残すにしても、特別な一枚になりそうだ。", [], ""]]}, "t09": {"k": 2, "title": "聖夜の演奏会", "a": 3, "time": "昼夕方夜", "v": [["ステージでは楽器の生演奏が行われていた。軽やかな弦楽器の音色と温かな管楽器の響きが、賑やかな会場に広がっていく。\n\n二人はしばらく足を止め、冬の空気の中で奏でられるクリスマスの音楽を楽しんだ。", [], ""]]}, "t10": {"k": 2, "title": "クリスマスの合唱", "a": 3, "time": "昼夕方夜", "v": [["聖歌隊がステージに並び、澄んだ歌声を響かせている。美しく重なり合う声に、観客たちも静かに耳を傾けていた。\n\n最後の音が消えると、大きな拍手が広場を包んだ。", [], ""]]}, "t11": {"k": 2, "title": "サンタクロースの登場", "a": 3, "time": "昼夕方夜", "v": [["大きな袋を背負ったサンタクロースがステージに現れると、観客から歓声が上がった。軽妙な挨拶や楽しい身振りで、会場はたちまち笑顔に溢れていく。\n\n二人も集まった観客に混ざって、愉快なクリスマスショーを楽しんだ。", [], ""]]}, "t12": {"k": 2, "title": "冬の大道芸", "a": 3, "time": "昼夕方夜", "v": [["華やかな衣装をまとった大道芸人が、人々を集めている。", [["ジャグリング", "次々と宙を舞う色鮮やかな道具に、観客から歓声が上がった。"], ["マジックショー", "何もなかったはずの場所から現れたプレゼントに、会場がどよめいた。"], ["バルーンアート", "細長い風船が、あっという間に可愛らしい動物の姿に変わっていった。"]], "二人は楽しい芸の数々に、惜しみない拍手を送った。"]]}, "t13": {"k": 2, "title": "小さな人形劇", "a": 3, "time": "昼夕方夜", "v": [["ステージに設けられた小さな舞台で、クリスマスを題材にした人形劇が始まった。\n\nプレゼントを届けようと奮闘する人形たちの物語は、愉快で、どこか心温まるものだった。幕が下りる頃には、広場いっぱいに笑い声と拍手が響いていた。", [], ""]]}, "t14": {"k": 2, "title": "聖夜のパレード", "a": 3, "time": "昼・夕方", "v": [["陽気な音楽とともに、華やかな衣装を着た人々の行列がやってきた。サンタクロースにトナカイ、雪だるまや星を模した衣装まで、実に賑やかだ。\n\n二人は沿道に並び、手を振りながらクリスマスのパレードを見送った。", [], ""]]}, "t15": {"k": 2, "title": "運試しのくじ引き", "a": 6, "time": "昼夕方夜", "v": [["クリスマス仕様に飾られた抽選箱を見つけた。大小様々な景品が並べられており、何が当たるかは引いてみてのお楽しみだ。\n\n二人は一回ずつ、運試しに挑戦した。", [["特賞", "サンタクロースの衣装を着た、抱きかかえるほど大きなテディベア"], ["一等", "大きなバスケットいっぱいに詰められたクリスマスのお菓子セット"], ["二等", "マーケット限定デザインのマグカップ"], ["三等", "クリスマス柄のハンカチ"], ["参加賞", "小さな星形のキャンディ"]], "何が当たっても、今日の記念には違いない。"]]}, "t16": {"k": 2, "title": "雪玉チャレンジ", "a": 6, "time": "昼夕方夜", "v": [["雪玉そっくりの白いボールを投げて、的を倒すゲームに挑戦した。的には雪だるまやトナカイが描かれ、遠いものほど得点が高いらしい。", [["手前の的を狙う", "堅実に得点を重ね、小さな景品を獲得した。"], ["奥の的を狙う", "見事に高得点の的を射止め、観客からも拍手をもらった。"], ["様々な的を狙う", "当たったり外れたりしながら、賑やかなゲームを楽しんだ。"]], ""]]}, "t17": {"k": 2, "title": "クリスマス輪投げ", "a": 6, "time": "昼夕方夜", "v": [["クリスマスツリーを模した台に、様々な景品が並んでいる。輪を投げ、うまく引っかけることができれば景品を獲得できるらしい。", [["クリスマスのぬいぐるみ"], ["大きなキャンディケイン"], ["星形のクッション"], ["小さなオーナメント"]], "二人で挑戦を繰り返し、お目当ての景品を手に入れた。"]]}, "t18": {"k": 2, "title": "ラッキーカラー", "a": 6, "time": "昼夕方夜", "v": [["色とりどりの小箱から一つを選ぶ、少し変わったくじ引きだ。箱の中には、その色にちなんだ小物が入っているらしい。", [["赤", "赤いリボンのついた小さなテディベア。"], ["緑", "モミの木をかたどったウッドチャーム。"], ["青", "雪の結晶を模したガラスの飾り。"], ["金", "星形のきらきらしたキーホルダー。"], ["白", "ふわふわの雪だるまマスコット。"]], "選んだ色の小さな幸運を、持ち帰ることにした。"]]}, "t19": {"k": 2, "title": "巨大ツリーの記念撮影", "a": 7, "time": "昼夕方夜", "v": [["会場の中央にそびえる巨大なクリスマスツリー。華やかなオーナメントが枝いっぱいに飾られ、その存在感は圧倒的だ。\n\n近くにいたスタッフに撮影をお願いして、二人で記念写真を撮ることになった。", [["ツリー全体が写るように撮る", "クリスマスマーケットらしい、華やかな記念写真が撮れた。"], ["二人を中心に撮る", "二人の姿と、背後に広がる美しいオーナメントが一枚に収まった。"], ["ツリーを見上げる姿を撮る", "冬の思い出を切り取ったような、雰囲気のある写真が撮れた。"]], ""]]}, "t20": {"k": 2, "title": "願いを飾る木", "a": 7, "time": "昼夕方夜", "v": [["クリスマスツリーの傍らに、願い事を書いた札を飾りつけるコーナーが設けられていた。枝には既に、たくさんの人々の願いが結ばれている。\n\n二人もそれぞれ願い事を書き、空いている枝にそっと結びつけた。いつかその願いが叶いますように。", [], ""]]}, "t21": {"k": 2, "title": "点灯の瞬間", "a": 7, "time": "夕方", "v": [["クリスマスツリーの周囲に、いつの間にか大勢の人が集まっている。もうすぐイルミネーションの点灯式が始まるらしい。\n\n観客と一緒にカウントダウンを見届けると、巨大なツリーが一斉に輝き始めた。夕暮れの空を背景に、無数の光が美しく瞬いている。", [], ""]]}, "t22": {"k": 2, "title": "光のトンネル", "a": 7, "time": "夜", "v": [["巨大なクリスマスツリーの近くに、イルミネーションで装飾された通路がある。頭上から降り注ぐような無数の光は、まるで星空の中を歩いているかのようだ。\n\n二人は何度も足を止めながら、幻想的な光のトンネルをゆっくりと通り抜けた。", [], ""]]}, "t23": {"k": 2, "title": "冬空の展望台", "a": 9, "time": "昼・夕方", "v": [["会場内の高台から、クリスマスマーケットの全景を見渡すことができる。色とりどりの屋台や巨大なツリー、その間を行き交う大勢の人々。\n\n広がる冬空の下、二人は賑やかなクリスマスの風景を楽しんだ。", [], ""]]}, "t24": {"k": 2, "title": "光の海", "a": 9, "time": "夜", "v": [["高台へと足を運ぶと、無数の明かりが眼下に広がっていた。屋台の温かな光、煌びやかな電飾、そしてひときわ大きく輝くクリスマスツリー。\n\n遠くから楽しげな音楽が聞こえてくる。二人はしばらくその場に留まり、美しい冬の夜景を眺めていた。", [], ""]]}, "b01": {"k": 3, "title": "一口交換", "a": 0, "time": "昼夕方夜", "v": [["それぞれ異なる料理を注文した二人。相手の料理もおいしそうに見えてきたので、少しずつ交換することにした。一度の食事で二種類の味を楽しめるのは、二人で来たからこその特権だ。", [], ""]]}, "b02": {"k": 3, "title": "どちらがおいしい？", "a": 0, "time": "昼夕方夜", "v": [["同じ料理でも、屋台によって味つけが少しずつ違うらしい。二人は二軒の屋台で料理を購入し、早速食べ比べを始めた。", [["好みが一致した", "二人のお気に入りの店が決まった。次に来たときも覚えておきたい。"], ["好みが分かれた", "互いに自分の選んだ店の魅力を語り合った。どちらもおいしかったことだけは、二人の共通認識だ。"]], ""]]}, "b03": {"k": 3, "title": "お腹いっぱいの休憩", "a": 0, "time": "昼夕方夜", "v": [["お腹を満たした二人は、近くのベンチで少し休憩することにした。行き交う人々を眺めながら、他愛のない話を交わす。賑やかなマーケットの中で、のんびり過ごす時間も悪くない。", [], ""]]}, "b04": {"k": 3, "title": "お菓子の分け前", "a": 1, "time": "昼夕方夜", "v": [["二人で食べていたお菓子が、最後の一つになった。残された一つを、さてどうしよう。", [["{A}が食べる", "{B}から最後のお菓子を譲ってもらい、{A}がおいしくいただいた。"], ["{B}が食べる", "{A}から最後のお菓子を譲ってもらい、{B}がおいしくいただいた。"], ["半分に分ける", "最後の一つも仲良く半分ずつ。これで綺麗に食べ終わった。"], ["もう一つ買ってくる", "せっかくなのでお菓子を追加購入した。今度は二人とも満足するまで楽しめそうだ。"]], ""]]}, "b05": {"k": 3, "title": "甘党と甘党", "a": 1, "time": "昼夕方夜", "v": [["あちらには焼き菓子、こちらにはチョコレート。魅力的なお菓子の屋台が次々と現れる。\n\n二人は気になるお菓子について話しながら店を見て回った。全部を食べるのは難しそうだが、どれにしようか悩む時間も楽しいものだ。", [], ""]]}, "b06": {"k": 3, "title": "お互いのおすすめ", "a": 2, "time": "昼夕方夜", "v": [["飲み物を注文する際、せっかくなので互いに相手の飲み物を選んでみることにした。\n\n相手の好みを考えて選ぶのも、自分のおすすめを飲んでもらうのも楽しい。普段なら注文しなかったかもしれない一杯を、二人は新鮮な気持ちで味わった。", [], ""]]}, "b07": {"k": 3, "title": "温まるまで", "a": 2, "time": "昼夕方夜", "v": [["冷えた指先を温めるように、二人は温かな飲み物のカップを両手で包んだ。\n\n少しずつ飲みながら、これまで見てきたものや、これから見て回りたい店について話す。温かな飲み物と気の置けない時間に、身体も心もほぐれていった。", [], ""]]}, "b08": {"k": 3, "title": "お揃いの記念品", "a": 4, "time": "昼夕方夜", "v": [["今日の記念に、何かお揃いのものを持ち帰ろうという話になった。", [["星形のキーホルダー"], ["クリスマス柄の靴下"], ["小さなテディベア"], ["雪の結晶のピンバッジ"]], "二人は同じ品を一つずつ購入した。後でこれを見かけるたびに、今日のことを思い出せそうだ。"]]}, "b09": {"k": 3, "title": "似ているぬいぐるみ", "a": 4, "time": "昼夕方夜", "v": [["店先のぬいぐるみを眺めていた{A}が、一体を指さした。なんとなく{B}に似ている気がしたらしい。\n\n言われてみれば、表情や佇まいにどことなく面影があるような、ないような。二人は他にも似ているぬいぐるみがないか探し始めた。", [], ""]]}, "b10": {"k": 3, "title": "意外な似合い方", "a": 4, "time": "昼夕方夜", "v": [["{A}が、普段の{B}なら選ばなさそうな小物を手に取った。せっかくなので試着してみることにする。", [["意外によく似合う", "新しい魅力を発見した気分だ。普段の装いにも取り入れられるかもしれない。"], ["なんとも言えない", "見慣れない姿を鏡で確認し、二人でひとしきり盛り上がった。"]], ""]]}, "b11": {"k": 3, "title": "プレゼントの予想", "a": 4, "time": "昼夕方夜", "v": [["雑貨店を見て回りながら、二人は相手がどんなプレゼントを喜ぶか考えてみることにした。\n\n予想が当たれば相手のことをよく知っている証拠。外れてしまっても、今まで知らなかった好みを知るきっかけになる。互いについて、また少し詳しくなれた気がした。", [], ""]]}, "b12": {"k": 3, "title": "二人の共同作品", "a": 5, "time": "昼夕方夜", "v": [["一つの作品を二人で作るワークショップに参加した。選んだ材料を並べ、どんな仕上がりにするか相談する。", [["クリスマスリース"], ["お菓子の家"], ["大きなクリスマスキャンドル"]], "それぞれの好みや工夫を取り入れて、二人ならではの作品が完成した。"]]}, "b13": {"k": 3, "title": "お互いをイメージして", "a": 5, "time": "昼夕方夜", "v": [["好きな材料を使って、小さなチャームを作る体験に参加した。今回は少し趣向を変えて、互いをイメージした作品を作ることにする。\n\n完成した作品を見せ合うと、色や形にそれぞれの解釈が表れていて面白い。相手から見た自分の印象が、少しだけ分かったような気がした。", [], ""]]}, "b14": {"k": 3, "title": "どちらが上手？", "a": 5, "time": "昼夕方夜", "v": [["同じ材料を使い、クリスマスオーナメントを作ることになった。せっかくなので、どちらが上手に作れるか比べてみる。", [["{A}の作品が高評価", "今日の勝者は{A}。見事な仕上がりだ。"], ["{B}の作品が高評価", "今日の勝者は{B}。素敵な作品に仕上がった。"], ["引き分け", "どちらにも異なる魅力があり、結局優劣はつけられなかった。"]], "勝負の結果はともかく、二人とも自分で作った作品を手に入れた。"]]}, "b15": {"k": 3, "title": "二人で運試し", "a": 6, "time": "昼夕方夜", "v": [["せっかくのくじ引きなので、どちらがよりよい景品を引けるか勝負することになった。同時に抽選箱へ手を伸ばし、結果を確かめる。", [["{A}の勝利", "{A}のほうが上位の景品を引き当てた。"], ["{B}の勝利", "{B}のほうが上位の景品を引き当てた。"], ["引き分け", "二人はまったく同じ等級の景品を引き当てた。"]], "思わぬところで、今日の運の強さを競うことになった。"]]}, "b16": {"k": 3, "title": "応援合戦", "a": 6, "time": "昼夕方夜", "v": [["景品を狙う的当てゲームに、{A}が挑戦することになった。傍らでは{B}がその様子を見守っている。", [["見事に成功", "{B}の応援に応えるように、{A}は見事に景品を獲得した。"], ["惜しくも失敗", "残念ながら景品には届かなかったが、最後まで盛り上がった。次の機会に期待しよう。"]], ""]]}, "b17": {"k": 3, "title": "景品交換", "a": 6, "time": "昼夕方夜", "v": [["二人でくじ引きに挑戦したところ、互いに異なる景品が当たった。どうやら、相手の景品も気になるようだ。", [["交換する", "それぞれ相手の景品を受け取り、二人とも満足した。"], ["交換しない", "自分で引き当てた景品を、今日の運試しの記念に持ち帰ることにした。"]], ""]]}, "b18": {"k": 3, "title": "知っている曲", "a": 3, "time": "昼夕方夜", "v": [["ステージから聞き覚えのあるクリスマスソングが流れてきた。二人は思わず足を止める。\n\nどこで聴いた曲だったか、いつ頃から知っていたか。音楽をきっかけに話が弾み、演奏が終わるまでその場で過ごした。", [], ""]]}, "b19": {"k": 3, "title": "手拍子を合わせて", "a": 3, "time": "昼夕方夜", "v": [["軽快な音楽に合わせ、ステージの演奏者が観客に手拍子を促している。二人も周囲の人々に混ざって、音楽に合わせて手を叩いた。\n\n広場いっぱいに響く音と手拍子。観客の一人として参加する演奏会も、なかなか楽しいものだった。", [], ""]]}, "b20": {"k": 3, "title": "とっておきの一枚", "a": 7, "time": "昼夕方夜", "v": [["巨大なクリスマスツリーを背景に、互いの写真を撮ることにした。\n\nよく見える位置を探したり、構図を変えてみたり。何枚か撮影した中から、それぞれお気に入りの一枚を選んだ。今日の記念に、ぜひ残しておきたい写真だ。", [], ""]]}, "b21": {"k": 3, "title": "おもしろ記念写真", "a": 7, "time": "昼夕方夜", "v": [["普通の記念写真だけでは少し物足りない。せっかくなので、いつもとは違う写真を撮影することになった。", [["二人で同じポーズ", "ぴったり揃ったポーズが、なんとも愉快な一枚になった。"], ["互いのポーズを真似する", "普段は見られない二人の姿が写真に収まった。"], ["雪だるまの真似をする", "クリスマスらしくも妙におかしな記念写真が完成した。"], ["とびきり格好をつける", "やけに決まった、まるで何かの宣伝写真のような一枚が撮れた。"]], ""]]}, "b22": {"k": 3, "title": "今日の思い出", "a": 9, "time": "昼夕方夜", "v": [["見晴らしのよい場所で、二人はここまでのことを振り返った。\n\n楽しかったこと、印象に残っているもの、気になった店。実際に一緒に過ごしたからこそ分かち合える話題が、次々と浮かんでくる。\n\nまだまだ、今日の思い出は増えそうだ。", [], ""]]}, "b23": {"k": 3, "title": "来年の約束", "a": 9, "time": "昼夕方夜", "v": [["会場を見渡しながら、次のクリスマスの話になった。\n\n来年はどんな店が並んでいるだろう。今日と同じものを楽しむのも、新しいものを見つけるのもいい。\n\nまた一緒に来られたらいいねと、二人で未来の楽しみを一つ増やした。", [], ""]]}, "b24": {"k": 3, "title": "お土産は何にする？", "a": 8, "time": "昼夕方夜", "v": [["二人は大切な人へのクリスマスのお土産を探すことにした。相手の好みを考えたり、渡したときの反応を想像したりしながら、候補を絞っていく。", [["大きなお菓子の詰め合わせ", "皆で分けて楽しめそうな、豪華なお菓子セットを購入した。"], ["クリスマス限定の紅茶セット", "冬のひとときにぴったりの、香り豊かな紅茶を購入した。"], ["クリスマスの雑貨", "見るたびに季節を感じられる、可愛らしい雑貨を購入した。"]], "喜んでもらえるといいなと思いながら、二人は包装された贈り物を受け取った。"]]}, "h01": {"k": 4, "title": "熱々注意報", "a": 0, "time": "昼夕方夜", "v": [["出来たての料理を早速口に運んだ{A}。しかし、思っていた以上に熱かったらしい。\n\n慌てて飲み物に手を伸ばす{A}を、{B}が見守る。少し冷ましてから食べ直すと、今度はちゃんとおいしく味わうことができた。\n\n寒いからといって、料理まで冷めているとは限らないものだ。", [], ""]]}, "h02": {"k": 4, "title": "クリームのいたずら", "a": 1, "time": "昼夕方夜", "v": [["美味しいスイーツに夢中になっていた{A}。ふと見ると、その口元にクリームがついている。", [["教えてあげる", "{B}に指摘され、{A}は慌てて口元を拭った。"], ["拭いてあげる", "{B}がナプキンを手に取り、{A}の口元を綺麗に拭った。"], ["しばらく黙っている", "クリームをつけたまま食べ続ける{A}。食べ終わる頃になって、ようやく{B}から教えてもらった。"]], ""]]}, "h03": {"k": 4, "title": "飲み物の取り違え", "a": 2, "time": "昼夕方夜", "v": [["似たようなカップに入った飲み物を注文した二人。何気なく手に取って口をつけたところ、思っていたものとは違う味がした。\n\nどうやら互いのカップを取り違えてしまったらしい。", [["元に戻す", "今度は間違えないように気をつけて、それぞれの飲み物を楽しんだ。"], ["そのまま交換する", "思いがけず、相手が選んだ飲み物を味わうことになった。"], ["新しく注文する", "せっかくなので別の飲み物も注文し、飲み比べを楽しむことにした。"]], ""]]}, "h04": {"k": 4, "title": "風にさらわれて", "a": 9, "time": "昼夕方夜", "v": [["高台で景色を眺めていると、不意に強い風が吹いた。{A}の持っていた紙袋から、商品の包装紙が飛び出してしまう。\n\n二人は慌てて追いかけ、なんとか回収することができた。ひと安心した後は、風に飛ばされそうなものがないか互いに確認してから歩き出した。", [], ""]]}, "h05": {"k": 4, "title": "人混みの向こう", "a": 7, "time": "昼夕方夜", "v": [["賑やかな人混みを抜けたところで、二人は互いの姿を見失ってしまった。\n\n周囲を見渡しても、なかなか見つからない。少しばかり心細くなりながらも、目印になりそうな巨大クリスマスツリーのもとへ向かうと、ちょうど相手も同じことを考えていたらしい。\n\n無事に合流した二人は、今度こそはぐれないように歩き出した。", [], ""]]}, "h06": {"k": 4, "title": "予想外のお手伝い", "a": 7, "time": "昼夕方夜", "v": [["ツリーの近くで、運営スタッフがいくつもの荷物を抱えて困っている。飾りつけに使う道具を運んでいる最中らしい。\n\n二人も少しだけ手伝うことにした。無事に荷物を運び終えると、スタッフはお礼に小さなクリスマスのお菓子をくれた。\n\n思いがけず、マーケットを作る側のお手伝いをすることになった。", [], ""]]}, "h07": {"k": 4, "title": "突然の出演依頼", "a": 3, "time": "昼夕方夜", "v": [["ステージの近くを通りかかると、司会者から観客参加型のクリスマス企画に誘われた。", [["二人で参加する", "ステージに上がり、簡単なクリスマスクイズに挑戦した。思いがけず大勢の観客から拍手をもらうことになった。"], ["{A}だけ参加する", "{A}がステージでクイズに挑戦し、{B}は観客席から応援した。"], ["{B}だけ参加する", "{B}がステージでクイズに挑戦し、{A}は観客席から応援した。"], ["観客として楽しむ", "出演は丁重に断り、代わりに参加者たちの奮闘を楽しく見守った。"]], ""]]}, "h08": {"k": 4, "title": "不思議な完成品", "a": 5, "time": "昼夕方夜", "v": [["見本を参考に、クリスマスの雪だるまを作る体験に参加した。\n\nしかし、完成した{A}の作品は、見本とは随分と異なる姿になっている。雪だるまというよりも、何か未知の生き物に近いような……。", [["そのまま完成とする", "世界に一つしかない、不思議な雪だるまを持ち帰ることにした。"], ["飾りを追加する", "帽子やリボンをつけてみた。ますます独特な存在感を放つ作品になった。"], ["作り直す", "今度は見本をよく確認しながら、無事に雪だるまを完成させた。最初の作品も、なかなか忘れがたい出来栄えだった。"]], ""]]}, "h09": {"k": 4, "title": "大きすぎる景品", "a": 6, "time": "昼夕方夜", "v": [["くじ引きに挑戦した{A}が、なんと特賞を引き当てた！\n\n店員が満面の笑みで運んできたのは、サンタクロースの衣装を着た巨大なテディベア。抱きかかえるだけでも一苦労する大きさだ。", [["{A}が持つ", "特賞を当てた喜びとともに、大きなテディベアを抱えて歩くことになった。"], ["{B}が持つ", "{B}がテディベアを引き受けた。マーケットを歩く二人の姿が、少しばかり賑やかになった。"], ["交代で持つ", "二人で協力して持ち運ぶことにした。大きすぎる景品も、忘れられない思い出になりそうだ。"]], ""]]}, "h10": {"k": 4, "title": "売り切れ御免", "a": 8, "time": "昼夕方夜", "v": [["気になる限定商品を見つけ、早速購入しようとした二人。しかし、ちょうど目の前で最後の一品が売れてしまった。", [["別の商品を探す", "改めて店内を見て回ると、先ほどは気づかなかった素敵な品を見つけた。"], ["他の店を探す", "近くの店にも足を運んでみることにした。こちらにも魅力的な商品がたくさん並んでいた。"], ["今回は諦める", "人気商品なのだから仕方がない。少し残念ではあるが、これも今日の思い出の一つだ。"]], ""]]}, "h11": {"k": 4, "title": "雪が降ってきた", "a": 4, "time": "昼夕方夜", "v": [["ふと空を見上げると、白いものがちらちらと舞っている。どうやら雪が降り始めたらしい。", [["屋根のある場所へ移動する", "近くの店先で、雪が舞うマーケットを眺めた。"], ["そのまま雪を楽しむ", "降ってくる雪を見上げながら、ホワイトクリスマスの気分を味わった。"], ["写真を撮る", "雪とクリスマスの飾りが織りなす、幻想的な光景を写真に収めた。"]], "しばらくすると雪は弱まり、二人は再びマーケットを巡り始めた。"]]}, "h12": {"k": 4, "title": "不思議なクリスマス", "a": 9, "time": "夜", "v": [["高台で夜空を眺めていた{A}が、不意に空の一点を指さした。\n\n一瞬、星空を横切るように、トナカイが引くそりの影が見えた気がしたのだ。慌てて二人で目を凝らすものの、既にそこには何もない。\n\n見間違いだったのか、それとも本当に何かが飛んでいたのか。\n\n今夜ばかりは、少しくらい不思議なことが起きてもおかしくないのかもしれない。", [], ""]]}, "l01": {"k": 5, "title": "繋いだ手", "a": 7, "time": "昼夕方夜", "v": [["巨大なクリスマスツリーの周囲は、写真を撮る人々で賑わっている。\n\n人混みではぐれないようにと、{A}が{B}の手を取った。無事に人混みを抜けた後も、繋いだ手はそのままだ。\n\n二人は指を絡め、手のひらから伝わる互いの温もりを感じながら歩いていった。", [], ""], ["人混みの中ではぐれないように、二人は手を繋ぐことになった。\n\nただそれだけのことなのに、{L}は繋いだ手を意識せずにはいられない。\n\nやがて人混みを抜け、手を離す頃になっても、手のひらに残った{R}の温もりが妙に愛おしかった。", [], ""]]}, "l02": {"k": 5, "title": "腕を組んで", "a": 4, "time": "昼夕方夜", "v": [["可愛らしい雑貨店が並ぶ通りを歩いていると、{A}が{B}にそっと腕を絡めた。\n\n互いの身体が自然と近づいて、歩幅も揃っていく。\n\nきらきらと輝く店先を眺めながら、二人はいつもより少し近い距離で散策を楽しんだ。", [], ""], ["店先を覗き込むため、{R}のすぐ傍まで近づいた{L}。二人の腕が、ふと触れ合う。", [["思い切って腕を組む", "勇気を出して腕を絡めてみた。拒まれることなく並んで歩くひとときに、{L}の胸は高鳴った。"], ["今の距離を楽しむ", "時折触れ合う腕を意識しながら、いつもより近い距離を楽しんだ。"]], ""]]}, "l03": {"k": 5, "title": "あーん", "a": 1, "time": "昼夕方夜", "v": [["それぞれ注文したスイーツを食べていると、{A}が一口分を{B}の口元に差し出した。\n\n差し出されたお菓子を食べた後は、お返しに{B}からも一口。\n\n互いに食べさせ合う姿は、傍から見ても仲のよい恋人同士そのものだった。", [], ""], ["{R}の食べているスイーツもおいしそうだ。気になって眺めていると、一口分が{L}の口元へ差し出された。", [["食べさせてもらう", "差し出された一口をそのまま食べた。お菓子の甘さとは別の甘い感覚が、胸の奥に広がった。"], ["自分も食べさせてあげる", "一口もらったお返しに、{R}にも自分のお菓子を食べさせた。思いがけず恋人同士のようなひとときになった。"]], ""]]}, "l04": {"k": 5, "title": "二人で一杯", "a": 2, "time": "昼夕方夜", "v": [["大きなカップに入った特製ドリンクを、二人で分けて飲むことにした。", [["交代で飲む", "互いにカップを渡し合いながら、温かな飲み物を楽しんだ。"], ["二本のストローで飲む", "ストローを二本差して、顔を寄せ合いながら一緒に飲んだ。近すぎる距離も、恋人同士なら心地よい。"]], ""], ["大きなカップに入った特製ドリンクを注文したところ、二人で分けて飲むことになった。", [["交代で飲む", "{R}から受け取ったカップに口をつける。何気ないことだと分かっていても、{L}は少しだけ意識してしまった。"], ["二本のストローで飲む", "顔を近づけ、同じカップの飲み物を味わう。ドリンクの味よりも、目の前にある{R}の存在が気になって仕方がなかった。"]], ""]]}, "l05": {"k": 5, "title": "君に似合うもの", "a": 4, "time": "昼夕方夜", "v": [["冬らしいアクセサリーが並ぶ店で、{A}は{B}に似合いそうな品を見つけた。", [["雪の結晶のネックレス"], ["小さな星のブローチ"], ["冬の草花を模したブレスレット"]], "選んだ品を{B}に贈り、その場で身につけてもらった。自分の選んだものが大切な相手を彩っていることに、なんとも言えない満足感がある。"], ["{R}に似合いそうなアクセサリーを見つけた{L}。今日の記念にと、プレゼントすることにした。", [["雪の結晶のネックレス"], ["小さな星のブローチ"], ["冬の草花を模したブレスレット"]], "贈ったアクセサリーを、その場で身につけてもらえた。\n\n自分からの贈り物が{R}を飾っている。その光景が嬉しくて、{L}は何度もそちらへ視線を向けてしまった。"]]}, "l06": {"k": 5, "title": "秘密のメッセージ", "a": 5, "time": "昼夕方夜", "v": [["手作りのクリスマスカードを作った二人は、互いに贈るメッセージを書き添えることにした。", [["感謝の気持ちを書く", "いつも傍にいてくれることへの感謝を、丁寧に言葉にした。"], ["愛情を伝える", "普段は口にしないほど素直な愛情を、カードいっぱいに綴った。"], ["未来の約束を書く", "これからも一緒に過ごしたいという願いを、言葉に託した。"]], "交換したカードには、二人だけが知る大切な言葉が記されている。"], ["{R}に贈るクリスマスカードを手作りした{L}。最後に、何かメッセージを書き添えようと思った。", [["感謝の気持ちを書く", "一緒に過ごせることへの感謝を綴った。本当に伝えたい言葉は、まだ胸の中にしまっておく。"], ["意味深な言葉を書く", "相手を特別に思っていることが、ほんの少しだけ伝わるような言葉を選んだ。"], ["来年の約束を書く", "来年も一緒にクリスマスを過ごしたい。その願いに、秘めた気持ちをそっと重ねた。"]], ""]]}, "l07": {"k": 5, "title": "寒さを理由に", "a": 9, "time": "夕方・夜", "v": [["高台を吹き抜ける冬の風は、思いのほか冷たい。\n\n寒さを感じた{A}を、{B}が抱き寄せた。身体を寄せ合うと、互いの温もりが衣服越しにも伝わってくる。\n\nもう少し暖かな場所へ移動してもいいはずなのに、二人はしばらくそのままでいた。", [], ""], ["高台の冷たい風に、{L}は思わず身を縮めた。", [["寒さを理由に近づく", "寒いからと理由をつけ、{R}にぴったりと寄り添った。今日ばかりは冬の寒さに感謝したい。"], ["相手を気遣う", "{R}が寒くないかと気遣い、風を避けるように身体を寄せた。触れそうなほど近い距離に、心臓が落ち着かなくなった。"]], ""]]}, "l08": {"k": 5, "title": "マフラーの中", "a": 4, "time": "夕方・夜", "v": [["二人でも使えそうな、随分と長いマフラーを見つけた。\n\n試しに互いの首元へ巻いてみると、一つのマフラーに包まれるように距離が近づいた。\n\n顔を見合わせれば、すぐ目の前に相手がいる。なんだか離れるのが惜しくなるほど、温かくて幸せなひとときだった。", [], ""], ["長いマフラーを面白がって、二人で試着することになった。\n\n一つのマフラーを共有すると、肩が触れ合い、顔も自然と近づいてしまう。\n\nただの試着だと言い聞かせながら、{L}は鏡に映った二人の姿を見つめた。まるで恋人同士のように見えることが、ひそかに嬉しかった。", [], ""]]}, "l09": {"k": 5, "title": "二人だけのダンス", "a": 3, "time": "昼夕方夜", "v": [["ステージでは軽やかなワルツが演奏されている。広場には音楽に合わせて踊る人々の姿もあった。\n\n{A}が手を差し出し、{B}がその手を取る。\n\n上手に踊れるかどうかは、今は大した問題ではない。互いの手を取り、身体を近づけ、音楽に身を任せる時間が何よりも楽しかった。", [], ""], ["楽しげなワルツに合わせて踊る人々を見つめながら、{L}は{R}と踊ってみたいと思った。\n\n勇気を出して手を差し出すと、{R}がその手を取る。\n\n音楽に合わせて動くたびに近づく身体。演奏が終わるまでのわずかな時間が、{L}には特別なものに感じられた。", [], ""]]}, "l10": {"k": 5, "title": "ヤドリギの下で", "a": 7, "time": "昼夕方夜", "v": [["クリスマスツリーの近くに、リボンで飾られたヤドリギが吊るされていた。\n\nヤドリギの下でキスをすると幸せになれるという、クリスマスの風習にちなんだ飾りらしい。", [["唇にキスをする", "二人はそっと顔を寄せ、ヤドリギの下で唇を重ねた。クリスマスの祝福を分かち合うような、甘いひとときだった。"], ["頬にキスをする", "{A}から{B}へ、優しいキスが贈られた。続いて反対の頬にも、お返しのキスが落とされた。"], ["抱きしめ合う", "キスの代わりに、互いをぎゅっと抱きしめた。二人の幸せを願うには、それでも十分だろう。"]], ""], ["二人が立ち止まった場所には、ヤドリギが吊るされていた。\n\nその下でキスをするという風習を知っている{L}は、自分たちが立っている場所を妙に意識してしまう。", [["風習について話す", "何気ないふりをして、ヤドリギにまつわる話をした。二人の間に、少しくすぐったい空気が流れた。"], ["キスしてもいいか尋ねる", "冗談めかすように尋ねてみると、{R}は頬を差し出した。そっと触れた唇の感触に、{L}の胸はいっぱいになった。"], ["何も言わずにいる", "ヤドリギの下に二人で立てただけでも、今日の特別な思い出だ。{L}はひそかにその場面を心に刻んだ。"]], ""]]}, "l11": {"k": 5, "title": "光に照らされた横顔", "a": 7, "time": "夜", "v": [["きらきらと瞬くイルミネーション。その光に照らされた{B}の横顔を、{A}はしばらく見つめていた。\n\nせっかくの美しい景色なのに、どうしても相手のほうに目が向いてしまう。\n\nやがて視線が重なり、二人は自然と微笑み合った。言葉にしなくても伝わるものが、確かにそこにはあった。", [], ""], ["イルミネーションを眺める{R}の横顔が、無数の光に照らされている。\n\n美しい景色を楽しんでいるはずが、いつの間にか{L}はその横顔ばかりを見つめていた。\n\n不意にこちらを向いた{R}と目が合い、思わず視線を逸らす。\n\nこの気持ちに気づいてほしいような、まだ気づかれたくないような。複雑な心地だった。", [], ""]]}, "l12": {"k": 5, "title": "もう少しだけ", "a": 9, "time": "夜", "v": [["高台から見渡すマーケットは、温かな明かりに満ちていた。\n\nもう少しだけ、こうしていたい。どちらからともなく身体を寄せ、二人は同じ景色を眺め続けた。", [["手を繋ぐ", "指を絡めて、ゆっくりと互いの温もりを確かめた。"], ["抱きしめ合う", "腕の中に相手を抱きとめ、しばらく離れずにいた。"], ["キスをする", "煌めく夜景を背に、二人は静かに唇を重ねた。"]], "このまま時間が止まってしまえばいいと思うほど、幸せなひとときだった。"], ["美しい夜景を前に、{L}は今日という日がいつか終わってしまうことを少しだけ惜しく感じた。", [["隣に寄り添う", "肩が触れ合う距離で、{R}と同じ景色を眺めた。"], ["もう少しここにいたいと伝える", "{R}はその言葉に付き合ってくれた。二人だけの時間が、ほんの少し延びたことが嬉しかった。"], ["手を繋いでみる", "そっと伸ばした手を、{R}の手に重ねた。握り返された温もりに、伝えたい言葉が胸の奥まで込み上げてきた。"]], "この想いを伝える勇気が、いつか持てるだろうか。{L}はもう一度、隣にいる大切な人を見つめた。"]]}, "goal": {"k": 6, "title": "白銀のクリスマス", "a": 7, "time": "夜", "v": [["巨大なクリスマスツリーのもとへ戻ってきた二人。ふと空を見上げると、白い雪が舞い始めていた。\n\n次第に雪の勢いは増し、イルミネーションの光に照らされた雪片が、きらきらと輝きながら降り注ぐ。\n\n屋台の屋根も、ツリーの枝も、少しずつ白く染まっていく。\n\n思いがけず訪れたホワイトクリスマス。その美しい光景に、二人はすっかり時間を忘れて見入っていた。\n\nそろそろ帰ろうかと時刻を確認した二人は、そこでようやく随分と遅い時間になっていることに気がついた。\n\n慌てて帰りの交通手段を調べてみるものの、どうやら降雪の影響もあって、今夜中に帰るのは難しそうだ。\n\nさて、どうしたものだろう。\n\n思いがけず、二人のクリスマスはもう少しだけ続くことになった。", [], ""], ["巨大なクリスマスツリーのもとへ戻ってきた二人。\n\nいつの間にか再び雪が降り始めていたらしい。屋台の屋根には薄く雪が積もり、ツリーの枝も白く彩られている。\n\n先ほどまでとは違う、白銀の衣をまとったクリスマスマーケット。温かな明かりが雪に反射し、辺り一面が淡く輝いていた。\n\n二人は今日最後の景色を心に刻むように、しばらくその場に佇んでいた。\n\nそろそろ帰ろうかと時刻を確認した二人は、そこでようやく随分と遅い時間になっていることに気がついた。\n\n慌てて帰りの交通手段を調べてみるものの、どうやら降雪の影響もあって、今夜中に帰るのは難しそうだ。\n\nさて、どうしたものだろう。\n\n思いがけず、二人のクリスマスはもう少しだけ続くことになった。", [], ""]]}}, [["おいしい休日", "おいしそうな料理の香りが漂うマーケットを後にする二人。まだ日は高いけれど、短い時間でも十分にクリスマス気分を味わうことができた。\n\n帰り道では、今日見かけた料理の話で盛り上がった。"], ["冬のごちそう日和", "夕暮れの空の下、屋台から漂う温かな料理の香りを名残惜しく感じながら、二人は帰路についた。\n\n次に来たときには何を食べようか。早くもそんな話をしながら、賑やかな会場を後にした。"], ["聖夜の満腹通り", "温かな料理を求める人々で賑わう屋台の通り。冷たい夜風の中に漂うおいしそうな香りも、今日の思い出の一つだ。\n\n二人は明かりの灯る屋台を振り返り、楽しかった一日を締めくくった。"], ["甘い寄り道", "色とりどりのお菓子が並ぶ屋台を眺め、すっかり楽しい気分になった二人。\n\nクリスマスらしい甘く華やかな光景を思い出しながら、軽やかな足取りで帰路についた。"], ["砂糖菓子の夕暮れ", "夕日に照らされたマーケットは、まるでお菓子の箱のように可愛らしい。\n\n甘い香りに包まれたひとときを名残惜しく思いながら、二人は今日の楽しかった出来事を語り合った。"], ["甘い聖夜の余韻", "明かりに照らされた焼き菓子や、色鮮やかな砂糖菓子。夜のマーケットには、昼間とはまた違った魅力があった。\n\n夢のような光景を胸に刻み、二人は甘いクリスマスの余韻とともに帰路についた。"], ["冬のひとやすみ", "温かな飲み物の香りが漂う通りを抜け、二人はマーケットを後にした。\n\n慌ただしい日常から少し離れて過ごした、穏やかな冬の休日。たまにはこんな時間もいいものだ。"], ["温もりを持ち帰って", "夕暮れとともに、温かな飲み物を求める人々が増えてきた。\n\n少しずつ冷え込む空気の中、二人は今日の思い出を語りながら歩き出す。楽しい会話のおかげで、寒さもそれほど気にならなかった。"], ["冬夜のぬくもり", "湯気の立つカップを手にした人々が行き交う、冬の夜のマーケット。\n\n賑やかで温かな光景を最後に眺め、二人は帰路についた。帰ったら、温かい飲み物でも用意して、今日のことを思い返そう。"], ["クリスマスの旋律", "賑やかな音楽が響く広場を後にする。\n\n会場から少し離れても、楽しげな音色が耳に残っていた。二人はクリスマスらしい浮き立つ気分のまま、帰り道を歩いた。"], ["夕暮れのアンコール", "夕暮れの広場には、まだ楽しげな音楽が響いている。\n\nもう少しここにいたい気もするけれど、そろそろ帰る時間だ。二人は名残惜しくステージの方を振り返り、会場を後にした。"], ["聖夜のフィナーレ", "華やかな明かりに彩られたステージと、楽しそうな人々の姿。\n\nまるで一日を締めくくる祝祭のような光景だった。二人は賑やかな広場に別れを告げ、楽しかったクリスマスを振り返った。"], ["小さな宝物たち", "可愛らしい雑貨が並ぶ店先を巡るだけでも、十分に楽しい時間だった。\n\nどれが素敵だったか、どんなものが気になったか。二人はそんな話をしながら、マーケットを後にした。"], ["夕映えのショーウィンドウ", "店先に並ぶクリスマスの飾りが、夕日に照らされて輝いている。\n\n見ているだけでも心が弾むような光景を最後に楽しみ、二人はゆっくりと帰路についた。"], ["冬の宝石箱", "明かりを灯した雑貨店には、きらきらと輝く品々が並んでいる。\n\nまるで大きな宝石箱の中を歩いているようだった。二人はその美しい光景を思い出の一つに加え、マーケットを後にした。"], ["手作りのある休日", "色とりどりの材料や、可愛らしい作品が並ぶワークショップコーナー。\n\n自分でも何か作ってみたくなるような、楽しい場所だった。二人は今日見つけた様々なクリスマスの楽しみ方について話しながら帰路についた。"], ["冬の小さな工房", "夕暮れのワークショップコーナーには、楽しそうに作品づくりに励む人々の姿があった。\n\n手作りならではの温かさを感じる光景に、二人の顔にも自然と笑みが浮かぶ。穏やかな気持ちで会場を後にした。"], ["思い出を紡ぐ夜", "明かりの下に並ぶ、様々な手作りのクリスマス飾り。\n\n一つひとつに、作った人の思い出が詰まっているのだろう。今日という日も、二人にとってそんな思い出の一つになった。"], ["運試しのある休日", "くじ引きコーナーから、楽しげな歓声が聞こえてくる。\n\n何が当たるか分からないというだけでも、なんだか心が弾むものだ。二人は賑やかな会場を後にし、今日の出来事を振り返った。"], ["幸運のおすそ分け", "夕暮れのくじ引きコーナーでは、景品を手にした人々が嬉しそうに笑っていた。\n\nそんな光景を眺めていると、こちらまで少し幸せな気分になる。二人は笑顔でマーケットを後にした。"], ["聖夜のラッキーデイ", "夜になっても、くじ引きコーナーの賑わいは尽きない。\n\n何が起こるか分からない楽しさも、クリスマスマーケットの魅力の一つだ。\n\n今日こうして二人で遊びに来られたことも、ちょっとした幸運だったのかもしれない。"], ["冬空のクリスマスツリー", "冬の青空に向かってそびえる、大きなクリスマスツリー。\n\n二人は最後にその姿を見上げ、今日の思い出を胸に刻んだ。クリスマスらしい景色に満足しながら、会場を後にした。"], ["夕暮れの星飾り", "夕焼け空を背にしたクリスマスツリーは、ひときわ美しく見えた。\n\n二人はしばらくその姿を眺めてから、帰路についた。今日の空の色も、きっと忘れられない思い出になるだろう。"], ["星降るクリスマス", "無数の明かりをまとった巨大なクリスマスツリー。\n\nその幻想的な姿は、楽しかった一日の締めくくりにふさわしいものだった。\n\n二人はもう一度ツリーを見上げ、満ち足りた気持ちでマーケットを後にした。"], ["思い出のお持ち帰り", "クリスマスらしい品々が並ぶお土産店を最後に眺め、二人は帰ることにした。\n\n今日の思い出は、形に残るものばかりではない。帰ってからも、しばらく楽しい気分が続きそうだ。"], ["冬の日の記念に", "お土産を選ぶ人々で賑わう店先を通り抜け、二人は帰路についた。\n\n今日見たものや、楽しかった出来事。いつかまた思い出して笑い合える話が、一つ増えた。"], ["クリスマスの贈り物", "華やかな包装や可愛らしい品々が並ぶお土産店。\n\nその賑わいを最後に眺めながら、二人はマーケットを後にした。\n\n今日一緒に過ごした時間そのものが、何より素敵なクリスマスの贈り物だった。"], ["冬晴れの眺望", "高台から見渡すクリスマスマーケット。色鮮やかな屋台と、楽しそうに行き交う人々の姿がよく見える。\n\n二人はその景色を目に焼きつけてから、晴れやかな気持ちで帰路についた。"], ["茜色のマーケット", "夕暮れの空の下、マーケットに少しずつ明かりが灯り始めている。\n\n昼と夜の間にだけ見られる美しい景色を、二人はしばらく眺めていた。\n\n最後に素敵な光景を見ることができた、いい休日だった。"], ["光の街にさようなら", "高台から見下ろすマーケットは、無数の明かりに彩られていた。\n\n二人は今日歩いた会場を眺めながら、楽しかった出来事を思い返した。\n\nまたいつか、こんなふうに一緒に遊びに来よう。\n\n美しい夜景に別れを告げ、二人は帰路についた。"], ["君と囲む食卓", "おいしそうな料理の香りが漂う通りを後にする二人。\n帰ったら、今度は二人で何か作ってみるのもいいかもしれない。今日見かけた料理を思い浮かべながら、これから一緒に食べたいものについて話し合った。\n大好きな人と囲む食卓が、また一つ楽しみになった。"], ["幸せの隠し味", "夕暮れの屋台から漂う、おいしそうな香り。\nどんなごちそうも、大好きな人と一緒なら、きっといつも以上においしく感じられる。\nそんなことを思いながら、二人は手を繋いで歩き出した。"], ["聖夜のごちそう", "温かな料理を求める人々で賑わう通りを抜け、二人は帰路についた。\n冷たい風が吹くたびに、互いの身体をそっと寄せ合う。\nおいしい料理にも、華やかな景色にも恵まれたクリスマス。けれど、今日一番のごちそうは、隣で笑ってくれる大好きな人の笑顔だった。"], ["お菓子よりも甘く", "可愛らしいお菓子が並ぶ屋台を後にする二人。\nふと目が合って、どちらからともなく笑みがこぼれた。\n今日見かけたどんなお菓子よりも甘い気持ちを胸に抱きながら、二人は仲良く帰り道を歩いた。"], ["甘い夕暮れ", "甘い香りの漂う通りで、二人はそっと顔を寄せ合った。\n交わしたのは、ほんの短い口づけ。\n少し照れくさくなって笑い合い、改めて手を繋いで歩き出す。\nクリスマスのお菓子にも負けないほど甘い、二人だけの思い出ができた。"], ["とびきり甘いクリスマス", "色鮮やかな砂糖菓子が、屋台の明かりに照らされて輝いている。\nその可愛らしい光景を最後に眺め、二人はマーケットを後にした。\n帰り道、互いの頬にそっと口づけを贈る。\n楽しかったクリスマスの余韻は、もうしばらく甘く残りそうだ。"], ["君の手の温度", "温かな飲み物の香りが漂う通りを歩きながら、二人は指を絡めて手を繋いだ。\n冬の空気は冷たいけれど、触れ合った手は温かい。\nその心地よい温もりを手放すことなく、二人はマーケットを後にした。"], ["温もりを分け合って", "日が傾き、少しずつ空気が冷たくなってきた。\n二人は互いの手を包み込むように握り、肩を寄せ合って歩く。\n温かな飲み物が恋しくなる季節だけれど、今は隣にいる人の温もりだけでも十分に幸せだった。"], ["冷たい夜、温かな恋", "湯気の立つカップを手にした人々が行き交う、冬の夜のマーケット。\n冷え込む帰り道で、二人は足を止め、互いをぎゅっと抱きしめた。\nもう少しだけ、こうして温まってから帰ろう。\n冬の寒ささえも愛おしく感じられる、そんなクリスマスだった。"], ["恋人たちのクリスマスソング", "楽しげな音楽が響く広場を後にする二人。\nどちらからともなく、耳に残った旋律を口ずさむ。繋いだ手が、音楽に合わせて小さく揺れた。\n今日聞いた曲は、これからも二人のクリスマスを思い出させてくれそうだ。"], ["君と刻むリズム", "夕暮れの広場から聞こえてくる音楽に合わせて、二人は歩調を揃えた。\n繋いだ手を軽く揺らしながら、まるで踊るように歩いていく。\n大好きな人と過ごす帰り道まで、楽しいデートの続きだった。"], ["恋のアンコール", "華やかなステージの明かりを背に、二人は広場を後にした。\n楽しい時間はあっという間だったけれど、まだ伝え足りない気持ちがある。\n足を止めて互いを抱き寄せ、今日最後の思い出にと口づけを交わした。\n遠くから響くクリスマスの音楽が、二人を祝福しているようだった。"], ["君に贈りたいもの", "可愛らしい雑貨が並ぶ店先を眺めながら、二人は互いに似合いそうなものについて話した。\n大好きな人のことを考えながら贈り物を選ぶのは、それだけでも楽しい。\nこれから先も、たくさんの記念日を一緒に迎えられますように。"], ["恋人たちの宝探し", "夕日に照らされて輝く、色とりどりの雑貨たち。\nいつか二人で使いたいものや、飾ってみたいものについて話しているうちに、帰る時間になっていた。\n互いの未来に自分がいることを嬉しく思いながら、二人は手を繋いで歩き出した。"], ["宝石よりも大切な", "明かりに照らされた雑貨店には、きらきらと輝く品々が並んでいる。\nその光景に見惚れていた二人は、ふと互いに視線を向けた。\nどんな美しい宝物よりも、ずっと大切にしたい人がいる。\nそっと手を握り直し、二人は寄り添って帰路についた。"], ["二人で作る思い出", "様々な手作りの品が並ぶワークショップコーナー。\nいつか二人で何かを作って、今日のような楽しい日の記念にするのもいいかもしれない。\nそんな約束を交わしながら、二人はマーケットを後にした。"], ["重ねていく幸せ", "夕暮れのワークショップコーナーでは、楽しそうに作品を作る人々の姿が見られた。\n少しずつ形になっていく作品のように、二人の思い出も、これから一つずつ増えていくのだろう。\n互いの手を取り合い、これからの日々を楽しみにしながら帰路についた。"], ["世界に一つの恋", "明かりの下に並ぶ、様々な手作りのクリスマス飾り。\n同じ材料を使っても、出来上がるものは一つひとつ違う。\nきっと、恋も同じなのだろう。\n二人にしか作れない思い出を、これからも大切に重ねていこう。そう思いながら、二人は互いを抱きしめた。"], ["大当たりの恋人", "くじ引きコーナーから聞こえる楽しげな歓声に、二人は顔を見合わせた。\nどんな景品が当たったとしても、大好きな人と出会えた幸運には敵わない。\n少し照れくさいことを考えながら、二人は笑顔で帰路についた。"], ["幸運はすぐ隣に", "景品を手にした人々が嬉しそうに行き交う、夕暮れのマーケット。\n二人は繋いだ手を見つめ、互いの指を絡め直した。\n今日も大好きな人が隣にいてくれる。それだけで、十分に運のいいクリスマスだった。"], ["聖夜の特等賞", "夜になっても賑やかなくじ引きコーナーを背に、二人は帰路についた。\n互いの腕の中に収まるように寄り添いながら、楽しげに笑い合う。\n今夜、どんな豪華な景品を贈られたとしても、この温もり以上に嬉しいものはなさそうだ。"], ["ツリーの下の約束", "冬空にそびえる巨大なクリスマスツリーを、二人は並んで見上げた。\n来年も、また一緒にこんな景色を見に来よう。\nそんな約束を交わして手を繋ぐ。\n今日だけではなく、これからのクリスマスも楽しみになった。"], ["夕映えの口づけ", "夕焼け空を背にしたクリスマスツリーの下で、二人は向かい合った。\nそっと顔を寄せ、互いの唇を重ねる。\n夕日の色に紛れてしまいそうなほど、頬が温かくなった。\n照れくさそうに笑い合いながら、二人は仲良く帰路についた。"], ["クリスマスツリーに誓って", "無数の明かりをまとった巨大なクリスマスツリー。\nその下で、二人は互いを抱き寄せ、ゆっくりと口づけを交わした。\nこれからも、こうして大好きな人と一緒にクリスマスを過ごせますように。\n星のように輝くツリーに願いを託し、二人は帰路についた。"], ["君との記念日", "クリスマスらしい品々が並ぶお土産店を後にする二人。\n今日のことを思い出すたびに、きっと幸せな気持ちになれるだろう。\n大好きな人と過ごした今日という日が、二人の大切な記念日の一つになった。"], ["リボンをかけた思い出", "華やかなリボンや包装紙に彩られた品々を眺めながら、二人は今日のデートを振り返った。\n楽しかったことも、嬉しかったことも、全部まとめて大切にしまっておきたい。\nそんな思い出を胸に抱き、二人は手を繋いで歩き出した。"], ["贈り物は君の愛", "お土産を選ぶ人々で賑わう店先を抜け、二人はマーケットを後にした。\n帰り道で足を止め、互いに愛情のこもった口づけを贈り合う。\n綺麗な包装も、華やかなリボンもないけれど。\nそれは二人にとって、何よりも嬉しいクリスマスプレゼントだった。"], ["君と見渡す冬の街", "高台から見渡す、色鮮やかなクリスマスマーケット。\n二人は肩を寄せ合いながら、その景色を楽しんだ。\nこれから先も、様々な場所を訪れて、たくさんの美しい景色を一緒に見られたら。\nそんな未来を思い描きながら、二人は帰路についた。"], ["茜空に包まれて", "夕暮れの空と、明かりが灯り始めたマーケット。\n二人はその美しい景色を眺めながら、そっと互いの身体を抱き寄せた。\n名残惜しいのは、景色だけではない。\nもう少しだけこの温もりを感じていたくて、二人はしばらく寄り添っていた。"], ["星空の下、君の隣", "眼下には宝石を散りばめたようなマーケットの明かり。見上げれば、冬の澄んだ夜空が広がっている。\n美しい景色に囲まれながら、二人は互いを見つめ、静かに口づけを交わした。\nどんなに素敵な場所を訪れても、一番幸せなのは大好きな人の隣にいられること。\n繋いだ手を離さずに、二人はゆっくりと帰路についた。"], ["君の好きな味", "おいしそうな料理が並ぶ通りを後にしながら、{L}は今日見かけた様々な料理を思い返した。\n\nもっと{R}の好きなものを知りたい。いつか、喜んでもらえるような料理を作ってあげられたらいいな。\n\nそんな小さな願いを胸に、二人は帰路についた。"], ["恋の隠し味", "夕暮れのマーケットには、まだおいしそうな料理の香りが漂っている。\n\n{R}と一緒に過ごす時間は、何をしていても楽しかった。\n\nその理由を伝えることはできないけれど、今日の思い出には、きっと恋という特別な隠し味が加わっている。"], ["もう一度、君と食卓を", "温かな料理の香りが漂う通りを抜け、二人は帰路についた。\n\nいつかまた、{R}と一緒に食事をする機会があればいい。\n\nできることなら、今度は恋人として。\n\n{L}はそんな願いを胸の奥にしまい、隣を歩く{R}に微笑みかけた。"], ["甘い気持ちの秘密", "可愛らしいお菓子が並ぶ屋台を後にする二人。\n\n今日のことを思い返すだけで、{L}の胸には甘い気持ちが広がっていく。\n\nその理由が、隣にいる{R}だということは、まだ秘密にしておこう。"], ["ほろ甘い夕暮れ", "甘い香りに包まれた通りを歩きながら、{L}はそっと{R}の横顔を盗み見た。\n\nこんなに近くにいるのに、伝えられない気持ちがある。\n\n楽しいだけでは終わらない、少しばかり切ないクリスマス。\n\nそれでも、今日一緒に過ごせたことが嬉しかった。"], ["砂糖菓子に恋心を", "明かりに照らされた砂糖菓子が、きらきらと輝いている。\n\nもしもこの恋心を、あんなふうに可愛らしいお菓子に変えられたなら。もう少し気軽に{R}へ贈ることができるのだろうか。\n\nそんなことを考えながら、{L}は名残惜しくマーケットを後にした。"], ["触れたい指先", "温かな飲み物の香りが漂う通りを歩きながら、{L}は隣にいる{R}の手に目を向けた。\n\n寒さを理由に、その手を取ることができたなら。\n\nほんの少し勇気が足りなくて、{L}は胸の内だけで願いながら歩き続けた。"], ["寒さのせいにして", "夕暮れとともに、冬の空気が冷たさを増していく。\n\n{L}は寒さを理由に、ほんの少しだけ{R}との距離を縮めた。\n\n肩が触れそうな距離を歩くだけで、胸の奥が温かくなる。\n\nもう少しだけ、この寒さが続いてくれたらいいのに。"], ["消えない温もり", "湯気の立つカップを手にした人々が行き交う、冬の夜のマーケット。\n\n{L}は今日一日のことを振り返りながら、胸に残る温かな気持ちを噛みしめていた。\n\n{R}と別れた後も、この温もりはきっと消えない。\n\n寒い冬を乗り越えるには、十分すぎるほどの思い出だった。"], ["恋を歌う旋律", "楽しげな音楽が響く広場を後にする二人。\n\n恋を歌ったクリスマスソングが、いつもより心に響く気がした。\n\n{L}は耳に残る旋律を心の中で口ずさみながら、隣を歩く{R}にそっと視線を向けた。"], ["言葉にできない歌", "夕暮れの広場から、まだ音楽が聞こえてくる。\n\n歌に乗せれば、普段は言えないことも伝えられるのだろうか。\n\n{L}はそんなことを考えながら、{R}と並んで歩いた。\n\n今日のところは、胸の内に秘めたままの恋の歌だった。"], ["聖夜の片想いソング", "華やかなステージの明かりを背に、二人は広場を後にした。\n\nクリスマスの音楽が遠ざかっていくにつれて、今日が終わってしまう実感が湧いてくる。\n\n{L}はもう一度、隣を歩く{R}を見つめた。\n\nいつか今日聞いた恋の歌を、二人の思い出の曲にできたらいいな。"], ["君に似合う贈り物", "可愛らしい雑貨が並ぶ店先を巡りながら、{L}は{R}に似合いそうなものをいくつも見つけた。\n\n贈り物を選ぶときには、きっと今日見た品々を思い出すだろう。\n\n大好きな人の喜ぶ顔を想像するだけで、楽しい気持ちになった。"], ["お揃いへの憧れ", "夕日に照らされた店先には、お揃いで使えそうな品々が並んでいる。\n\n{L}はそれらを眺めながら、いつか{R}とお揃いのものを持てたらいいなと思った。\n\nそんな未来を想像するだけで、少し頬が熱くなる。\n\n小さな憧れを胸に、二人は帰路についた。"], ["秘密の宝物", "きらきらと輝く雑貨が並ぶ、夜のマーケット。\n\nけれど{L}にとって、今日一番心を惹かれたのは、明かりに照らされた{R}の姿だった。\n\n誰にも見せることのできない、心の中だけの宝物。\n\n大切にしまっておこうと思いながら、{L}は歩き出した。"], ["君を想って作るもの", "様々な手作りの作品が並ぶワークショップコーナー。\n\nもしも自分が誰かのために何かを作るなら、真っ先に思い浮かぶのは{R}の顔だった。\n\n喜んでもらえるものを、いつか自分の手で作ってみたい。\n\n{L}はそんな楽しみを見つけて、マーケットを後にした。"], ["まだ形にならない恋", "夕暮れのワークショップコーナーでは、少しずつ作品を仕上げていく人々の姿が見られた。\n\n{L}の恋心も、いつか何かの形にできるのだろうか。\n\n今はまだ、胸の内にあるだけの気持ちだけれど。\n\n今日という一日も、その恋を形作る大切な時間だった。"], ["心に刻んだクリスマス", "明かりの下に並ぶ、手作りのクリスマス飾り。\n\n今日の思い出も、あんなふうに形にして残しておけたらいいのに。\n\n{L}は隣を歩く{R}の姿を目に焼きつけた。\n\n何年経っても忘れたくない、恋をしていた冬の一日だった。"], ["小さな幸運", "くじ引きコーナーから、楽しげな歓声が聞こえてくる。\n\nどんな景品が当たるよりも、今日{R}と一緒に遊びに来られたことが嬉しかった。\n\n{L}にとっては、それだけでも十分に幸運なクリスマスだった。"], ["恋の運試し", "景品を手にして喜ぶ人々の姿を眺めながら、{L}はふと考えた。\n\n恋の行方も、くじ引きのように簡単に分かればいいのに。\n\nけれど、知るのが少し怖い気もする。\n\n今はまだ、{R}の隣にいられる幸せを大切にしよう。"], ["一番欲しいもの", "豪華な景品が並ぶくじ引きコーナーを後にする二人。\n\n{L}には、どんな景品よりも欲しいものがあった。\n\nそれはきっと、運だけでは手に入れられないもの。\n\nいつか自分の勇気で手に入れられることを願いながら、{L}は{R}とともに帰路についた。"], ["ツリーに託した願い", "冬空に向かってそびえる、大きなクリスマスツリー。\n\n{L}はその頂上に向かって、心の中でそっと願いを唱えた。\n\nいつか、{R}と恋人同士になれますように。\n\n誰にも聞こえない小さな願いを残して、二人は会場を後にした。"], ["夕暮れに隠した恋", "夕焼け空を背にしたクリスマスツリーの下で、{L}は隣にいる{R}を見つめた。\n\n今なら、少し赤くなった頬も夕日のせいにできるだろうか。\n\n胸に浮かんだ言葉をそっと飲み込み、{L}は帰り道を歩き出した。"], ["星飾りに祈って", "無数の明かりをまとった巨大なクリスマスツリー。\n\n{L}はその輝きを見上げながら、来年のクリスマスのことを考えた。\n\nまた{R}と一緒に、こんな景色を見られたら。\n\nそのときには、今よりも少し近い関係になれていますように。\n\nツリーの頂に輝く星へ、ひそかな願いを託した。"], ["持ち帰る恋心", "クリスマスらしい品々が並ぶお土産店を眺め、二人は帰ることにした。\n\n{L}が今日持ち帰るのは、楽しかった思い出と、ますます大きくなってしまった恋心。\n\n帰ってからも、きっと何度も今日のことを思い返すのだろう。"], ["ほどけないリボン", "華やかなリボンで飾られた贈り物が並ぶ店先。\n\n{L}の胸にも、ずっと大切に包んできた気持ちがある。\n\nその包みを開いて{R}に届けるには、もう少しだけ勇気が必要だった。\n\n今日もまだリボンをほどけないまま、二人は帰路についた。"], ["形のない贈り物", "お土産を選ぶ人々で賑わう店先を抜け、二人はマーケットを後にした。\n\n今日一緒に過ごせた時間は、{L}にとって何より嬉しいクリスマスプレゼントだった。\n\n贈ったつもりなど、{R}にはないのかもしれないけれど。\n\nこの大切な思い出を、これからもずっと覚えていよう。"], ["同じ景色を見つめて", "高台から見渡す、色鮮やかなクリスマスマーケット。\n\n{L}は{R}と並んで、その景色を眺めた。\n\n今はまだ、同じものを見ているだけで十分に嬉しい。\n\nいつか、互いのことも同じ気持ちで見つめられる日が来たらいいな。"], ["もう少しだけ、夕暮れ", "夕暮れの空の下、マーケットに少しずつ明かりが灯り始めている。\n\n美しい景色を眺めながら、{L}は今日が終わってしまうことを惜しんだ。\n\nもう少しだけ、日が沈まなければいいのに。\n\nそんな叶わない願いを抱きながら、{L}は{R}とともに帰路についた。"], ["星空に秘めた想い", "眼下に広がる、宝石を散りばめたようなマーケットの明かり。\n\nその美しい景色を眺めながら、{L}は隣にいる{R}へそっと視線を向けた。\n\n大好きだという言葉が、喉元まで込み上げてくる。\n\nけれど、今夜はまだ胸の内にしまっておこう。\n\nいつかこの気持ちを伝えられる日を願いながら、{L}は大切な人と最後の景色を楽しんだ。"], ["クリスマスは終わらない", "帰れなくなってしまったものは仕方がない。幸い、近くに今夜泊まれる宿を見つけることができた。\n\nそうと決まれば、明日の予定も考えておこう。\n\n近くにある観光名所や、おいしそうな料理を出す店。今日だけでは見て回れなかった場所も、まだたくさんある。\n\n予想外のお泊まりになってしまったが、二人で明日の計画を立てているうちに、それすらも楽しみになってきた。\n\n雪の降る街を、二人は賑やかに話しながら歩いていく。\n\n楽しかったクリスマスが終わっても、二人の休日はまだ終わらない！"], ["聖夜の続きは君と", "今夜泊まれる宿を見つけ、二人は揃って安堵の息をついた。\n\n思いがけず、一緒に過ごせる時間が延びてしまった。そう考えると、帰れなくなったことも少しばかり嬉しい。\n\n雪の降る帰り道、二人はぴったりと身体を寄せ合った。\n\n暖かな部屋に辿り着いたら、今日買ったものを広げて、楽しかったことを話そう。それから、夜が更けるまで二人きりの時間を過ごそう。\n\n今日だけでは伝えきれなかった愛情を、言葉や仕草に込めて、何度でも伝え合いながら。\n\n明日の朝、目を覚ましたときにも、きっとすぐ傍には大好きな人がいる。\n\nこんなクリスマスも、悪くない。"], ["雪がくれた贈り物", "今夜泊まれる宿を探しながら、{L}は隣を歩く{R}の姿をちらりと見た。\n\n帰れなくなってしまったというのに、心のどこかで喜んでいる自分がいる。\n\n今日が終わっても、まだ一緒にいられる。明日の朝にも会える。もしかしたら、明日も二人でどこかへ遊びに行けるかもしれない。\n\n宿が見つかり、ひと安心した{R}と目が合った。\n\n自然と笑みがこぼれる。\n\n雪のおかげで手に入れた、もう少しだけ長い、特別な時間。\n\n胸に秘めた想いを伝えることは、まだできていないけれど。\n\n明日は今日よりも、ほんの少しだけ勇気を出せる気がした。"], ["まだまだ遊び足りない！", "クリスマスマーケットを満喫した二人。\n\nしかし、まだ帰宅するには少し早い時間だ。こんなに楽しい一日を、これだけで終わらせてしまうのはもったいない。\n\n近くの街には、面白そうな店や遊べそうな場所がまだいくつもある。\n\n二人は早速、次の目的地を相談し始めた。食べたいものも、見たいものも、話したいことも尽きそうにない。\n\nクリスマスマーケットでのひとときは、これにておしまい。\n\nけれど、二人の楽しい休日はまだまだ続く！"], ["明日も一緒に", "すっかり日も暮れ、クリスマスマーケットを後にする時間になった。\n\n朝から晩まで一緒に過ごしても、話題は尽きない。むしろ今日一日で、また話したいことが増えてしまったくらいだ。\n\nそこで二人は、今夜は近くに泊まり、明日も一緒に遊ぶことにした。\n\n夜食を買って、今日の思い出を振り返って、明日の予定を考えて。\n\n眠るのが少し惜しくなるほど、楽しみなことがたくさんある。\n\nクリスマスが終わってしまっても、楽しい冬の思い出はまだまだ増えていきそうだ。"], ["デートはまだ終わらない", "クリスマスマーケットを一通り楽しんだ二人。時刻を確認すれば、まだ一緒に過ごせる時間はたっぷりある。\n\nせっかくのクリスマスデートなのだから、このまま帰るのはもったいない。\n\nどこかでゆっくり食事をするのもいい。街を散策したり、他のクリスマスイベントを見に行ったりするのも楽しそうだ。\n\n二人は改めて手を繋ぎ、賑やかなマーケットを後にした。\n\n次の目的地がどこであっても、大好きな人が隣にいるのだから。\n\nきっと、素敵な時間になるだろう。"], ["聖なる夜のふたりきり", "クリスマスマーケットに灯る明かりを名残惜しく眺めながら、二人は帰り道を歩いていた。\n\n楽しい一日だった。けれど、まだ帰りたくないという気持ちは、どうやら互いに同じらしい。\n\n今夜は二人で泊まっていこう。\n\nそんな提案が自然とまとまり、今年のクリスマスは特別なお泊まりデートになった。\n\n暖かな部屋で、今日の思い出を語り合う。やがて言葉が途切れると、二人は互いを抱き寄せ、甘い口づけを交わした。\n\n誰に邪魔されることもない、二人だけのクリスマス。\n\n夜が明けるまで、まだ時間はたっぷりとある。"], ["君へのクリスマスプレゼント", "クリスマスマーケットを後にする頃、{L}は今日一日のことを振り返っていた。\n\n何気ない仕草に胸が高鳴ったこと。いつもより近い距離で過ごせたこと。隣にいられるだけで、こんなにも嬉しかったこと。\n\nもう少しで、今日が終わってしまう。\n\nけれど、このまま何も伝えずに帰るのは、なんだか惜しい気がした。\n\n{L}は足を止め、{R}を呼び止める。\n\nクリスマスの贈り物には、少しばかり勇気が必要なものを。\n\nずっと胸に秘めていた恋心を、{L}はようやく言葉にして伝えた。"], ["聖夜に願いを", "煌びやかなイルミネーションを背に、二人はクリスマスマーケットを後にしようとしていた。\n\n夜の冷たい空気の中で、{L}の胸には今日感じた温もりがまだ残っている。\n\nもっと傍にいたい。\n\n来年のクリスマスも、その次のクリスマスも、一緒に過ごせたら。\n\nできることなら、今とは少し違う関係で。\n\nそんな願いが込み上げてきて、{L}は立ち止まった。\n\n振り返った{R}の顔を、まっすぐに見つめる。\n\n今夜、この願いを託すのは星でもサンタクロースでもない。\n\n目の前にいる、たった一人の大切な人。\n\n冬の夜空の下、{L}は{R}に想いを告げた。"]], ["飲食店の並び・フード", "飲食店の並び・スイーツ", "飲食店の並び・ドリンク", "イベント広場・ステージ付近", "イベント広場・雑貨店が並ぶところ", "イベント広場・体験ワークショップコーナー", "全体・くじ引きコーナー付近", "全体・巨大クリスマスツリー付近", "全体・お土産店など人気のある店付近", "全体・会場内の高台付近"]];
+E.push(["雨音のクリスマス", "楽しいクリスマスマーケットのひととき。\n\nしかし、いつの間にか空には厚い雲が広がっていた。\n\nぽつり、ぽつりと降り始めた雨は、あっという間に激しさを増していく。\n\n慌てて雨宿りできる場所を探した二人は、マーケットの近くにある小さな喫茶店へと駆け込んだ。\n\n温かな店内で、ほっと一息。\n\n窓の向こうでは、雨に濡れたクリスマスの飾りがぼんやりと輝いている。\n\nマーケット巡りは、残念ながらここまでになりそうだ。\n\nけれど、温かな飲み物を片手に、雨音を聞きながら二人でゆっくりと過ごすクリスマスも、案外悪くない。\n\n予定とは少し違ってしまったけれど、これはこれで忘れられない冬の思い出になりそうだ。"]);
+const SPACE_COUNT=36;
+const $=id=>document.getElementById(id);
+const cells=new Map();
+const pips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+let state;
+const fmt=n=>n===0?'START':String(n).padStart(2,'0');
+function initBoard(){
+  // 各行を交互の向きにし、一本の道を可視化する。
+  for(let row=0;row<6;row++){
+    for(let col=0;col<6;col++){
+      const n=row*6+(row%2===0?col+1:6-col);
+      const c=document.createElement('div');
+      c.className='cell'+(n===SPACE_COUNT?' finish':'');
+      c.dataset.number=String(n);
+      if(n<SPACE_COUNT)c.dataset.dir=n%6===0?'down':row%2===0?'right':'left';
+      const num=document.createElement('span');num.className='num';num.textContent=fmt(n);
+      const small=document.createElement('span');small.className='small';
+      c.append(num,small);$('board').append(c);cells.set(n,c);
+    }
+  }
+}
+function render(){
+  const visited=new Set(state.history.map(h=>h.to));
+  $('remaining').textContent=state.remaining;
+  $('position').textContent=fmt(state.position);
+  $('position-unit').textContent=state.position?' マス目':'';
+  $('start').classList.toggle('current',state.position===0);
+  if(state.position===0)$('start').setAttribute('aria-current','location');else $('start').removeAttribute('aria-current');
+  for(const [n,c] of cells){
+    const current=n===state.position,hit=visited.has(n),passed=n<state.position&&!hit;
+    c.classList.toggle('current',current);c.classList.toggle('visited',hit);c.classList.toggle('passed',passed);
+    const k=D[state.board[n-1]].k;
+    c.style.setProperty('--tile',colors[k]);
+    c.querySelector('.small').textContent=short[k];
+    c.classList.toggle('happening',k===4);
+    c.dataset.mark=current?'◆':hit?'✓':passed?'·':'';
+    c.dataset.time=[1,13,22].includes(n)?time(n):'';
+    c.setAttribute('aria-label',n+'マス目 '+time(n)+cats[k]+(current?' 現在地':hit?' 訪問済み':passed?' 通過済み':''));
+    if(current)c.setAttribute('aria-current','location');else c.removeAttribute('aria-current');
+  }
+  $('dice-tray').replaceChildren();
+  for(let i=0;i<6+Number(state.help);i++){
+    const die=document.createElement('div'),h=state.history[i];
+    die.className='die'+(h?' used':'')+(h&&i===state.history.length-1?' last':'');
+    die.setAttribute('aria-label',h?'使用済み・出目 '+h.face:'未使用のダイス');
+    if(h){for(let j=0;j<9;j++){const pip=document.createElement('span');pip.className='pip'+(pips[h.face].includes(j)?' on':'');die.append(pip);}}
+    else die.textContent='◇';
+    $('dice-tray').append(die);
+  }
+  $('empty').hidden=state.history.length>0;
+  $('log').replaceChildren();
+  const s=state,h=s.history.at(-1),count=6+Number(s.help);
+  $("dice-tray").classList.toggle('rolling',s.phase!=='roll');
+  $('remaining').nextElementSibling.textContent=' / '+count+' 個';
+  $('dice-tray').style.gridTemplateColumns='repeat('+count+',1fr)';
+  $('position-unit').textContent=h?' マス目・'+time(s.position):'';
+  $('legend').replaceChildren();
+  cats.forEach((name,i)=>{
+    if(i===5&&!s.r)return;
+    let span=add($('legend'),'span',''),dot=add(span,'i','','dot');dot.style.background=colors[i];span.append(name)
+  });
+  add($('legend'),'span','◆ 現在地　✓ 訪問済　· 通過　無印 未到達');
+  s.history.forEach((item,i)=>{
+    let d=add($('log'),'details','');
+    add(d,'summary',(i+1)+'回目　'+item.face+' → '+item.to+'マス目　'+D[item.id].title);
+    add(d,'div',record(item),'prose')
+  });
+  let m=$('message');m.replaceChildren();
+  $('roll').hidden=s.phase!=='roll';
+  $('play-title').textContent=h?'出目 '+h.face+'　'+time(h.to):'ダイス';
+  if(s.phase==='roll'){
+    m.textContent=h?D[h.id].title+'　✓':'ダイスを振ると、出た目の分だけ進みます。';return
+  }
+  if(h.help)add(m,'b',bonus);
+  add(m,'small',meta(h));add(m,'h2',D[h.id].title);
+  add(m,'div',h.pre,'prose');
+  if(h.result)add(m,'p',h.result,'prose');
+  if(s.phase==='choice'){
+    if(h.id==='f09')add(m,'b',s.names[h.picks.length]+'の味');
+    h.opts.forEach(([label],i)=>add(m,'button',label).onclick=()=>act(()=>choose(i)))
+  }else add(m,'button','次へ').onclick=()=>act(finish)
+}
+const cats=['飲食','買い物','体験・観光','仲良し','ハプニング','恋愛','最終マス'],short=['飲食','買物','体験','仲良し','ハプニング','恋愛','★'],
+ colors=['#A8B99A','#D6BC80','#A3BDCF','#E3AE80','#B9B6B5','#DCA1B1','#f8e8c9'],
+ bonus='お助けルール発動！　ダイスが1個追加されました！',
+ time=n=>n<=12?'昼':n<=21?'夕方':'夜',rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],
+ grade=()=>{let u=Math.random();return [0.05,0.15,0.35,0.65,1].findIndex(x=>u<x)};
+function add(parent,tag,str,cls=''){
+ let el=document.createElement(tag);el.className=cls;el.textContent=str;parent.append(el);return el
+}
+function board(r){
+ const left=[8,8,8,r?4:8,4,r?4:0];left[rand(3)]--;
+ const ids=Object.keys(D),out=[];
+ let prev=-1;
+ for(let n=1;n<=35;n++){
+   const rem=35-n,options=[];
+   left.forEach((v,k)=>{
+    if(!v||prev===k)return;
+    if(left.every((x,j)=>j===k?x-1<=Math.floor(rem/2):x<=Math.ceil(rem/2)))
+      for(let i=0;i<v;i++)options.push(k)
+   });
+   const k=pick(options),id=pick(ids.filter(x=>D[x].k===k&&D[x].time.includes(time(n))&&!out.includes(x)));
+   if(!id)throw Error('盤面生成エラー');
+   out.push(id);left[k]--;prev=k
+ }
+ return out.concat('goal')
+}
+function fresh(names,r,two){
+ return {names,r,two,board:board(r),position:0,remaining:6,history:[],phase:'roll',help:false,b:0,l:0,snow:false}
+}
+function fill(t,swap=0){
+ const {names,r}=state,i=Number(r===3),v={A:names[swap],B:names[1-swap],L:names[i],R:names[1-i]};
+ return t.replace(/\{([ABLR])\}/g,(_,k)=>v[k])
+}
+function roll(face){
+ const s=state;if(s.phase!=='roll'||!s.remaining)return;
+ const help=!s.help&&face===1&&s.history.at(-1)?.face===1;
+ if(help)s.help=true;
+ s.remaining+=Number(help)-1;
+ const from=s.position,to=s.position=Math.min(36,from+face),id=s.board[to-1],d=D[id],swap=rand(2);
+ const [pre,opts,post]=d.v[Number(id==='goal'?s.snow:d.k===5&&s.r>=2)];
+ const f=t=>fill(t,swap);
+ const h={from,to,id,face,help,swap,pre:f(pre),opts:opts.map(o=>o.map(f)),post:f(post),result:'',picks:[]};
+ s.history.push(h);s.phase=opts.length?'choice':'read';
+ if(id==='t15'||id==='b15'){
+   const a=grade(),b=grade();h.grades=[a,b];
+   if(id==='t15'){
+    h.result=[s.names[swap]+'　'+opts[a].join('：'),s.names[1-swap]+'　'+opts[b].join('：'),h.post].join('\n\n');s.phase='read'
+   }else choose(a===b?2:a<b?0:1)
+ }else if(id==='b16')choose(rand(2))
+}
+function choose(i){
+ const s=state,h=s.history.at(-1);if(s.phase!=='choice')return;
+ h.picks.push(i);
+ if(h.id==='f09'){
+   h.result=h.picks.map((x,j)=>s.names[j]+'：'+h.opts[x][0]).join('\n');
+   if(h.picks.length<2)return
+ }else h.result=[...h.opts[i],h.post].filter(Boolean).join('\n\n');
+ s.phase='read'
+}
+function endIndex(s){
+ const n=s.position,r=Math.min(2,s.r);
+ if(n===36)return 90+r;
+  // 通常ダイス6個のみ。1・1の組は重複して数えない。
+  let pairs=0,one=false;
+  for(const h of s.history.slice(0,6)){
+    if(h.face===1){if(one){pairs++;one=false}else one=true}
+    else one=false
+  }
+  if(pairs>=2)return 99;
+ if((r?s.l:s.b)>=2)return 93+r*2+Number(n>=22);
+ return 30*r+D[s.history.at(-1).id].a*3+(n<=12?0:n<=21?1:2)
+}
+function finish(){
+ const s=state;if(s.phase!=='read')return;
+ let h=s.history.at(-1),k=D[h.id].k;
+ if(k===3)s.b++;if(k===5)s.l++;if(h.id==='h11')s.snow=true;
+ if(s.position===36||!s.remaining){
+   s.phase='end';s.end=E[endIndex(s)].map(t=>fill(t,h.swap))
+ }else s.phase='roll'
+}
+const relations=([a,b])=>['恋愛なし','恋愛あり（両想い）',a+' → '+b+' の片想い',b+' → '+a+' の片想い'];
+const people=()=>state.names.join(' ＆ ')+'\n'+relations(state.names)[state.r],
+ meta=h=>[cats[D[h.id].k],time(h.to),areas[D[h.id].a]].join(' ｜ '),
+ record=h=>[h.face+' が出た　'+fmt(h.from)+' → '+fmt(h.to)+' マス目',h.help?bonus:'',meta(h),D[h.id].title,h.pre,h.result].filter(Boolean).join('\n\n'),
+ full=()=>['クリスます・マーケット',people(),...state.history.map((h,i)=>(i+1)+'回目　'+record(h)),'END：'+state.end.join('\n\n')].join('\n\n──────────\n\n');
+function show(){
+ const end=state.phase==='end';
+ $('setup').hidden=true;$('game').hidden=end;$('end').hidden=!end;
+ if(end){
+  $('people').textContent=people();$('title').textContent='END　'+state.end[0];$('ending').textContent=state.end[1];$('full').textContent=full();$('notice').textContent='';$('full').parentNode.open=false;
+  window.scrollTo(0,0)
+ }else render()
+}
+let locked=false,saved;
+function act(fn){
+ if(locked)return;locked=true;setTimeout(()=>locked=false,320);
+ fn();saved=state;
+ try{localStorage.setItem(KEY,JSON.stringify(state))}
+ catch{$('warning').textContent='自動保存できません。このページを閉じると進行状況が失われます。'}
+ show();
+ if(state.phase!=='end'){
+  const target=state.phase==='roll'?$('game'):$('message');
+  if(target.getBoundingClientRect().top<0||target.getBoundingClientRect().bottom>innerHeight&&state.phase!=='roll')target.scrollIntoView({block:'start'})
+ }
+}
+$('roll').onclick=()=>act(()=>roll(1+rand(6)));
+function labels(){
+ const arr=relations([$('a').value.trim()||'A',$('b').value.trim()||'B']);
+ arr.forEach((t,i)=>$('relations').children[i].lastChild.textContent=t)
+}
+for(let i=0;i<4;i++){
+ const l=add($('relations'),'label',''),radio=add(l,'input','');radio.type='radio';radio.name='relation';radio.value=i;radio.checked=!i;add(l,'span','')
+}
+for(let el of [$('a'),$('b')])el.oninput=()=>{el.setCustomValidity('');labels()};
+$('setup').onsubmit=e=>{
+ e.preventDefault();let names=[];
+ for(let el of [$('a'),$('b')]){
+   if(!el.value.trim()){el.setCustomValidity('名前を入力してください。');el.reportValidity();return}
+   names.push(el.value.trim())
+ }
+ if(saved&&saved.phase!=='end'&&!confirm('保存中のプレイを消して、はじめから遊びますか？'))return;
+ act(()=>state=fresh(names,Number(document.querySelector('[name=relation]:checked').value),!!$('two')?.checked))
+};
+function setup(){
+ $('game').hidden=$('end').hidden=true;$('setup').hidden=false;$('resume').hidden=!saved;
+ if(saved){
+  if($('two'))document.querySelectorAll('[name=mode]')[+saved.two].checked=true;
+  $('a').value=saved.names[0];$('b').value=saved.names[1];document.querySelectorAll('[name=relation]')[saved.r].checked=true;
+  $('begin').textContent='はじめから'
+ }
+ labels();scrollTo(0,0)
+}
+$('reset').onclick=$('again').onclick=setup;
+$('resume').onclick=()=>{state=saved;show()};
+function valid(s){
+ return s&&['roll','choice','read','end'].includes(s.phase)&&[0,1,2,3].includes(s.r)&&Array.isArray(s.names)&&s.names.length===2&&s.names.every(n=>typeof n==='string'&&n.trim())&&
+ Array.isArray(s.board)&&s.board.length===36&&new Set(s.board).size===36&&s.board[35]==='goal'&&s.board.every((x,i)=>D[x]?.time.includes(time(i+1)))&&
+ Array.isArray(s.history)&&s.history.length<=7&&s.position===(s.history.at(-1)?.to??0)&&s.remaining===6+Number(s.help)-s.history.length&&
+ s.history.every(h=>h.id===s.board[h.to-1]&&h.face>=1&&h.face<=6&&typeof h.pre==='string'&&Array.isArray(h.opts)&&h.opts.every(Array.isArray)&&Array.isArray(h.picks))&&
+ (s.phase==='roll'?s.remaining>0:s.history.length>0)&&(s.phase!=='choice'||s.history.at(-1).opts.length)&&(s.phase!=='end'||Array.isArray(s.end)&&s.end.length===2)
+}
+try{
+ const raw=localStorage.getItem(KEY);
+ if(raw!==null){let s=JSON.parse(raw);if(!valid(s))throw Error();saved=s}
+}catch{$('warning').textContent='保存データを読み込めません。新しく遊ぶことはできます。'}
+initBoard();setup();
+function download(blob,ext){
+ let a=add(document.body,'a','');a.href=URL.createObjectURL(blob);a.download='christmasu_market.'+ext;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('txt').onclick=()=>download(new Blob(['\ufeff',full()],{type:'text/plain;charset=utf-8'}),'txt');
+// Xシェア文
+const shareText=()=> '【クリスます・マーケット】\n'+state.names.join('と')+'は、二人でクリスマスマーケットを巡りました。\n\n✧ END「'+state.end[0]+'」\n#クリスますマーケット\nhttps://milk-tools.com/games/minigame/christmas/';
+$('share').onclick=()=>window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText()),'_blank','noopener,noreferrer');
+$('png').onclick=async()=>{
+ const s=state,c=document.createElement('canvas'),g=c.getContext('2d'),jp=getComputedStyle(document.body).fontFamily;
+ await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]);
+ c.width=1080;let y=128,lines=[];
+ function line(text,size,color='#304F3A',font=jp){
+   g.font='bold '+size+'px '+font;let row='';
+   const emit=()=>{lines.push([row,y,g.font,color]);y+=size*1.5;row=''};
+   for(const ch of text){if(g.measureText(row+ch).width>880)emit();row+=ch}
+   emit()
+ }
+ line('Christmasu Market',72,'#790C30','"Yeseva One",Georgia,serif');
+  lines[lines.length-1][1]+=6;
+ line('クリスます・マーケット',34);y+=44;
+ line(s.names.join(s.r===1?' ♡ ':' ＆ '),46,'#790C30');
+ y+=55;line('✧　今回の足あと　✧',36,'#A23C5C');y+=18;
+ const trailFont='bold 38px '+jp;
+  g.font=trailFont;
+  const numbers=s.history.map(h=>fmt(h.to)),titles=s.history.map(h=>D[h.id].title);
+  const numWidth=Math.max(0,...numbers.map(t=>g.measureText(t).width));
+  const titleWidth=Math.max(0,...titles.map(t=>g.measureText(t).width));
+  const gap=38,left=(1080-numWidth-gap-titleWidth)/2;
+  s.history.forEach((h,i)=>{
+    lines.push([numbers[i],y,trailFont,'#304F3A',left,'left']);
+    lines.push([titles[i],y,trailFont,'#304F3A',left+numWidth+gap,'left']);
+    y+=57
+  });
+ y+=60;const endLine=lines.length;line('END',38,'#A23C5C','Georgia,serif');line(s.end[0],52,'#790C30');
+  for(let i=endLine;i<lines.length;i++)lines[i][1]-=6;
+ c.height=y+62;g.fillStyle='#F5EFE2';g.fillRect(0,0,c.width,c.height);
+ for(let i=0;i<54;i++)for(let j=0;j<2;j++){
+  g.fillStyle=['#C58F98','#A23C5C','#790C30'][i%2+j];
+  for(const top of [0,c.height-40])g.fillRect(i*20,top+j*20,20,20)
+ }
+ g.strokeStyle='#8EAA79';g.lineWidth=3;g.strokeRect(36,64,1008,c.height-128);
+ g.strokeStyle='#C58F98';g.setLineDash([4,7]);g.strokeRect(48,76,984,c.height-152);
+ g.textAlign='center';g.textBaseline='middle';
+ for(const [t,top,font,color,x=540,align='center'] of lines){g.fillStyle=color;g.font=font;g.textAlign=align;g.fillText(t,x,top,890)}
+ c.toBlob(b=>b?download(b,'png'):$('notice').textContent='画像を保存できませんでした。')
+}
+</script></body></html>
