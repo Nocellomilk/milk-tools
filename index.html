@@ -159,6 +159,79 @@ footer{
   .section{padding:22px 16px}
   .cards{grid-template-columns:1fr}
 }
+
+.site-links{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.site-links a{
+  padding:15px 18px;
+  color:var(--blue-deep);
+  font-size:15px;
+  font-weight:bold;
+  text-align:center;
+  text-decoration:none;
+  line-height:1.6;
+}
+.site-links a+a{border-left:1px solid var(--line)}
+.site-links a:hover{background:var(--paper2);text-decoration:underline;text-underline-offset:3px}
+.site-links a:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+@media(max-width:480px){
+  .site-links a{padding:13px 8px;font-size:14px}
+}
+
+.contact-support .support-body{
+  max-width:760px;
+  margin:0 auto;
+}
+.contact-support h3{
+  margin:0 0 7px;
+  color:var(--blue-deep);
+  font-size:16px;
+  letter-spacing:.06em;
+}
+.contact-support .support-text{
+  margin:0 0 12px;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.9;
+}
+.contact-support .support-part+.support-part{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.contact-support .support-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 12px;
+}
+.contact-support .support-links a{
+  display:inline-block;
+  padding:10px 15px;
+  background:linear-gradient(145deg,#fff,#f5f8fb);
+  border:1px solid #c7d2dc;
+  color:var(--blue);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  line-height:1.5;
+}
+.contact-support .support-links a:hover{
+  background:var(--paper2);
+  border-color:#7f9bb1;
+}
+.contact-support .support-links a:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:3px;
+}
+@media(max-width:480px){
+  .contact-support .support-links a{
+    flex:1 1 auto;
+    text-align:center;
+  }
+}
 </style>
 </head>
 <body>
@@ -180,6 +253,11 @@ footer{
       興味をもっていただけたものがあれば、気軽に遊んでいってください。
     </p>
   </section>
+
+  <nav class="panel site-links" aria-label="サイトの利用案内">
+    <a href="./terms.html">利用規約</a>
+    <a href="./contents.html">各コンテンツについて</a>
+  </nav>
 
   <section class="panel section">
     <div class="section-head">
@@ -334,6 +412,30 @@ footer{
 
     <div class="notice">
       当サイトで公開している二次創作コンテンツは、各作品の公式設定・運営・関係各社とは関係のない非公式のファンメイドコンテンツです。
+    </div>
+  </section>
+
+  <section class="panel section contact-support" id="contact-support">
+    <div class="section-head">
+      <h2>お問い合わせ・ご支援</h2>
+      <p>CONTACT &amp; SUPPORT</p>
+    </div>
+    <div class="support-body">
+      <div class="support-part">
+        <h3>お問い合わせ</h3>
+        <p class="support-text">不具合のご報告やお問い合わせは、Xのダイレクトメッセージ（DM）よりお願いいたします。</p>
+        <div class="support-links">
+          <a href="https://x.com/11H421" target="_blank" rel="noopener noreferrer">X（旧Twitter） @11H421 →</a>
+        </div>
+      </div>
+      <div class="support-part">
+        <h3>制作活動へのご支援</h3>
+        <p class="support-text">当サイトのコンテンツを楽しんでいただけましたら、制作活動へのご支援をいただけると嬉しいです。</p>
+        <div class="support-links">
+          <a href="https://noce.fanbox.cc/" target="_blank" rel="noopener noreferrer">pixivFANBOX →</a>
+          <a href="https://ofuse.me/2649a4a3" target="_blank" rel="noopener noreferrer">OFUSE →</a>
+        </div>
+      </div>
     </div>
   </section>
 
