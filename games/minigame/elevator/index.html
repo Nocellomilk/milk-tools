@@ -112,6 +112,13 @@ header{flex-wrap:wrap}.hud-item:last-child{text-align:right}.archive-group{margi
 .archive-item .locked-label{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
 @media(max-width:560px){.hud{grid-template-columns:minmax(72px,1fr) auto}.hud-actions{gap:4px;padding:8px}.hud-actions button{padding:8px 7px;font-size:12px;min-height:44px}.nav button{min-height:44px}#storageWarn{padding:0 12px 10px}}
 @media(max-width:340px){.hud-actions button{padding:8px 5px}.hud-actions{gap:3px;padding:7px}.hud{grid-template-columns:minmax(61px,1fr) auto}}
+</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@400;500&amp;display=swap">
+<style>
+body,.prose,.speech,.end-name,.archive-detail,.archive-head h2,.archive-group h3{font-family:"Zen Kaku Gothic New",system-ui,"Yu Gothic",Meiryo,sans-serif}
+.brand h1,.title-screen .end-name{font-family:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif}
+#transition{background:#110e13;color-scheme:dark}
+#transition span{color:#cb946d}
 </style></head>
 <body><div class="app">
 <header><div class="brand"><h1 id="brandTitle">降々</h1><small id="brandReading">こうこう</small></div><nav class="nav"><button type="button" id="navTitle">タイトルに戻る</button></nav></header>
@@ -1684,7 +1691,7 @@ header{flex-wrap:wrap}.hud-item:last-child{text-align:right}.archive-group{margi
     "titleBody": "",
     "notice": "原作と異なる性格・倫理観、異形化、研究実験、拘束、ホラー、死亡、夢要素を含む非公式二次創作です。",
     "intro": {
-      "body": "気が付くと、あなたはエレベーターの中にいた。\n\n目の前には、開いた扉。その向こうには薄暗い廊下が続いている。\n\nここがどこなのか、なぜ自分がここにいるのか、思い出すことができない。\n\n戸惑っているうちに、扉がゆっくりと閉まった。\n\n頭上の階数表示には、13という数字が灯っている。\n\nやがて、微かな振動とともにエレベーターが下降を始めた。\n\n――次の階で、扉が開く。",
+      "body": "気が付くと、あなたはエレベーターの中にいた。\n\n目の前には、開いた扉。その向こうには薄暗い廊下が続いている。\n\nここがどこなのか、なぜ自分がここにいるのか、思い出すことができない。\n\n戸惑っているうちに、扉がゆっくりと閉まった。\n\n頭上の階数表示には、13という数字が灯っている。\n\nやがて、微かな振動とともにエレベーターが下降を始めた。\n\n――やがて、扉が開く。",
       "dialogue": []
     },
     "forced": {
@@ -1693,7 +1700,7 @@ header{flex-wrap:wrap}.hud-item:last-child{text-align:right}.archive-group{margi
     },
     "labels": {
       "start": "はじめる",
-      "next": "次の階へ",
+      "next": "下降する",
       "boardAccept": "乗せる",
       "boardReject": "乗せない",
       "exitAccept": "降りる",
@@ -1706,7 +1713,7 @@ header{flex-wrap:wrap}.hud-item:last-child{text-align:right}.archive-group{margi
       "share": "Xでシェア"
     },
     "share": {
-      "text": "【降々】奇妙なエレベーターで{character}{action}。\n{end}\n\n#{hashtag} {url}",
+      "text": "【降々】奇妙なエレベーターで{name}{action}。\n{end}\n\n#{hashtag} {url}",
       "hashtag": "降々",
       "url": "https://milk-tools.com/games/minigame/elevator/"
     },
@@ -3507,6 +3514,7 @@ header{flex-wrap:wrap}.hud-item:last-child{text-align:right}.archive-group{margi
 // ----- 固定データ。文章は TEXT_DATA の JSON ブロックのみ差し替える。 -----
 const LOGIC=JSON.parse(document.getElementById('LOGIC_DATA').textContent);
 const TEXT=JSON.parse(document.getElementById('TEXT_DATA').textContent);
+const STOPS=[11,9,8,5,4,3,1];
 const START_FLOOR=13, STORAGE_KEY='milktools_koukou_virtual_v1_end_ids', BACKUP_FORMAT='koukou-virtual-end-collection', PLAY_FORMAT='koukou-virtual-play-save';
 // 図鑑枠の予約のみ。到達・収集・保存の判定には使用しない。
 const RESERVED_END_SLOTS=[
@@ -3570,17 +3578,17 @@ function validateData(logic,text){
   numbers.add(e.number);
   const t=text.endings?.[e.id];if(!t||typeof t.title!=='string'||typeof t.body!=='string')problems.push('END文章不足: '+e.id);
  }
- if(logic.entities.length<START_FLOOR-1)problems.push('通常遭遇の全候補数が不足');
- if(logic.entities.filter(e=>e.mode==='exit').length<START_FLOOR-1)problems.push('1階の未遭遇降車候補が枯渇する可能性');
+ if(logic.entities.length<STOPS.length)problems.push('通常遭遇の全候補数が不足');
+ if(logic.entities.filter(e=>e.mode==='exit').length<STOPS.length)problems.push('1階の未遭遇降車候補が枯渇する可能性');
  if(!text.common?.intro||!text.common?.forced||!text.common?.labels||!text.common?.share)problems.push('共通文不足');
  return problems;
 }
 // ----- 進行エンジン（画面に依存しない） -----
 function createRun(){return {floor:START_FLOOR,seen:[],current:null,phase:'intro',endId:null,routeKeys:null};}
-function available(run,target,logic=LOGIC){const seen=new Set(run.seen);return logic.entities.filter(e=>!seen.has(e.id)&&(target<=6||e.group!=='government')&&(target!==1||e.mode==='exit'))}
+function available(run,target,logic=LOGIC){const seen=new Set(run.seen);return logic.entities.filter(e=>!seen.has(e.id)&&(target<=5||e.group!=='government')&&(target!==1||e.mode==='exit'))}
 function advance(run,rng=Math.random,logic=LOGIC){
  if(run.floor<=1||!['intro','rejected'].includes(run.phase))throw Error('下降できない状態です');
- const target=run.floor-1, pool=available(run,target,logic);
+ const target=STOPS.find(f=>f<run.floor), pool=available(run,target,logic);
  if(!pool.length)throw Error('未遭遇の'+(target===1?'降車型':'')+'候補がありません');
  const total=pool.reduce((sum,e)=>sum+(e.weight??1),0);
  let ticket=rng()*total,e=pool[pool.length-1];
@@ -3636,14 +3644,18 @@ async function importRecords(file){
  finally{busy=false;updateHud()}
 }
 // ----- プレイ途中の手動保存（収集バックアップ形式は従来のまま） -----
-function validateRun(value){
+function validateRun(value,legacy=false){
  const fail=()=>{throw Error('進行データの内容が正しくありません。')};
  if(!value||typeof value!=='object'||Array.isArray(value))fail();
  const {floor,seen,current,phase,endId,routeKeys}=value;
- if(!Number.isInteger(floor)||floor<1||floor>START_FLOOR||!Array.isArray(seen)||seen.length!==START_FLOOR-floor||
+ const legacyCount=legacy?START_FLOOR-floor:(value.legacyCount??0);
+ if(!Number.isInteger(floor)||floor<1||floor>START_FLOOR||!Number.isInteger(legacyCount)||legacyCount<0||legacyCount>12||!Array.isArray(seen))fail();
+ const prior=Array.from({length:legacyCount},(_,i)=>START_FLOOR-1-i);
+ const route=[...prior,...STOPS.filter(f=>f<START_FLOOR-legacyCount)];
+ if(seen.length<legacyCount||seen.length>route.length||(seen.length?route[seen.length-1]:START_FLOOR)!==floor||
    new Set(seen).size!==seen.length||!seen.every((id,i)=>{
-     const e=ENTITY_MAP.get(id),f=START_FLOOR-1-i;
-     return typeof id==='string'&&e&&(f<=6||e.group!=='government')&&(f!==1||e.mode==='exit')
+     const e=ENTITY_MAP.get(id),f=route[i];
+     return typeof id==='string'&&e&&(f<=(i<legacyCount?6:5)||e.group!=='government')&&(f!==1||e.mode==='exit')
    }))fail();
  if(floor===START_FLOOR){
    if(current!==null||phase!=='intro'||endId!==null||routeKeys!==null)fail();
@@ -3664,18 +3676,18 @@ function validateRun(value){
      }else if(endId!==null)fail();
    }
  }
- return {floor,seen:[...seen],current,phase,endId,routeKeys:routeKeys===null?null:[...routeKeys]};
+ return {...(legacyCount?{legacyCount}:{}),floor,seen:[...seen],current,phase,endId,routeKeys:routeKeys===null?null:[...routeKeys]};
 }
 function encodePlay(state,ids){
- return JSON.stringify({format:PLAY_FORMAT,version:1,endingIds:[...ids].sort(),run:validateRun(state)},null,2);
+ return JSON.stringify({format:PLAY_FORMAT,version:2,endingIds:[...ids].sort(),run:validateRun(state)},null,2);
 }
 function parsePlayOrBackup(raw){
  if(typeof raw!=='string'||raw.length>1024*1024)throw Error('ファイルが大きすぎるか形式が異なります。');
  let v;try{v=JSON.parse(raw)}catch{throw Error('JSONを読み取れません。')}
  if(v?.format===BACKUP_FORMAT)return {ids:parseBackup(raw),resume:null};
- if(!v||v.format!==PLAY_FORMAT||v.version!==1)throw Error('対応する『降々』のセーブ形式ではありません。');
+ if(!v||v.format!==PLAY_FORMAT||![1,2].includes(v.version))throw Error('対応する『降々』のセーブ形式ではありません。');
  const ids=parseBackup(JSON.stringify({format:BACKUP_FORMAT,version:1,endingIds:v.endingIds}));
- const resume=validateRun(v.run);
+ const resume=validateRun(v.run,v.version===1);
  if(resume.phase==='ended'&&!ids.has(resume.endId))throw Error('到達ENDと収集記録が一致しません。');
  return {ids,resume};
 }
@@ -3756,11 +3768,18 @@ function descend(){
  playMessage('');let next;try{next=advance(run)}catch(e){showError(e.message);return}
  busy=true;const token=++renderToken;
  const transition=$('transition');
- $('flash').textContent=fmt(next.floor)+'F';transition.classList.remove('number');transition.classList.add('show');$('choices').replaceChildren();updateHud();
+ const from=run.floor; $('flash').textContent=fmt(from)+'F';transition.classList.remove('number');transition.classList.add('show');$('choices').replaceChildren();updateHud();
  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reduced){
   setTimeout(()=>{if(token===renderToken)transition.classList.add('number')},350);
-  setTimeout(()=>{if(token===renderToken)$('floor').textContent=fmt(next.floor)+'F'},800);
+  const distance=from-next.floor;
+  for(let i=1;i<=distance;i++){
+   const at=distance===1?800:Math.round(350+720*i/distance);
+   setTimeout(()=>{if(token===renderToken){
+    const label=fmt(from-i)+'F';
+    $('flash').textContent=label;$('floor').textContent=label;
+   }},at);
+  }
   setTimeout(()=>{if(token===renderToken)transition.classList.remove('number')},1300);
  }
  setTimeout(()=>{
@@ -3818,12 +3837,10 @@ function finish(){
 }
 function shareEnd(){
  if(!run?.endId)return;
- const s=common.share,end=END_MAP.get(run.endId),entity=ENTITY_MAP.get(end.entityId);
- const character=CHAR_MAP.get(end.characterId).name;
- const action=entity.mode==='board'?'を乗せました':'とともに降りました';
- const values={character,action,end:displayEnd(end),hashtag:s.hashtag.replace(/^#/,''),url:s.url};
- const txt=s.text.replace(/\{(character|action|end|hashtag|url)\}/g,(_,key)=>values[key]);
- const url=new URL('https://twitter.com/intent/tweet');url.searchParams.set('text',txt);
+ const s=common.share, end=END_MAP.get(run.endId);
+ const fields={name:CHAR_MAP.get(end.characterId).name,action:ENTITY_MAP.get(end.entityId).mode==='board'?'を乗せました':'とともに降りました',end:displayEnd(end),hashtag:s.hashtag,url:s.url};
+ const url=new URL('https://twitter.com/intent/tweet');
+ url.searchParams.set('text',s.text.replace(/\{(name|action|end|hashtag|url)\}/g,(_,key)=>fields[key]));
  window.open(url.toString(),'_blank','noopener,noreferrer');
 }
 function openArchive(){
