@@ -1,1 +1,3892 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>降々</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#141218;--panel:#1e1b20;--inner:#19171b;--line:#62534f;--soft:#42383c;--ink:#eee5dc;--muted:#c0b0aa;--accent:#cb946d;--btn:#30282c;--hover:#44343a;--scene-a:#20242a;--scene-b:#161319;--scene-c:#483139;--shadow:#0006;--fade:#110e13}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#35262d 0%,transparent 52%),linear-gradient(145deg,#141218,#211b20 56%,#100f14);color:var(--ink);font-family:system-ui,"Yu Gothic",Meiryo,sans-serif;font-size:14px;line-height:1.6}
+.scene[data-ui="light"]{--page:#d8dce5;--panel:#f3eff4;--inner:#faf6f5;--line:#a899b1;--soft:#d9ceda;--ink:#40364e;--muted:#65566e;--accent:#765382;--btn:#eae1ef;--hover:#ddd0e7;--shadow:#55426522;--fade:#d8cce0;color-scheme:light}
+.scene[data-bg="light"]{--scene-a:#b7bedc;--scene-b:#dccde2;--scene-c:#f1ddd1}
+.scene[data-bg="dark"]{--scene-a:#20242a;--scene-b:#161319;--scene-c:#483139}
 
+button,a{font:inherit}
+button{cursor:pointer;color:var(--ink);background:var(--btn);border:1px solid var(--line);padding:10px 16px;transition:background .15s,border .15s;line-height:1.5}
+button:hover:not(:disabled){background:var(--hover);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+.app{position:relative;max-width:850px;width:calc(100% - 28px);margin:28px auto;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 40px var(--shadow)}
+header{padding:23px 25px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--soft)}
+.brand{display:flex;align-items:baseline;gap:13px}
+.brand h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;font-size:36px;letter-spacing:.17em;margin:0;line-height:1.1}
+.brand small{letter-spacing:.18em;color:var(--muted);font-size:11px}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav button{padding:7px 11px;font-size:12px}
+.hud{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--soft);background:var(--inner)}
+.hud-item{padding:12px 17px;min-width:0}
+.hud-item+ .hud-item{border-left:1px solid var(--soft)}
+.label{color:var(--muted);font-size:10px;letter-spacing:.12em}
+.floor,.count{font-family:ui-monospace,Consolas,monospace;font-size:26px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.4}
+#companions{font-size:13px;margin-top:4px;overflow-wrap:anywhere;line-height:1.6}
+main{padding:18px}
+.scene{color:var(--ink);min-height:375px;position:relative;padding:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--soft);background:radial-gradient(ellipse at 78% 4%,var(--scene-c),transparent 65%),linear-gradient(155deg,var(--scene-a),var(--scene-b) 60%,var(--scene-c));overflow:hidden}
+.content{position:relative;width:100%;max-width:650px;background:var(--inner);border:1px solid var(--line);padding:25px 28px;box-shadow:0 8px 20px var(--shadow)}
+.kicker{font-size:11px;letter-spacing:.13em;color:var(--accent);margin:0 0 15px}
+.prose{font-family:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif;font-size:16px;line-height:2;white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.speech{margin-top:16px;padding-top:13px;border-top:1px solid var(--soft);font-family:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif;font-size:17px;line-height:1.9;white-space:pre-wrap}
+.speech:empty{display:none}
+.choices{display:grid;gap:9px;margin-top:22px}
+.choices button{text-align:left;padding:12px 15px}
+.choices button.primary{border-color:var(--accent)}
+.title-screen{text-align:center}
+.title-screen .prose{text-align:left}
+.title-screen .choices button{text-align:center}
+.end-name{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:26px;font-weight:500;margin:0 0 15px;line-height:1.45}
+.note{color:var(--muted);font-size:12px;margin:12px 0 0}
+footer{padding:0 18px 15px;color:var(--muted);font-size:11px}
+.transition{position:absolute;inset:0;background:var(--fade);display:grid;place-items:center;z-index:4;opacity:0;pointer-events:none;transition:opacity .24s ease}
+.transition.show{opacity:1;pointer-events:auto;transition-duration:.35s}
+.transition span{font:42px ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);opacity:0;transition:opacity .22s ease}
+.transition.number span{opacity:1}
+[hidden]{display:none!important}
+#archive{padding:21px}
+.archive-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.archive-head h2{font-family:"Yu Mincho",serif;font-size:24px;font-weight:500;margin:0}
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.archive-item{text-align:left;padding:10px 12px;display:flex;gap:11px;align-items:center;min-height:47px;font-size:13px}
+.archive-item .id{font-family:monospace;color:var(--accent);font-size:11px}
+.archive-item:disabled{opacity:.6}
+.archive-detail{border:1px solid var(--line);padding:16px;margin-bottom:12px;white-space:pre-wrap;font-family:"Yu Mincho",serif;line-height:1.9}
+@media(max-width:560px){.app{width:calc(100% - 16px);margin:9px auto}header{padding:15px 13px}.brand h1{font-size:28px}.brand{gap:8px}.brand small{font-size:10px}.nav button{padding:6px 9px}.hud{grid-template-columns:1fr 1fr}.hud-item{padding:9px}.floor,.count{font-size:20px}.label{font-size:9px}#companions{font-size:12px}main{padding:10px}.scene{padding:12px;min-height:365px;align-items:center}.content{padding:19px 15px}.prose,.speech{font-size:16px;line-height:1.9}.choices button{padding:12px}.archive-grid{grid-template-columns:1fr}#archive{padding:13px}footer{padding:0 12px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 同行者欄を廃止。下記は図鑑・バックアップ用の追加CSS。 */
+header{flex-wrap:wrap}.hud-item:last-child{text-align:right}.archive-group{margin:19px 0}.archive-group h3{font-family:"Yu Mincho",serif;font-size:17px;font-weight:500;margin:0 0 8px;border-bottom:1px solid var(--soft);padding-bottom:6px}
+.backup-controls{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}.backup-controls button{font-size:13px}.archive-detail{overflow-wrap:anywhere}.archive-item span:last-child{overflow-wrap:anywhere;min-width:0}
+#archiveMessage,#storageWarn{color:var(--accent);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.archive-item:disabled{cursor:default}
+#archiveBack{margin-top:14px}.title-screen .prose{max-width:100%;}.speech{overflow-wrap:anywhere}
+@media(max-width:340px){header{align-items:flex-start;gap:8px}.nav{width:100%}.scene{padding:9px}.content{padding:15px 12px}.hud-item{padding:8px}}
+
+/* 政府刀の霊域：画面中央だけ既存の配色を適用。外枠は通常色固定。 */
+.scene[data-realm="chougi.light"]{--page:#b6e4f5;--panel:#eef8fc;--inner:#f7fcff;--line:#98b8cc;--soft:#d0e3eb;--ink:#253e50;--muted:#496578;--accent:#305e85;--btn:#e2f0f8;--hover:#d0e6f5;--fade:#d8eef8}
+.scene[data-realm="chougi.light"][data-bg]{--scene-a:#b6e4f5;--scene-b:#d8eef8;--scene-c:#f6f9ff}
+.scene[data-realm="chougi.dark"]{--page:#141c43;--panel:#171f36;--inner:#111829;--line:#6874a0;--soft:#353d5d;--ink:#eceffc;--muted:#bac6e9;--accent:#aabdff;--btn:#242e50;--hover:#38456e;--fade:#10152a}
+.scene[data-realm="chougi.dark"][data-bg]{--scene-a:#141c43;--scene-b:#10152a;--scene-c:#353b73}
+.scene[data-realm="hizen.light"]{--page:#f5c08e;--panel:#ffecda;--inner:#fff5e9;--line:#c08b70;--soft:#efceb7;--ink:#542d2a;--muted:#815546;--accent:#a34d2b;--btn:#f8ddc4;--hover:#f4c9af;--fade:#f6ddbd}
+.scene[data-realm="hizen.light"][data-bg]{--scene-a:#f5c08e;--scene-b:#f6ddbd;--scene-c:#d78465}
+.scene[data-realm="hizen.dark"]{--page:#4a151e;--panel:#2b181d;--inner:#1d1116;--line:#8d4754;--soft:#542e39;--ink:#ffeded;--muted:#e0b9b9;--accent:#f0979b;--btn:#391e25;--hover:#55303b;--fade:#160e13}
+.scene[data-realm="hizen.dark"][data-bg]{--scene-a:#4a151e;--scene-b:#160e13;--scene-c:#791f2b}
+.scene[data-realm="nankai.light"]{--page:#c9bb93;--panel:#f3ebd6;--inner:#fcf7e8;--line:#b2a17d;--soft:#ded1b1;--ink:#453c30;--muted:#665843;--accent:#755327;--btn:#ece0c0;--hover:#dcca9e;--fade:#ece4cc}
+.scene[data-realm="nankai.light"][data-bg]{--scene-a:#c9bb93;--scene-b:#ece4cc;--scene-c:#a68b68}
+.scene[data-realm="nankai.dark"]{--page:#30281c;--panel:#27241e;--inner:#1b1915;--line:#817357;--soft:#483e31;--ink:#f6ebd1;--muted:#d1c4a6;--accent:#e4c788;--btn:#383024;--hover:#4b4030;--fade:#151613}
+.scene[data-realm="nankai.dark"][data-bg]{--scene-a:#30281c;--scene-b:#151613;--scene-c:#5a4935}
+.scene[data-realm="kokin.light"]{--page:#bdceb7;--panel:#f2f5ec;--inner:#fffaf8;--line:#a2ad9c;--soft:#d7dfce;--ink:#36483b;--muted:#536758;--accent:#4d6f56;--btn:#e1ead9;--hover:#d0e0c9;--fade:#e8eddf}
+.scene[data-realm="kokin.light"][data-bg]{--scene-a:#bdceb7;--scene-b:#e8eddf;--scene-c:#f4d6dc}
+.scene[data-realm="kokin.dark"]{--page:#1b2b27;--panel:#192622;--inner:#111c19;--line:#687c6e;--soft:#354a40;--ink:#ecf0e7;--muted:#c1d0be;--accent:#d6a6b6;--btn:#293b31;--hover:#3d4f45;--fade:#101b1a}
+.scene[data-realm="kokin.dark"][data-bg]{--scene-a:#1b2b27;--scene-b:#101b1a;--scene-c:#482a39}
+.scene[data-realm="jizou.light"]{--page:#c5c5c5;--panel:#efefef;--inner:#ffffff;--line:#a3a3a3;--soft:#d6d6d6;--ink:#303030;--muted:#525252;--accent:#484848;--btn:#e3e3e3;--hover:#d1d1d1;--fade:#eeeeee}
+.scene[data-realm="jizou.light"][data-bg]{--scene-a:#c5c5c5;--scene-b:#eeeeee;--scene-c:#8b8b8b}
+.scene[data-realm="jizou.dark"]{--page:#282828;--panel:#202020;--inner:#121212;--line:#777777;--soft:#404040;--ink:#f7f7f7;--muted:#c9c9c9;--accent:#e3e3e3;--btn:#303030;--hover:#454545;--fade:#0c0c0c}
+.scene[data-realm="jizou.dark"][data-bg]{--scene-a:#282828;--scene-b:#0c0c0c;--scene-c:#606060}
+.scene[data-realm="suishinshi.light"]{--page:#b8c6d9;--panel:#e9eff5;--inner:#f6fafe;--line:#9aafbe;--soft:#d3dee5;--ink:#344453;--muted:#536777;--accent:#416d82;--btn:#dde8ee;--hover:#c9dce5;--fade:#dfe8ee}
+.scene[data-realm="suishinshi.light"][data-bg]{--scene-a:#b8c6d9;--scene-b:#dfe8ee;--scene-c:#99bcc4}
+.scene[data-realm="suishinshi.dark"]{--page:#1b2b36;--panel:#192731;--inner:#101c24;--line:#5c7789;--soft:#344858;--ink:#ebf5f7;--muted:#b1c8d1;--accent:#9fcedd;--btn:#243a47;--hover:#354c5b;--fade:#0a151c}
+.scene[data-realm="suishinshi.dark"][data-bg]{--scene-a:#1b2b36;--scene-b:#0a151c;--scene-c:#334858}
+.scene[data-realm="kiyomaro.light"]{--page:#add5d7;--panel:#e9f4f1;--inner:#f7fffc;--line:#91b4b5;--soft:#d0e1df;--ink:#28494b;--muted:#48696a;--accent:#306e70;--btn:#d6eae7;--hover:#c1dfd9;--fade:#e8f3ed}
+.scene[data-realm="kiyomaro.light"][data-bg]{--scene-a:#add5d7;--scene-b:#e8f3ed;--scene-c:#91b9c6}
+.scene[data-realm="kiyomaro.dark"]{--page:#153739;--panel:#15272b;--inner:#0d1c20;--line:#5e858b;--soft:#304a50;--ink:#e9f7f5;--muted:#b2cfce;--accent:#8dd5d0;--btn:#1f3b42;--hover:#31545a;--fade:#06191c}
+.scene[data-realm="kiyomaro.dark"][data-bg]{--scene-a:#153739;--scene-b:#06191c;--scene-c:#2a4651}
+.scene[data-realm="norimune.light"]{--page:#f4c5a7;--panel:#f8edf0;--inner:#fff9f4;--line:#bea0a6;--soft:#e8cfd1;--ink:#523b45;--muted:#795460;--accent:#9a5267;--btn:#f4dedc;--hover:#edcacc;--fade:#f6e2d0}
+.scene[data-realm="norimune.light"][data-bg]{--scene-a:#f4c5a7;--scene-b:#f6e2d0;--scene-c:#dec5e5}
+.scene[data-realm="norimune.dark"]{--page:#33243b;--panel:#281e2c;--inner:#1c151f;--line:#876274;--soft:#503746;--ink:#f9e8ee;--muted:#d5bbc8;--accent:#e1a1a4;--btn:#3d293a;--hover:#55384b;--fade:#17121d}
+.scene[data-realm="norimune.dark"][data-bg]{--scene-a:#33243b;--scene-b:#17121d;--scene-c:#763d38}
+/* 手動セーブ／ロードの操作結果。既存の配色。 */
+#playMessage{margin:0;padding:8px 18px;border-bottom:1px solid var(--soft);color:var(--accent);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.nav{min-width:0}.nav button{white-space:nowrap}
+@media(max-width:560px){#playMessage{padding:7px 12px}}
+/* 現在階と操作ボタン。色は外枠の通常変数のみ使用。 */
+.hud{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+.hud-actions{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:7px;min-width:0;text-align:right}
+.hud-actions button{padding:8px 12px;white-space:nowrap;font-size:13px;min-height:39px}
+#storageWarn{padding:0 18px 13px;margin:0}
+.archive-item .id{white-space:normal;overflow-wrap:anywhere;min-width:0;font:inherit;color:var(--accent)}
+.archive-item .locked-label{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+@media(max-width:560px){.hud{grid-template-columns:minmax(72px,1fr) auto}.hud-actions{gap:4px;padding:8px}.hud-actions button{padding:8px 7px;font-size:12px;min-height:44px}.nav button{min-height:44px}#storageWarn{padding:0 12px 10px}}
+@media(max-width:340px){.hud-actions button{padding:8px 5px}.hud-actions{gap:3px;padding:7px}.hud{grid-template-columns:minmax(61px,1fr) auto}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><h1 id="brandTitle">降々</h1><small id="brandReading">こうこう</small></div><nav class="nav"><button type="button" id="navTitle">タイトルに戻る</button></nav></header>
+<p id="playMessage" role="status" hidden></p>
+<div class="hud" id="hud" hidden>
+<div class="hud-item" id="floorItem"><div class="label">CURRENT FLOOR</div><div class="floor" id="floor">13F</div></div>
+<nav class="hud-item hud-actions" aria-label="ゲーム操作"><button type="button" id="savePlay">セーブ</button><button type="button" id="loadPlay">ロード</button><button type="button" id="navArchive">END図鑑</button><input type="file" accept=".json,application/json" id="playFile" hidden></nav></div>
+<main id="game"><section class="scene" id="scene" data-bg="dark" data-ui="dark"><div class="content" id="content">
+<p class="kicker" id="kicker"></p><h2 class="end-name" id="heading" hidden></h2><p class="prose" id="prose"></p><div class="speech" id="speech"></div><p class="prose" id="afterProse" hidden style="margin-top:16px"></p><div class="speech" id="afterSpeech" hidden></div><div class="choices" id="choices"></div><p class="note" id="note" hidden></p>
+</div><div class="transition" id="transition" aria-hidden="true"><span id="flash"></span></div></section></main>
+<section id="archive" hidden><div class="archive-head"><h2>END図鑑</h2><span id="archiveCount"></span></div>
+<p class="note">到達済みのENDを選ぶと記録を確認できます。</p>
+<div class="backup-controls"><button type="button" id="exportBackup">バックアップを出力</button><button type="button" id="importBackup">バックアップを読み込む</button><input type="file" accept=".json,application/json" id="backupFile" hidden></div>
+<p id="archiveMessage" role="status" hidden></p><div class="archive-detail" id="archiveDetail" hidden aria-live="polite"></div><div id="archiveList"></div><button type="button" id="archiveBack">戻る</button></section>
+<p id="storageWarn" hidden>この環境では回収状況を自動保存できません。図鑑からバックアップを出力してください。</p>
+</div>
+<!-- 固定IDとルート対応。設定の追加・変更時のみ LOGIC_DATA を編集。 -->
+<script id="LOGIC_DATA" type="application/json">
+{
+  "characters": [
+    {
+      "id": "izuminokami",
+      "name": "和泉守兼定"
+    },
+    {
+      "id": "horikawa",
+      "name": "堀川国広"
+    },
+    {
+      "id": "kashuu",
+      "name": "加州清光"
+    },
+    {
+      "id": "kasen",
+      "name": "歌仙兼定"
+    },
+    {
+      "id": "mutsunokami",
+      "name": "陸奥守吉行"
+    },
+    {
+      "id": "yamanbagiri",
+      "name": "山姥切国広"
+    },
+    {
+      "id": "hachisuka",
+      "name": "蜂須賀虎徹"
+    },
+    {
+      "id": "namazuo",
+      "name": "鯰尾藤四郎"
+    },
+    {
+      "id": "hasebe",
+      "name": "へし切長谷部"
+    },
+    {
+      "id": "tsurumaru",
+      "name": "鶴丸国永"
+    },
+    {
+      "id": "yagen",
+      "name": "薬研藤四郎"
+    },
+    {
+      "id": "ichigo",
+      "name": "一期一振"
+    },
+    {
+      "id": "yamatonokami",
+      "name": "大和守安定"
+    },
+    {
+      "id": "chougi",
+      "name": "山姥切長義"
+    },
+    {
+      "id": "hizen",
+      "name": "肥前忠広"
+    },
+    {
+      "id": "nankai",
+      "name": "南海太郎朝尊"
+    },
+    {
+      "id": "kokin",
+      "name": "古今伝授の太刀"
+    },
+    {
+      "id": "jizou",
+      "name": "地蔵行平"
+    },
+    {
+      "id": "suishinshi",
+      "name": "水心子正秀"
+    },
+    {
+      "id": "kiyomaro",
+      "name": "源清麿"
+    },
+    {
+      "id": "norimune",
+      "name": "一文字則宗"
+    }
+  ],
+  "entities": [
+    {
+      "id": "izuminokami.01",
+      "characterId": "izuminokami",
+      "classification": 1,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "izuminokami.01.end"
+        }
+      ]
+    },
+    {
+      "id": "izuminokami.02",
+      "characterId": "izuminokami",
+      "classification": 2,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "izuminokami.02.end"
+        }
+      ]
+    },
+    {
+      "id": "izuminokami.03",
+      "characterId": "izuminokami",
+      "classification": 3,
+      "tendency": "B",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "izuminokami.03.a"
+        },
+        {
+          "key": "b",
+          "endId": "izuminokami.03.b"
+        }
+      ]
+    },
+    {
+      "id": "horikawa.01",
+      "characterId": "horikawa",
+      "classification": 1,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "horikawa.01.end"
+        }
+      ]
+    },
+    {
+      "id": "horikawa.02",
+      "characterId": "horikawa",
+      "classification": 2,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "horikawa.02.end"
+        }
+      ]
+    },
+    {
+      "id": "horikawa.03",
+      "characterId": "horikawa",
+      "classification": 3,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "horikawa.03.a"
+        },
+        {
+          "key": "b",
+          "endId": "horikawa.03.b"
+        }
+      ]
+    },
+    {
+      "id": "kashuu.01",
+      "characterId": "kashuu",
+      "classification": 1,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kashuu.01.end"
+        }
+      ]
+    },
+    {
+      "id": "kashuu.02",
+      "characterId": "kashuu",
+      "classification": 2,
+      "tendency": "M",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kashuu.02.end"
+        }
+      ]
+    },
+    {
+      "id": "kashuu.03",
+      "characterId": "kashuu",
+      "classification": 3,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "kashuu.03.a"
+        },
+        {
+          "key": "b",
+          "endId": "kashuu.03.b"
+        }
+      ]
+    },
+    {
+      "id": "kasen.01",
+      "characterId": "kasen",
+      "classification": 1,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kasen.01.end"
+        }
+      ]
+    },
+    {
+      "id": "kasen.02",
+      "characterId": "kasen",
+      "classification": 2,
+      "tendency": "B",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "kasen.02.a"
+        },
+        {
+          "key": "b",
+          "endId": "kasen.02.b"
+        }
+      ]
+    },
+    {
+      "id": "kasen.03",
+      "characterId": "kasen",
+      "classification": 3,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kasen.03.end"
+        }
+      ]
+    },
+    {
+      "id": "mutsunokami.01",
+      "characterId": "mutsunokami",
+      "classification": 1,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "mutsunokami.01.a"
+        },
+        {
+          "key": "b",
+          "endId": "mutsunokami.01.b"
+        }
+      ]
+    },
+    {
+      "id": "mutsunokami.02",
+      "characterId": "mutsunokami",
+      "classification": 2,
+      "tendency": "M",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "mutsunokami.02.end"
+        }
+      ]
+    },
+    {
+      "id": "mutsunokami.03",
+      "characterId": "mutsunokami",
+      "classification": 3,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "mutsunokami.03.end"
+        }
+      ]
+    },
+    {
+      "id": "yamanbagiri.01",
+      "characterId": "yamanbagiri",
+      "classification": 1,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "yamanbagiri.01.a"
+        },
+        {
+          "key": "b",
+          "endId": "yamanbagiri.01.b"
+        }
+      ]
+    },
+    {
+      "id": "yamanbagiri.02",
+      "characterId": "yamanbagiri",
+      "classification": 2,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "yamanbagiri.02.end"
+        }
+      ]
+    },
+    {
+      "id": "yamanbagiri.03",
+      "characterId": "yamanbagiri",
+      "classification": 3,
+      "tendency": "M",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "yamanbagiri.03.end"
+        }
+      ]
+    },
+    {
+      "id": "hachisuka.01",
+      "characterId": "hachisuka",
+      "classification": 1,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hachisuka.01.end"
+        }
+      ]
+    },
+    {
+      "id": "hachisuka.02",
+      "characterId": "hachisuka",
+      "classification": 2,
+      "tendency": "M",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hachisuka.02.end"
+        }
+      ]
+    },
+    {
+      "id": "hachisuka.03",
+      "characterId": "hachisuka",
+      "classification": 3,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "hachisuka.03.a"
+        },
+        {
+          "key": "b",
+          "endId": "hachisuka.03.b"
+        }
+      ]
+    },
+    {
+      "id": "namazuo.01",
+      "characterId": "namazuo",
+      "classification": 1,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "namazuo.01.a"
+        },
+        {
+          "key": "b",
+          "endId": "namazuo.01.b"
+        }
+      ]
+    },
+    {
+      "id": "namazuo.02",
+      "characterId": "namazuo",
+      "classification": 2,
+      "tendency": "M",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "namazuo.02.end"
+        }
+      ]
+    },
+    {
+      "id": "namazuo.03",
+      "characterId": "namazuo",
+      "classification": 3,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "namazuo.03.end"
+        }
+      ]
+    },
+    {
+      "id": "hasebe.01",
+      "characterId": "hasebe",
+      "classification": 1,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hasebe.01.end"
+        }
+      ]
+    },
+    {
+      "id": "hasebe.02",
+      "characterId": "hasebe",
+      "classification": 2,
+      "tendency": "B",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "hasebe.02.a"
+        },
+        {
+          "key": "b",
+          "endId": "hasebe.02.b"
+        }
+      ]
+    },
+    {
+      "id": "hasebe.03",
+      "characterId": "hasebe",
+      "classification": 3,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hasebe.03.end"
+        }
+      ]
+    },
+    {
+      "id": "tsurumaru.01",
+      "characterId": "tsurumaru",
+      "classification": 1,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "tsurumaru.01.end"
+        }
+      ]
+    },
+    {
+      "id": "tsurumaru.02",
+      "characterId": "tsurumaru",
+      "classification": 2,
+      "tendency": "B",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "tsurumaru.02.a"
+        },
+        {
+          "key": "b",
+          "endId": "tsurumaru.02.b"
+        }
+      ]
+    },
+    {
+      "id": "tsurumaru.03",
+      "characterId": "tsurumaru",
+      "classification": 3,
+      "tendency": "M",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "tsurumaru.03.end"
+        }
+      ]
+    },
+    {
+      "id": "yagen.01",
+      "characterId": "yagen",
+      "classification": 1,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "yagen.01.end"
+        }
+      ]
+    },
+    {
+      "id": "yagen.02",
+      "characterId": "yagen",
+      "classification": 2,
+      "tendency": "B",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "yagen.02.a"
+        },
+        {
+          "key": "b",
+          "endId": "yagen.02.b"
+        }
+      ]
+    },
+    {
+      "id": "yagen.03",
+      "characterId": "yagen",
+      "classification": 3,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "yagen.03.end"
+        }
+      ]
+    },
+    {
+      "id": "ichigo.01",
+      "characterId": "ichigo",
+      "classification": 1,
+      "tendency": "B",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "ichigo.01.a"
+        },
+        {
+          "key": "b",
+          "endId": "ichigo.01.b"
+        }
+      ]
+    },
+    {
+      "id": "ichigo.02",
+      "characterId": "ichigo",
+      "classification": 2,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "ichigo.02.end"
+        }
+      ]
+    },
+    {
+      "id": "ichigo.03",
+      "characterId": "ichigo",
+      "classification": 3,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "ichigo.03.end"
+        }
+      ]
+    },
+    {
+      "id": "yamatonokami.01",
+      "characterId": "yamatonokami",
+      "classification": 1,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "yamatonokami.01.end"
+        }
+      ]
+    },
+    {
+      "id": "yamatonokami.02",
+      "characterId": "yamatonokami",
+      "classification": 2,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "yamatonokami.02.end"
+        }
+      ]
+    },
+    {
+      "id": "yamatonokami.03",
+      "characterId": "yamatonokami",
+      "classification": 3,
+      "tendency": "B",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "a",
+          "endId": "yamatonokami.03.a"
+        },
+        {
+          "key": "b",
+          "endId": "yamatonokami.03.b"
+        }
+      ]
+    },
+    {
+      "id": "chougi.01",
+      "characterId": "chougi",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "chougi.01.end"
+        }
+      ]
+    },
+    {
+      "id": "chougi.02",
+      "characterId": "chougi",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "chougi.02.end"
+        }
+      ]
+    },
+    {
+      "id": "chougi.03",
+      "characterId": "chougi",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "chougi.03.end"
+        }
+      ]
+    },
+    {
+      "id": "hizen.01",
+      "characterId": "hizen",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hizen.01.end"
+        }
+      ]
+    },
+    {
+      "id": "hizen.02",
+      "characterId": "hizen",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hizen.02.end"
+        }
+      ]
+    },
+    {
+      "id": "hizen.03",
+      "characterId": "hizen",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "hizen.03.end"
+        }
+      ]
+    },
+    {
+      "id": "nankai.01",
+      "characterId": "nankai",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "nankai.01.end"
+        }
+      ]
+    },
+    {
+      "id": "nankai.02",
+      "characterId": "nankai",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "nankai.02.end"
+        }
+      ]
+    },
+    {
+      "id": "nankai.03",
+      "characterId": "nankai",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "nankai.03.end"
+        }
+      ]
+    },
+    {
+      "id": "kokin.01",
+      "characterId": "kokin",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kokin.01.end"
+        }
+      ]
+    },
+    {
+      "id": "kokin.02",
+      "characterId": "kokin",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kokin.02.end"
+        }
+      ]
+    },
+    {
+      "id": "kokin.03",
+      "characterId": "kokin",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kokin.03.end"
+        }
+      ]
+    },
+    {
+      "id": "jizou.01",
+      "characterId": "jizou",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "jizou.01.end"
+        }
+      ]
+    },
+    {
+      "id": "jizou.02",
+      "characterId": "jizou",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "jizou.02.end"
+        }
+      ]
+    },
+    {
+      "id": "jizou.03",
+      "characterId": "jizou",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "jizou.03.end"
+        }
+      ]
+    },
+    {
+      "id": "suishinshi.01",
+      "characterId": "suishinshi",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "suishinshi.01.end"
+        }
+      ]
+    },
+    {
+      "id": "suishinshi.02",
+      "characterId": "suishinshi",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "suishinshi.02.end"
+        }
+      ]
+    },
+    {
+      "id": "suishinshi.03",
+      "characterId": "suishinshi",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "suishinshi.03.end"
+        }
+      ]
+    },
+    {
+      "id": "kiyomaro.01",
+      "characterId": "kiyomaro",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kiyomaro.01.end"
+        }
+      ]
+    },
+    {
+      "id": "kiyomaro.02",
+      "characterId": "kiyomaro",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kiyomaro.02.end"
+        }
+      ]
+    },
+    {
+      "id": "kiyomaro.03",
+      "characterId": "kiyomaro",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "kiyomaro.03.end"
+        }
+      ]
+    },
+    {
+      "id": "norimune.01",
+      "characterId": "norimune",
+      "classification": 1,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "board",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "norimune.01.end"
+        }
+      ]
+    },
+    {
+      "id": "norimune.02",
+      "characterId": "norimune",
+      "classification": 2,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "H",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "norimune.02.end"
+        }
+      ]
+    },
+    {
+      "id": "norimune.03",
+      "characterId": "norimune",
+      "classification": 3,
+      "group": "government",
+      "weight": 0.5,
+      "tendency": "M",
+      "mode": "exit",
+      "routes": [
+        {
+          "key": "end",
+          "endId": "norimune.03.end"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "izuminokami.01.end",
+      "entityId": "izuminokami.01",
+      "characterId": "izuminokami",
+      "number": 1,
+      "death": false
+    },
+    {
+      "id": "izuminokami.02.end",
+      "entityId": "izuminokami.02",
+      "characterId": "izuminokami",
+      "number": 2,
+      "death": false
+    },
+    {
+      "id": "izuminokami.03.a",
+      "entityId": "izuminokami.03",
+      "characterId": "izuminokami",
+      "number": 3,
+      "death": true
+    },
+    {
+      "id": "izuminokami.03.b",
+      "entityId": "izuminokami.03",
+      "characterId": "izuminokami",
+      "number": 4,
+      "death": false
+    },
+    {
+      "id": "horikawa.01.end",
+      "entityId": "horikawa.01",
+      "characterId": "horikawa",
+      "number": 5,
+      "death": false
+    },
+    {
+      "id": "horikawa.02.end",
+      "entityId": "horikawa.02",
+      "characterId": "horikawa",
+      "number": 6,
+      "death": false
+    },
+    {
+      "id": "horikawa.03.a",
+      "entityId": "horikawa.03",
+      "characterId": "horikawa",
+      "number": 7,
+      "death": false
+    },
+    {
+      "id": "horikawa.03.b",
+      "entityId": "horikawa.03",
+      "characterId": "horikawa",
+      "number": 8,
+      "death": false
+    },
+    {
+      "id": "kashuu.01.end",
+      "entityId": "kashuu.01",
+      "characterId": "kashuu",
+      "number": 9,
+      "death": false
+    },
+    {
+      "id": "kashuu.02.end",
+      "entityId": "kashuu.02",
+      "characterId": "kashuu",
+      "number": 10,
+      "death": false
+    },
+    {
+      "id": "kashuu.03.a",
+      "entityId": "kashuu.03",
+      "characterId": "kashuu",
+      "number": 11,
+      "death": false
+    },
+    {
+      "id": "kashuu.03.b",
+      "entityId": "kashuu.03",
+      "characterId": "kashuu",
+      "number": 12,
+      "death": false
+    },
+    {
+      "id": "kasen.01.end",
+      "entityId": "kasen.01",
+      "characterId": "kasen",
+      "number": 13,
+      "death": false
+    },
+    {
+      "id": "kasen.02.a",
+      "entityId": "kasen.02",
+      "characterId": "kasen",
+      "number": 14,
+      "death": false
+    },
+    {
+      "id": "kasen.02.b",
+      "entityId": "kasen.02",
+      "characterId": "kasen",
+      "number": 15,
+      "death": false
+    },
+    {
+      "id": "kasen.03.end",
+      "entityId": "kasen.03",
+      "characterId": "kasen",
+      "number": 16,
+      "death": false
+    },
+    {
+      "id": "mutsunokami.01.a",
+      "entityId": "mutsunokami.01",
+      "characterId": "mutsunokami",
+      "number": 17,
+      "death": false
+    },
+    {
+      "id": "mutsunokami.01.b",
+      "entityId": "mutsunokami.01",
+      "characterId": "mutsunokami",
+      "number": 18,
+      "death": false
+    },
+    {
+      "id": "mutsunokami.02.end",
+      "entityId": "mutsunokami.02",
+      "characterId": "mutsunokami",
+      "number": 19,
+      "death": false
+    },
+    {
+      "id": "mutsunokami.03.end",
+      "entityId": "mutsunokami.03",
+      "characterId": "mutsunokami",
+      "number": 20,
+      "death": false
+    },
+    {
+      "id": "yamanbagiri.01.a",
+      "entityId": "yamanbagiri.01",
+      "characterId": "yamanbagiri",
+      "number": 21,
+      "death": false
+    },
+    {
+      "id": "yamanbagiri.01.b",
+      "entityId": "yamanbagiri.01",
+      "characterId": "yamanbagiri",
+      "number": 22,
+      "death": false
+    },
+    {
+      "id": "yamanbagiri.02.end",
+      "entityId": "yamanbagiri.02",
+      "characterId": "yamanbagiri",
+      "number": 23,
+      "death": false
+    },
+    {
+      "id": "yamanbagiri.03.end",
+      "entityId": "yamanbagiri.03",
+      "characterId": "yamanbagiri",
+      "number": 24,
+      "death": false
+    },
+    {
+      "id": "hachisuka.01.end",
+      "entityId": "hachisuka.01",
+      "characterId": "hachisuka",
+      "number": 25,
+      "death": false
+    },
+    {
+      "id": "hachisuka.02.end",
+      "entityId": "hachisuka.02",
+      "characterId": "hachisuka",
+      "number": 26,
+      "death": false
+    },
+    {
+      "id": "hachisuka.03.a",
+      "entityId": "hachisuka.03",
+      "characterId": "hachisuka",
+      "number": 27,
+      "death": false
+    },
+    {
+      "id": "hachisuka.03.b",
+      "entityId": "hachisuka.03",
+      "characterId": "hachisuka",
+      "number": 28,
+      "death": false
+    },
+    {
+      "id": "namazuo.01.a",
+      "entityId": "namazuo.01",
+      "characterId": "namazuo",
+      "number": 29,
+      "death": false
+    },
+    {
+      "id": "namazuo.01.b",
+      "entityId": "namazuo.01",
+      "characterId": "namazuo",
+      "number": 30,
+      "death": false
+    },
+    {
+      "id": "namazuo.02.end",
+      "entityId": "namazuo.02",
+      "characterId": "namazuo",
+      "number": 31,
+      "death": false
+    },
+    {
+      "id": "namazuo.03.end",
+      "entityId": "namazuo.03",
+      "characterId": "namazuo",
+      "number": 32,
+      "death": false
+    },
+    {
+      "id": "hasebe.01.end",
+      "entityId": "hasebe.01",
+      "characterId": "hasebe",
+      "number": 33,
+      "death": false
+    },
+    {
+      "id": "hasebe.02.a",
+      "entityId": "hasebe.02",
+      "characterId": "hasebe",
+      "number": 34,
+      "death": true
+    },
+    {
+      "id": "hasebe.02.b",
+      "entityId": "hasebe.02",
+      "characterId": "hasebe",
+      "number": 35,
+      "death": false
+    },
+    {
+      "id": "hasebe.03.end",
+      "entityId": "hasebe.03",
+      "characterId": "hasebe",
+      "number": 36,
+      "death": false
+    },
+    {
+      "id": "tsurumaru.01.end",
+      "entityId": "tsurumaru.01",
+      "characterId": "tsurumaru",
+      "number": 37,
+      "death": false
+    },
+    {
+      "id": "tsurumaru.02.a",
+      "entityId": "tsurumaru.02",
+      "characterId": "tsurumaru",
+      "number": 38,
+      "death": true
+    },
+    {
+      "id": "tsurumaru.02.b",
+      "entityId": "tsurumaru.02",
+      "characterId": "tsurumaru",
+      "number": 39,
+      "death": false
+    },
+    {
+      "id": "tsurumaru.03.end",
+      "entityId": "tsurumaru.03",
+      "characterId": "tsurumaru",
+      "number": 40,
+      "death": false
+    },
+    {
+      "id": "yagen.01.end",
+      "entityId": "yagen.01",
+      "characterId": "yagen",
+      "number": 41,
+      "death": false
+    },
+    {
+      "id": "yagen.02.a",
+      "entityId": "yagen.02",
+      "characterId": "yagen",
+      "number": 42,
+      "death": true
+    },
+    {
+      "id": "yagen.02.b",
+      "entityId": "yagen.02",
+      "characterId": "yagen",
+      "number": 43,
+      "death": false
+    },
+    {
+      "id": "yagen.03.end",
+      "entityId": "yagen.03",
+      "characterId": "yagen",
+      "number": 44,
+      "death": false
+    },
+    {
+      "id": "ichigo.01.a",
+      "entityId": "ichigo.01",
+      "characterId": "ichigo",
+      "number": 45,
+      "death": true
+    },
+    {
+      "id": "ichigo.01.b",
+      "entityId": "ichigo.01",
+      "characterId": "ichigo",
+      "number": 46,
+      "death": false
+    },
+    {
+      "id": "ichigo.02.end",
+      "entityId": "ichigo.02",
+      "characterId": "ichigo",
+      "number": 47,
+      "death": false
+    },
+    {
+      "id": "ichigo.03.end",
+      "entityId": "ichigo.03",
+      "characterId": "ichigo",
+      "number": 48,
+      "death": false
+    },
+    {
+      "id": "yamatonokami.01.end",
+      "entityId": "yamatonokami.01",
+      "characterId": "yamatonokami",
+      "number": 49,
+      "death": false
+    },
+    {
+      "id": "yamatonokami.02.end",
+      "entityId": "yamatonokami.02",
+      "characterId": "yamatonokami",
+      "number": 50,
+      "death": false
+    },
+    {
+      "id": "yamatonokami.03.a",
+      "entityId": "yamatonokami.03",
+      "characterId": "yamatonokami",
+      "number": 51,
+      "death": true
+    },
+    {
+      "id": "yamatonokami.03.b",
+      "entityId": "yamatonokami.03",
+      "characterId": "yamatonokami",
+      "number": 52,
+      "death": false
+    },
+    {
+      "id": "chougi.01.end",
+      "entityId": "chougi.01",
+      "characterId": "chougi",
+      "number": 53,
+      "death": false
+    },
+    {
+      "id": "chougi.02.end",
+      "entityId": "chougi.02",
+      "characterId": "chougi",
+      "number": 54,
+      "death": false
+    },
+    {
+      "id": "chougi.03.end",
+      "entityId": "chougi.03",
+      "characterId": "chougi",
+      "number": 55,
+      "death": false
+    },
+    {
+      "id": "hizen.01.end",
+      "entityId": "hizen.01",
+      "characterId": "hizen",
+      "number": 56,
+      "death": false
+    },
+    {
+      "id": "hizen.02.end",
+      "entityId": "hizen.02",
+      "characterId": "hizen",
+      "number": 57,
+      "death": false
+    },
+    {
+      "id": "hizen.03.end",
+      "entityId": "hizen.03",
+      "characterId": "hizen",
+      "number": 58,
+      "death": false
+    },
+    {
+      "id": "nankai.01.end",
+      "entityId": "nankai.01",
+      "characterId": "nankai",
+      "number": 59,
+      "death": false
+    },
+    {
+      "id": "nankai.02.end",
+      "entityId": "nankai.02",
+      "characterId": "nankai",
+      "number": 60,
+      "death": false
+    },
+    {
+      "id": "nankai.03.end",
+      "entityId": "nankai.03",
+      "characterId": "nankai",
+      "number": 61,
+      "death": false
+    },
+    {
+      "id": "kokin.01.end",
+      "entityId": "kokin.01",
+      "characterId": "kokin",
+      "number": 62,
+      "death": false
+    },
+    {
+      "id": "kokin.02.end",
+      "entityId": "kokin.02",
+      "characterId": "kokin",
+      "number": 63,
+      "death": false
+    },
+    {
+      "id": "kokin.03.end",
+      "entityId": "kokin.03",
+      "characterId": "kokin",
+      "number": 64,
+      "death": false
+    },
+    {
+      "id": "jizou.01.end",
+      "entityId": "jizou.01",
+      "characterId": "jizou",
+      "number": 65,
+      "death": false
+    },
+    {
+      "id": "jizou.02.end",
+      "entityId": "jizou.02",
+      "characterId": "jizou",
+      "number": 66,
+      "death": false
+    },
+    {
+      "id": "jizou.03.end",
+      "entityId": "jizou.03",
+      "characterId": "jizou",
+      "number": 67,
+      "death": false
+    },
+    {
+      "id": "suishinshi.01.end",
+      "entityId": "suishinshi.01",
+      "characterId": "suishinshi",
+      "number": 68,
+      "death": false
+    },
+    {
+      "id": "suishinshi.02.end",
+      "entityId": "suishinshi.02",
+      "characterId": "suishinshi",
+      "number": 69,
+      "death": false
+    },
+    {
+      "id": "suishinshi.03.end",
+      "entityId": "suishinshi.03",
+      "characterId": "suishinshi",
+      "number": 70,
+      "death": false
+    },
+    {
+      "id": "kiyomaro.01.end",
+      "entityId": "kiyomaro.01",
+      "characterId": "kiyomaro",
+      "number": 71,
+      "death": false
+    },
+    {
+      "id": "kiyomaro.02.end",
+      "entityId": "kiyomaro.02",
+      "characterId": "kiyomaro",
+      "number": 72,
+      "death": false
+    },
+    {
+      "id": "kiyomaro.03.end",
+      "entityId": "kiyomaro.03",
+      "characterId": "kiyomaro",
+      "number": 73,
+      "death": false
+    },
+    {
+      "id": "norimune.01.end",
+      "entityId": "norimune.01",
+      "characterId": "norimune",
+      "number": 74,
+      "death": false
+    },
+    {
+      "id": "norimune.02.end",
+      "entityId": "norimune.02",
+      "characterId": "norimune",
+      "number": 75,
+      "death": false
+    },
+    {
+      "id": "norimune.03.end",
+      "entityId": "norimune.03",
+      "characterId": "norimune",
+      "number": 76,
+      "death": false
+    }
+  ]
+}
+</script>
+<!-- 文章制作担当：この TEXT_DATA の内容を同じ形式のJSONで差し替える。 -->
+<script id="TEXT_DATA" type="application/json">
+{
+  "schemaVersion": 1,
+  "common": {
+    "title": "降々",
+    "reading": "こうこう",
+    "titleBody": "",
+    "notice": "原作と異なる性格・倫理観、異形化、研究実験、拘束、ホラー、死亡、夢要素を含む非公式二次創作です。",
+    "intro": {
+      "body": "気が付くと、あなたはエレベーターの中にいた。\n\n目の前には、開いた扉。その向こうには薄暗い廊下が続いている。\n\nここがどこなのか、なぜ自分がここにいるのか、思い出すことができない。\n\n戸惑っているうちに、扉がゆっくりと閉まった。\n\n頭上の階数表示には、13という数字が灯っている。\n\nやがて、微かな振動とともにエレベーターが下降を始めた。\n\n――次の階で、扉が開く。",
+      "dialogue": []
+    },
+    "forced": {
+      "body": "一階。扉が開いたまま、閉まらない。もうここに留まることはできない。",
+      "dialogue": []
+    },
+    "labels": {
+      "start": "はじめる",
+      "next": "次の階へ",
+      "boardAccept": "乗せる",
+      "boardReject": "乗せない",
+      "exitAccept": "降りる",
+      "exitReject": "降りない",
+      "forcedAccept": "降りる",
+      "continue": "進む",
+      "retry": "もう一度遊ぶ",
+      "title": "タイトルに戻る",
+      "archive": "END図鑑",
+      "share": "Xでシェア"
+    },
+    "share": {
+      "text": "【降々】奇妙なエレベーターで{character}{action}。\n{end}\n\n#{hashtag} {url}",
+      "hashtag": "降々",
+      "url": "https://milk-tools.com/games/minigame/elevator/"
+    },
+    "backgroundPalette": "dark",
+    "uiPalette": "dark"
+  },
+  "encounters": {
+    "izuminokami.01": {
+      "scene": "扉が開くと、白く清潔な廊下が広がっていた。\n\n壁際に立っていた和泉守兼定が、こちらに気づいて顔を上げる。手には何かの記録用紙を持っている。\n\n「おっ、いたいた。探したぜ」\n\n彼は書類とあなたの顔を見比べ、満足そうに笑った。\n\n「へえ……意識ははっきりしてるみてえだな。受け答えも問題なし、と」\n\n何の話かと尋ねると、彼は書類を畳んだ。\n\n「こっちの話だ。気にすんな」\n\n「ここにいたって仕方ねえだろ。オレについて来な。悪いようにはしねえよ」",
+      "dialogue": [],
+      "accept": {
+        "body": "和泉守はあなたの手を取ると、上機嫌で廊下を歩き始めた。\n\n「いやあ、運が向いてきたな。前から一度、じっくり調べてみたかったんだよ」\n\nあなたが聞き返しても、彼は笑うばかりだった。",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「おいおい、つれねえなあ」\n\n彼は残念そうに肩をすくめた。\n\n「ま、いいさ。どうせまた会うだろうしな」\n\n扉が閉まる間際、彼があなたの名前を記録用紙に書き込むのが見えた。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "izuminokami.02": {
+      "scene": "扉の向こうには、非常灯の明滅する薄暗い通路があった。\n\n和泉守兼定が、何かから逃れるように駆けてくる。その腕には包帯が巻かれ、衣服にはいくつもの汚れが付着していた。\n\n「おい！　ちょっと待ってくれ！」\n\n彼はエレベーターの前で足を止め、あなたの姿を認めると目を丸くした。\n\n「あんたもここに飛ばされたのか？」\n\n事情を尋ねると、彼は困ったように頭を掻いた。\n\n「悪い、説明してる暇がねえんだ」\n\n「とにかく、オレも乗せてくれよ。一人でいるよりは、二人のほうが心強いだろ？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「助かったぜ！」\n\n乗り込んだ和泉守は、閉じていく扉を見届けてからあなたに向き直った。\n\n「いいか。ここを出たら、まずあんたの体を探すぞ」\n\n「こんなところで終わってたまるか。絶対に二人で逃げ切ってやろうぜ！」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか。無理にとは言わねえよ」\n\n彼は少し寂しそうに笑った。\n\n「あんたも気をつけろよ。無事でな！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "izuminokami.03": {
+      "scene": "扉の向こうには、照明の落ちた暗い通路が続いていた。\n\nその中央に、和泉守兼定が立っている。\n\n人の顔。しかし口元から覗く牙は、明らかに人のものではなかった。衣服の隙間にも、見慣れない異形の特徴がある。\n\n「おっ、人間じゃねえか」\n\nあなたと目が合うと、彼は嬉しそうに笑った。\n\n「ちょうどよかった。さっきから腹が減って仕方なくてなあ」\n\nあなたの警戒に気づいたのか、彼は自分の姿を見下ろした。\n\n「ああ、これか？　ちょいと色々あってな」\n\n「そんなに怖がるなって。オレは和泉守兼定だぜ？」\n\n彼は気さくな態度のまま、乗車を求めてきた。",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「なんだよ、乗せてくれねえのか？」\n\n彼は不満そうに唇を尖らせる。\n\n「……うまそうだったのになあ」\n\n扉は何事もなく閉まった。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "和泉守兼定が乗り込むと、あなたは背後の壁に追い詰められた。\n\n彼はあなたの顔を覗き込み、鼻先を首元に寄せる。\n\n「やっぱりいい匂いがするな、あんた」\n\n牙を覗かせながら、彼は笑った。\n\n「なあ。あんた、オレに食われてくれねえか？」\n\n冗談を言っているようには見えなかった。",
+        "dialogue": [],
+        "choices": {
+          "a": "彼から逃れようとする",
+          "b": "彼を受け入れる"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "horikawa.01": {
+      "scene": "「兼さーん！　もう、どこ行っちゃったんだろう……」\n\n扉が開くと同時に、そんな声が聞こえてきた。\n\n白衣を着た堀川国広が、慌ただしく廊下を行き来している。\n\n「あっ！　すみません、ちょっとお尋ねしたいんですけど！」\n\n「この辺りで、背が高くて、髪が長くて、かっこ良くて強そうな刀剣男士を見ませんでしたか？」\n\n心当たりがないと答えると、彼は残念そうに肩を落とした。\n\n「そっかあ……。せっかくの機会だからって、勝手に出ていっちゃうんだから」\n\nそこでふと、彼はあなたの顔をじっと見つめた。\n\n「…………あれ？」\n\n「もしかして、あなた……」\n\nぱっと、その表情が明るくなる。\n\n「よかったら、ちょっと僕に付き合ってくれませんか？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとうございます！　いやあ、今日はついてるなあ」\n\n堀川国広は嬉しそうにあなたの手を取った。\n\n「兼さんを探してたら、別の兼さんが欲しがってるものを見つけちゃった！」\n\n……別の？",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「あっ、待って！　せめて被験者番号だけでも……！」\n\n慌てて端末を取り出す彼の目の前で、扉が閉まった。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "horikawa.02": {
+      "scene": "「……兼さん？」\n\n扉が開いた途端、期待に満ちた声が聞こえた。\n\nけれど、あなたの姿を見た堀川国広は、見るからに落胆した。\n\n「あっ……ご、ごめんなさい！　違うんです、あなたでがっかりしたとか、そういうわけじゃなくて！」\n\n慌てて両手を振る彼の腕には、あなたと同じ識別用の腕輪がある。\n\n「僕、ここで一緒に実験を受けていた人を探してるんです」\n\n「和泉守兼定っていうんですけど……」\n\n彼の実験着はあちこちが破れ、足元には血が滲んでいた。\n\n一体、どれだけ歩き回ったのだろう。\n\n「あの、僕も乗せてもらえませんか？　この先にいるかもしれないんです」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとうございます！」\n\n「それで、もしよかったらなんですけど……一緒に兼さんを探してもらえませんか？」\n\nあなたは頷いた。\n\nけれど、その前に。\n\nまずは堀川国広自身に、無事でいてほしいと伝えた。\n\n「…………僕？」\n\n彼は不思議そうに、自分を指差した。\n\n「……僕のこと、心配してくれてるんですか？」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そっか。そうですよね、あなたも大変なときにごめんなさい」\n\n彼は笑顔で一歩下がった。\n\n「あっ、もし兼さんに会ったら、僕が探してたって伝えてくださいね！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "horikawa.03": {
+      "scene": "扉が開いた。\n\n白い。\n\n視界のどこまでも、白い糸が張り巡らされていた。\n\nその奥に、何かがいくつも吊り下げられている。\n\n長い黒髪。\n鮮やかな浅葱色。\n赤い装束。\n\nそのひとつが、僅かに身じろぎをした。\n\n「……おい、そこのあんた……！」\n\n「早く、その扉を――」\n\n声が途切れた。\n\nどこからともなく伸びてきた白い糸が、男の口元を覆っていた。\n\n「もう、兼さんったら。お客さんが来てるんだから、静かにしててよ」\n\n頭上から、声が降ってきた。\n\n見上げると、蜘蛛のような幾本もの脚で糸を伝いながら、堀川国広がこちらへ降りてくるところだった。\n\n「こんばんは！」\n\n「ちょうどよかった。僕、あなたみたいな人を探してたんです」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「あれ、行っちゃうんですか？」\n\n彼は少しだけ首を傾げた。\n\n「うーん……まあ、いいか。まだまだ探すところはいっぱいあるし」\n\n「それに、ここの兼さんも、まだ全部は見つけてないからね」\n\n閉まりゆく扉の隙間から、何振りもの和泉守兼定があなたを見つめていた。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "足を踏み出した途端、靴底に細い糸が絡みついた。\n\n「わあ、ありがとうございます！　自分から来てくれるなんて嬉しいなあ」\n\n堀川国広はあなたの周りをくるりと一周した。\n\n「あそこ、面白いところですね。兼さんがたくさんいたから、ちょっと中を覗かせてもらったんですけど」\n\n「そしたら、なんだか大変なことになっちゃったみたいで」\n\n彼は悪びれもせずに笑った。\n\n「でも、おかげでこうしてあなたにも会えましたし！」\n\n周囲を見渡せば、糸に囚われた無数の和泉守兼定がいる。\n\n眠っているもの。こちらを睨みつけているもの。もう、何の反応も示さないもの。\n\n「兼さんが増えると、いろいろ大変なんですよ。食べるものもたくさん必要だし、それから……」\n\n彼はあなたの顔を覗き込んだ。\n\n「やっぱり、ずっと一人じゃ寂しいでしょう？」\n\n「あなたなら、兼さんのお嫁さんにぴったりだと思うんですけど、どうですか？」",
+        "dialogue": [],
+        "choices": {
+          "a": "兼さんのお嫁さんになる",
+          "b": "堀川くんは、寂しくないの？"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kashuu.01": {
+      "scene": "扉の向こうには、淡い桃色の照明に照らされた廊下が広がっていた。\n\n加州清光が壁にもたれ、退屈そうに自分の爪を眺めている。\n\n「あれ？　……うそ、こんなところで会えるなんて」\n\nあなたの姿を認めると、彼はぱっと表情を明るくした。\n\n「大丈夫？　痛いところとかない？　ちゃんと俺のこと見えてる？」\n\n一通りあなたの様子を確かめると、彼は嬉しそうに笑った。\n\n「ふーん。そっかそっか。じゃあ、ちょうどいいや」\n\n「ね、俺のところにおいでよ。絶対、今より可愛がってあげるからさ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「やった！　じゃあ今日から俺のね」\n\n何が、と尋ねる暇もなく、彼はあなたの手を取った。\n\n「ずーっと欲しかったんだよね。あんたのこと」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「えー、なんで？　もったいないなあ」\n\n加州は名残惜しそうにあなたを見つめていた。\n\n「気が変わったら、いつでもおいでよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kashuu.02": {
+      "scene": "ひどく荒れ果てた通路に、加州清光が立っている。\n\nきれいなはずの赤い爪紅はところどころ剥げ、衣服には赤黒い染みが付着していた。\n\n「……あ」\n\nあなたを見るなり、彼は泣きそうな顔をした。\n\n「ねえ、そこにいるの、本物？」\n\nあなたが頷くと、加州は何度も何度も頷き返した。\n\n「よかった。まだ誰かいたんだ」\n\n「俺、もうここにいるの嫌なんだよね。……一緒に行ってくれない？」\n\n彼は縋るような眼差しで、あなたに手を伸ばした。",
+      "dialogue": [],
+      "accept": {
+        "body": "「……ありがと」\n\n加州はあなたの手を握り、肩に額を預けた。\n\n「俺、頑張るからさ。あんたのこと、絶対守ってあげる」\n\n「だから、ちゃんと褒めてね？」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そっか。俺じゃ、だめか」\n\n加州は俯き、それ以上何も言わなかった。\n\n閉じた扉の向こうから、何かが激しく壊れる音がした。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kashuu.03": {
+      "scene": "扉が開いた先には、豪華な寝台やぬいぐるみが並ぶ、可愛らしい部屋があった。\n\nその中央に加州清光が腰掛けている。\n\n長く伸びた異形の爪。背中から広がる、花弁を思わせる奇妙な器官。人間離れした姿にもかかわらず、彼は綺麗に着飾っていた。\n\n「わあ！　誰か来た！」\n\n加州はあなたを見るなり、嬉しそうに手を振った。\n\n「ねえねえ、こっち来てよ。俺、ずっと退屈してたんだ」\n\nよく見ると、部屋の奥には分厚い格子がある。\n\n「お菓子もあるし、可愛いものもいっぱいあるよ。欲しいものがあったら、あの人たちに頼んであげる」\n\n「だからさ、一緒に遊ぼ？」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「えーっ！　やだやだ！」\n\n加州が駄々をこね始める。\n\n部屋の奥で、何人かの白衣姿の人間が慌てて動き出した。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "加州はあなたを寝台へと引っ張り、満面の笑みを浮かべた。\n\n「やっぱり可愛い！　ねえ、今日からここに住みなよ！」\n\n傍らの研究員たちは、互いに顔を見合わせている。\n\n「この子、俺にちょうだい。お願い！」\n\n誰も、彼の願いを断ろうとはしなかった。",
+        "dialogue": [],
+        "choices": {
+          "a": "加州とここで暮らす",
+          "b": "加州を外の世界へ誘う"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kasen.01": {
+      "scene": "扉が開くと、暖かな照明に照らされた廊下が広がっていた。\n\n歌仙兼定が、腕に柔らかそうな毛布を抱えて立っている。\n\n「……ようやく見つけた！」\n\nあなたを見るなり、彼は大きく息を吐いた。\n\n「まったく、何という有様だ。きみ、怪我はないかい？　気分が悪かったりはしないかい？」\n\n矢継ぎ早に尋ねられ、あなたが戸惑っていると、歌仙は申し訳なさそうに眉を下げた。\n\n「ああ、すまない。怖い思いをしたばかりだというのに」\n\n「さあ、こちらへおいで。温かいお茶を用意してあるんだ。ゆっくり休むといい」",
+      "dialogue": [],
+      "accept": {
+        "body": "歌仙はあなたの肩に毛布を掛けた。\n\n「随分と冷えているじゃないか。いけないね」\n\n「後のことは僕に任せて、今は何も心配しなくていいんだよ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうかい。無理強いはしたくないがね」\n\n彼は心配そうにあなたを見つめていた。\n\n「どうか、くれぐれも気をつけるんだよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kasen.02": {
+      "scene": "扉の向こうには、薄紫色の光が漂っていた。\n\n歌仙兼定が静かに佇んでいる。\n\nその背中には、墨絵のような模様を持つ大きな翅があった。人ならざる姿でありながら、その立ち振る舞いはひどく優雅だった。\n\n「おや。人がいたとはね」\n\n彼はあなたを眺め、柔らかく微笑んだ。\n\n「実に不思議な場所だとは思っていたが……こんな出会いまであるとは」\n\n「僕を乗せてくれないかい？　少々、ここには飽きてしまってね」\n\n翅を折り畳み、彼は恭しく頭を下げた。",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「残念だね。せっかくの良い出会いだと思ったのだが」\n\n彼は小さく笑った。\n\n扉が閉じる直前、大きな翅がゆっくりと広がった。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "歌仙はあなたの手を取り、しげしげと眺め始めた。\n\n「美しいね。やはり、僕の見立ては間違っていなかった」\n\n彼の指先があなたの頬に触れる。\n\n「きみとなら、きっと素晴らしい日々を過ごせるだろう」\n\n「そうだ。僕と揃いの姿になって、祝言を挙げよう。きっときみにも似合うと思うんだ」\n\nあまりにも自然な口調で、彼はそう提案した。",
+        "dialogue": [],
+        "choices": {
+          "a": "歌仙と揃いの姿になる",
+          "b": "歌仙を愛しているが、人間のままでいたいと伝える"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kasen.03": {
+      "scene": "扉が開くと、夕暮れの庭園を望む縁側があった。\n\n歌仙兼定が茶器を並べ、静かにお茶を飲んでいる。\n\n「おや、客人かい？」\n\n彼はあなたに気づくと、嬉しそうにもう一客の茶器を取り出した。\n\n「ちょうど美味しいお茶が入ったところなんだ。よければ、きみも一服どうだい？」\n\n外では柔らかな風が吹き、花びらが舞っている。\n\nいつからか、エレベーターの機械音すら聞こえなくなっていた。\n\n「急ぐことはないだろう。こんなに美しい夕暮れなのだから」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ふふ。そうこなくては」\n\n歌仙はあなたを隣へ招いた。\n\n「どうぞ、楽にしておくれ。ここでは誰もきみを煩わせたりしないよ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「それは惜しいことをしたね」\n\n歌仙は微笑み、あなたのために用意した茶器を見つめた。\n\n扉が閉じるまでの間、甘い花の香りが漂っていた。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.01": {
+      "scene": "扉が開くと、無機質な白い廊下が現れた。\n\n陸奥守吉行が、腕を組んで立っている。\n\n「……ようやく見つかったか」\n\n彼は淡々とあなたの姿を確認し、手元の端末に何かを入力した。\n\n「意識は明瞭。外見上の異常もなし、と」\n\nあなたが事情を尋ねても、彼は顔を上げようとしない。\n\n「説明は後じゃ。あんたには戻ってもらう」\n\n「これ以上、余計な仕事を増やさんでくれ」\n\nその顔に浮かぶ冷たい表情からは、あなたへの関心も気遣いも感じられなかった。",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……非協力的、か」\n\n陸奥守は特に苛立つ様子もなく、記録を続けていた。\n\n「まあ、構わん。いずれ回収されるじゃろう」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "陸奥守はあなたの腕を取ると、足早に歩き始めた。\n\n「まったく。やってもやっても仕事が終わらん」\n\nその顔には、隠しきれない疲労の色が浮かんでいる。\n\n「次の実験までに検査を済ませる。大人しく協力してくれりゃ、話は早い」",
+        "dialogue": [],
+        "choices": {
+          "a": "彼の機嫌を取ろうとする",
+          "b": "彼の体調を心配する"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.02": {
+      "scene": "非常灯の下に、陸奥守吉行が座り込んでいた。\n\n外見に目立った異常はない。しかし、目の下には濃い隈があり、その表情には生気がなかった。\n\n「……誰じゃ？」\n\nあなたと目が合うと、彼は無理をしたように笑った。\n\n「ああ、人間か。すまんのう、ぼうっとしちょった」\n\nゆっくりと立ち上がった彼は、エレベーターの中を覗き込んだ。\n\n「ここから出られるがか？」\n\n「わしも連れていってくれんか。……もう、一人で待っちゅうのは嫌なんじゃ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとう。ほんまに、ありがとうなあ」\n\n陸奥守はあなたの手を握った。\n\n「一緒に逃げよう。どこでもえいき、遠くへ」\n\nその手は小さく震えていた。",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうじゃな。すまん、忘れてくれ」\n\n彼は元いた場所に座り込んだ。\n\nそれ以上、あなたを見ることはなかった。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.03": {
+      "scene": "扉が開いた瞬間、心地よい風が吹き込んできた。\n\n一面の草原。その先には、見渡す限りの青空が広がっている。\n\n陸奥守吉行が、こちらに向かって大きく手を振っていた。\n\n「おーい！　やっと会えたのう！」\n\n彼の頭には立派な角があり、背後では長い尾が揺れている。\n\n「ははは！　驚かせてしもうたか？」\n\n「前からあんたのことが気になっちょってな。こりゃあ、千載一遇の機会じゃと思うたわけよ」\n\n彼は嬉しそうに笑うと、あなたに手を伸ばした。\n\n「わしんところへ来んか？　あんな窮屈な場所より、ずうっとえいところじゃぞ！」",
+      "dialogue": [],
+      "accept": {
+        "body": "「おお！　来てくれるがか！」\n\n陸奥守はあなたを軽々と抱き上げ、その場でくるりと回った。\n\n「こりゃあめでたい！　よう来た、わしの花嫁さん！」\n\nあなたが驚いていると、彼はからからと笑った。",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「あちゃあ、振られてしもうた！」\n\n陸奥守は困ったように頭を掻いた。\n\n「まあ、無理に連れていくもんでもないきな。気いつけて行くんじゃぞ！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.01": {
+      "scene": "扉の向こうには、薄暗い研究室があった。\n\n山姥切国広が机に向かい、何枚もの書類を眺めている。\n\n「……あんたか」\n\nあなたの姿に気づいた彼は、ひどく安堵したように息を吐いた。\n\n「どこへ行ったのかと思った。探していたんだ」\n\n彼の手元には、あなたの名前が記された実験記録がある。\n\n「戻ってきてくれ。あんたがいないと困る」\n\nそう告げた後、彼は僅かに目を伏せた。\n\n「……俺が担当では、不満か？」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか。俺じゃ駄目なんだな」\n\n山姥切は書類を握り締めた。\n\n「だが、あんたの担当は俺だ。それは変わらない」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "山姥切はあなたを椅子に座らせた。\n\n「俺だって、好きでこんなことをしているわけじゃない」\n\n「だが、俺が担当から外れたら……あんたは、誰のところへ行くんだ？」\n\n苦しげな表情で、彼はあなたの手を握った。\n\n「俺では駄目なのか。……俺が嫌いか？」",
+        "dialogue": [],
+        "choices": {
+          "a": "彼のしていることを否定する",
+          "b": "彼を気遣い、穏やかに接する"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.02": {
+      "scene": "扉が開くと、白い布を頭から被った男が立っていた。\n\n山姥切国広だ。\n\n布の隙間から伸びている片腕には、黒曜石のような硬い鱗が生えている。\n\nあなたに気づくと、彼は慌てて近づいてきた。\n\n「無事だったのか！」\n\n「……驚かせたなら、すまない。この腕は気にしなくていい。あんたに危害を加えるつもりはない」\n\n彼はあなたの顔をしばらく見つめた。\n\n「あんたも、もうあんな実験は嫌だろう」\n\n「俺を乗せてくれないか。一緒にここから出よう」",
+      "dialogue": [],
+      "accept": {
+        "body": "「感謝する」\n\n山姥切は扉が閉じるのを確認すると、固く拳を握った。\n\n「あんたを苦しめていた奴の中に、俺と同じ顔をした奴がいる」\n\n「……あいつの思い通りになんかさせるものか」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか。この姿じゃ、無理もないか」\n\n彼は異形の腕を布で覆い隠した。\n\n「気をつけて行け。あんたが無事なら、それでいい」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.03": {
+      "scene": "扉の向こうには、白衣を着た人間が何人も倒れていた。\n\nその中に、山姥切国広が立っている。\n\n彼自身には、目立った異形も傷も見当たらない。\n\n「……見つけた」\n\nあなたの姿を認めると、彼は嬉しそうに笑った。\n\n「あんたを探していたんだ。ずっと」\n\n倒れている人々について尋ねても、彼は気に留める様子がなかった。\n\n「もう、あいつらのことは考えなくていい」\n\n「俺と一緒に行こう。あんたには、指一本触れさせない」",
+      "dialogue": [],
+      "accept": {
+        "body": "「……また、俺を選んでくれるんだな」\n\n山姥切は噛み締めるようにそう呟いた。\n\n「もう何も心配はいらない。俺がいる限り、あんたを苦しめる奴なんかいなくなる」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか。今はまだ、か」\n\n彼は小さく笑った。\n\n「大丈夫だ。俺はあんたを見失ったりしない」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hachisuka.01": {
+      "scene": "扉の先には、書類や資料が山積みにされた部屋があった。\n\n蜂須賀虎徹が、そのうちの一枚を険しい表情で眺めている。\n\n「……まったく、信じがたいな」\n\nあなたの存在に気づくと、彼は驚いたように顔を上げた。\n\n「君が、今回の事故に遭った審神者か？」\n\n蜂須賀は手元の資料とあなたを見比べ、眉をひそめた。\n\n「ひどい顔色だ。こんな状態になるまで、誰も気にかけなかったのか」\n\n彼は書類を閉じ、あなたに手を差し伸べた。\n\n「こちらへ来るといい。少なくとも、俺は君にこれ以上無理をさせるつもりはないよ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「よかった。まずは休んでもらおう」\n\n蜂須賀はあなたの歩調に合わせ、ゆっくり歩き出した。\n\n「こんなことを見過ごしていては、虎徹の名が泣くからね」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……無理もない。政府の研究員など、信用できないだろうね」\n\n彼は静かに手を下ろした。\n\n「すまない。もっと早く知っていればよかった」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hachisuka.02": {
+      "scene": "薄暗い廊下に、蜂須賀虎徹が立っていた。\n\n衣服は傷み、長い髪も随分と乱れている。しかし彼は背筋を伸ばし、凛とした姿勢を崩さなかった。\n\n「……生存者がいたのか」\n\nあなたの姿を認めた瞬間、彼の表情が僅かに緩んだ。\n\n「怪我はないかい？　他に誰かと行動していないのか？」\n\n誰とも一緒ではないと伝えると、蜂須賀は目を伏せた。\n\n「そうか。……そうだろうね」\n\n深く息を吸い込むと、彼は再び顔を上げた。\n\n「俺も乗せてもらえるかな。君を一人にしておくのは心配だ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとう。これで少し安心したよ」\n\n蜂須賀はあなたの隣に立ち、外の様子を警戒していた。\n\n「大丈夫。今度こそ、きちんと守ってみせるから」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうかい」\n\n蜂須賀は心配そうな顔をしながらも、引き下がった。\n\n「頼むから、無茶だけはしないでくれ。……本当に、頼むよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hachisuka.03": {
+      "scene": "扉が開くと、眩い金色の光が流れ込んできた。\n\n見渡す限りの花園。その奥に、蜂須賀虎徹が佇んでいる。\n\n彼の姿はあまりにも美しく、輪郭が光に溶けているかのようだった。\n\n「おや。人の子か」\n\n蜂須賀はあなたを見つめ、静かに微笑んだ。\n\n「随分と疲れているね。人間の世界では、苦労が絶えないのだろう」\n\n彼が手を差し伸べると、足元の花々が一斉に咲き誇った。\n\n「こちらへおいで。君が望むものを、何でも与えてあげよう」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「そうか。人とは難しいものだね」\n\n蜂須賀は穏やかに笑った。\n\n「君が何を恐れているのか、俺にはよく分からないな」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "蜂須賀の手に触れた瞬間、あなたの全身を強い眩暈が襲った。\n\nしかし彼はそのことに気づかず、嬉しそうにあなたを花園へ招いていく。\n\n「ここには君を苦しめるものなど、何もないよ」\n\n「俺に任せておけばいい。これからは、何一つ心配する必要はないんだ」",
+        "dialogue": [],
+        "choices": {
+          "a": "これからのことは全て蜂須賀に任せる",
+          "b": "これからのことを二人で考えたいと伝える"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.01": {
+      "scene": "扉の向こうには、大小様々な水槽が並んでいた。\n\n鯰尾藤四郎が楽しそうに鼻歌を歌いながら、何かの実験器具を弄っている。\n\n「あっ、いたいた！　おーい！」\n\nあなたに気づいた彼は、嬉しそうに駆け寄ってきた。\n\n「探したんですよ。こんな面白いことになっちゃうなんて、予想外でした！」\n\n何が面白いのかと尋ねると、鯰尾は首を傾げた。\n\n「え？　だって、今までにない実験結果が取れそうじゃないですか」\n\n「ね、こっちに来てくださいよ。早く色々試してみたいんです！」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「えーっ、逃げるんですか？」\n\n鯰尾は不満そうに頬を膨らませた。\n\n「せっかく準備して待ってたのになあ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "鯰尾はあなたに何枚もの実験計画書を見せてきた。\n\n「実はいくつか、新しい実験を考えてるんですよね」\n\n「どれにしようかなあ。俺、結構その日の気分で決めちゃうんですけど」\n\n彼は書類から顔を上げ、にっこりと笑った。\n\n「主さんは、俺の実験に付き合ってくれますよね？」",
+        "dialogue": [],
+        "choices": {
+          "a": "実験への不満を伝える",
+          "b": "鯰尾の研究に興味を示す"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.02": {
+      "scene": "扉の向こうには、破壊された実験器具が散乱していた。\n\nその中央に、鯰尾藤四郎が立っている。\n\n「あれっ、人がいる！」\n\n彼はあなたの姿を見るなり、嬉しそうに近づいてきた。\n\n「主さんも逃げてきたんですか？　大変ですよねえ、今日は」\n\n辺りの惨状とは裏腹に、彼は楽しげに笑っている。\n\n「俺、結構強くなったんですよ。今なら誰が相手でも、そうそう負ける気がしません！」\n\n「よかったら一緒に行きません？　絶対にお役に立ちますよ！」",
+      "dialogue": [],
+      "accept": {
+        "body": "「やった！　じゃあ、決まりですね！」\n\n鯰尾はあなたの手を握り、弾むような声で続けた。\n\n「もう安心してください。主さんのことは、どこへだって連れていってあげますから！」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「そっかあ。せっかく仲良くなれそうだと思ったのにな」\n\n彼は残念そうに笑った。\n\n「まあ、また会えますよね！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.03": {
+      "scene": "扉が開くと、色とりどりの提灯が吊るされた庭が現れた。\n\nどこかで賑やかな笑い声が聞こえている。\n\n鯰尾藤四郎が、あなたを見つけてぱっと顔を輝かせた。\n\n「あっ！　ちょうどいいところに！」\n\n「俺、今ちょうど花嫁さんを探してたんですよ！」\n\nあまりにも唐突な言葉に戸惑っていると、彼は楽しそうに笑った。\n\n「大丈夫ですって。兄弟たちもみんな良い奴ですし、きっと仲良くなれますよ！」\n\n「ね、俺と一緒に来ませんか？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「本当ですか！？　やったあ！」\n\n鯰尾は嬉しそうにあなたの手を取り、庭の奥へ向かって声を張り上げた。\n\n「みんなー！　俺の花嫁さん、見つかったよー！」\n\n遠くから、幾つもの歓声が返ってきた。",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「あちゃー、残念！」\n\n鯰尾は苦笑しながら手を振った。\n\n「でも、素敵な出会いがありますように！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hasebe.01": {
+      "scene": "扉が開くと、へし切長谷部が立っていた。\n\nあなたの姿を認めた瞬間、彼は大きく目を見開いた。\n\n「主！」\n\n駆け寄ってきた彼は、あなたに怪我がないことを確認すると、深く安堵したように息を吐いた。\n\n「……どれほど心配したと思っているのです」\n\n彼の手には、あなたの名前が記された研究資料がある。\n\n「もう大丈夫です。俺が責任を持ってお連れします」\n\nあなたに差し出された手は、僅かに震えていた。\n\n「どうか、俺の手を取ってください」",
+      "dialogue": [],
+      "accept": {
+        "body": "長谷部はあなたの手を握ると、二度と離すまいとするかのように引き寄せた。\n\n「本当に……ご無事で何よりです」\n\n「もう、このようなことが起こらないようにいたしますから」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「主……？」\n\n長谷部は閉まっていく扉に手を伸ばした。\n\n「お待ちください。俺が、貴方の担当なのですよ！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hasebe.02": {
+      "scene": "赤い非常灯の下に、何人もの研究員が倒れていた。\n\nその向こうから、へし切長谷部がゆっくりと歩いてくる。\n\n彼の衣服はひどく汚れている。手には、抜き身の刀が握られていた。\n\n「……まだいたのか」\n\nあなたに気づいた彼は、しばらく黙って顔を見つめた。\n\n「そうか。貴方も、あの連中にいいように扱われてきたのか」\n\n疲れ切った声だった。\n\n「もう、こんな場所に残っていたところで何もない」\n\n「乗せてくれ。……俺が、何とかしてやる」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか」\n\n長谷部はそれ以上、あなたに構うことはなかった。\n\n「せめて、奴らの手には戻らないようにな」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "扉が閉まると、長谷部はあなたの前に膝をついた。\n\n「こんな場所で生まれ、こんな扱いを受けて……一体、俺たちに何の意味があるというんだろうな」\n\n彼の瞳には、何の希望も宿っていなかった。\n\n「もう苦しまなくていい。俺が終わらせてやる」\n\n長谷部は、あなたに向かって静かに手を伸ばした。",
+        "dialogue": [],
+        "choices": {
+          "a": "長谷部の提案を受け入れる",
+          "b": "それでも長谷部と一緒に生きたいと伝える"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hasebe.03": {
+      "scene": "扉の向こうには、深い夜のような暗闇が広がっていた。\n\nその中に、へし切長谷部が立っている。\n\n「お迎えに上がりました、主」\n\n彼の姿は人と変わらないのに、周囲には紫色の淡い光が漂っている。\n\nあなたが彼に名を尋ねると、彼は僅かに眉を下げた。\n\n「失礼しました。貴方にお会いするのは、これが初めてでしたね」\n\n「随分と長い間、貴方のことを見ていたものですから」\n\n長谷部は恭しく頭を下げた。\n\n「どうか、俺をお傍に置いていただけませんか。もう、あんな連中に貴方を任せてはおけません」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ああ……ようやく、お傍に立つことができました」\n\n長谷部はあなたの前に膝をつき、その手を取った。\n\n「今までお助けできなかったこと、どうかお許しください」\n\n「これからは、俺が貴方を大切にいたします」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……承知いたしました」\n\n長谷部は深く頭を下げた。\n\n「どうか、ご無事で。貴方の幸福を願っております」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.01": {
+      "scene": "扉が開くと、白衣を肩に掛けた鶴丸国永が立っていた。\n\n彼はこちらを見るなり、目を丸くした。\n\n「おお！　これは驚いた。まさかこんなところにいるとはな」\n\n鶴丸はあなたの周囲を興味深そうに眺めると、何かに納得したように頷いた。\n\n「なるほど、随分と面白いことになっているらしい」\n\n「しかしまあ、驚きというには少々やりすぎだな。きみも疲れただろう？」\n\n彼は楽しそうに笑って手を差し伸べた。\n\n「どうだ、今度は俺と一緒に、ちょっとした悪戯でも仕掛けに行かないか？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ははっ、いい返事だ！」\n\n鶴丸はあなたの手を取り、愉快そうに笑った。\n\n「さて、あいつらが大慌てする顔が目に浮かぶようだぜ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「おっと、振られてしまったか」\n\n彼は大袈裟に肩をすくめた。\n\n「まあ、驚きばかりじゃ疲れるからな。無事に帰れるといいんだが」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.02": {
+      "scene": "扉の向こうには、壊れた照明が明滅する廊下があった。\n\n壁際に、鶴丸国永が座り込んでいる。\n\n白い衣服はひどく汚れ、その顔色も血の気がなかった。\n\n「……おや。これはまた、嬉しい驚きだ」\n\nあなたに気づいた彼は、力なく笑った。\n\n「格好悪いところを見せちまったなあ。逃げ出そうとしたのが、ばれてしまってね」\n\n彼は立ち上がろうとしたが、すぐに壁に手をついた。\n\n「すまんが、少しだけ乗せてもらえないか？」\n\n「もう走り回る元気もなくてな。はは……情けない話だ」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……ああ、そうだな。それが賢明だ」\n\n鶴丸は小さく笑い、あなたに手を振った。\n\n「きみだけでも、外の世界を見てきてくれ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "あなたに支えられながら、鶴丸はエレベーターの床に腰を下ろした。\n\n「悪いな。少し休ませてくれ」\n\n時間が経つにつれて、彼の姿は少しずつ透け始めている。\n\n「どうやら俺の体は、もう長く持たないらしい」\n\n「……せっかく、きみと一緒に逃げ出せると思ったんだがなあ」\n\nあなたの手を握り、彼は寂しそうに笑った。",
+        "dialogue": [],
+        "choices": {
+          "a": "鶴丸を抱き締め、最期まで寄り添う",
+          "b": "まだ諦めない。鶴丸を助ける"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.03": {
+      "scene": "扉の向こうには、雪が降っていた。\n\n建物の中であるはずなのに、辺りには白い雪原が広がっている。\n\nその中央に、鶴丸国永が立っていた。\n\n「おっ！　こんなところに人間がいるとはな！」\n\n彼は興味深そうにあなたの姿を眺めた。\n\n「いやなに、面白そうな気配がしたんで、ちょいと覗きに来たんだが」\n\n「思いがけず、いいものを見つけたらしい」\n\n鶴丸はにっこりと笑った。\n\n「俺にも乗せてくれないか？　退屈させないことだけは約束するぜ！」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ははっ！　こいつはいい！」\n\n鶴丸はあなたを見るなり、満足そうに頷いた。\n\n「決まりだな。きみとなら、きっと退屈せずに済む」\n\n「さあ、今度は俺のとっておきの場所に案内しよう！」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「なんだ、残念だなあ」\n\n鶴丸は肩をすくめた。\n\n「またどこかで会えるといいな。世の中、どんな驚きが待っているか分からんしな！」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.01": {
+      "scene": "扉の向こうには、小さな診察室があった。\n\n薬研藤四郎が机に向かい、何かの記録をまとめている。\n\n「……おっと。大将じゃねえか」\n\nあなたの姿を見た彼は、手にしていたペンを置いた。\n\n「ひでえ顔色だな。随分と無茶をしたらしい」\n\n彼はあなたの額に手を当て、心配そうに眉を寄せる。\n\n「今は何も考えなくていい。疲れてるときに考え事をしたって、ろくなことにならねえからな」\n\n「こっちに来な。少し眠れるようにしてやるよ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「よし。いい判断だ」\n\n薬研はあなたを寝台へ案内すると、毛布を掛けた。\n\n「大丈夫だ。俺が診ている間は、苦しい思いなんかさせねえよ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか。無理強いする気はねえがな」\n\n彼は小さく息を吐いた。\n\n「せめて、これ以上無茶だけはしないでくれよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.02": {
+      "scene": "扉が開くと、床にひびの入った薄暗い通路が現れた。\n\nその中央に、薬研藤四郎が立っている。\n\n腕や首元には異形の特徴があり、口元からは鋭い牙が覗いていた。\n\n「……人間か。こんなところまで来たのかい」\n\n彼はあなたの姿を上から下まで眺め、静かに息を吐いた。\n\n「一人でここを抜けるつもりなら、ちと厳しいだろうな」\n\n「俺でよけりゃ、力になってやるぜ」\n\n見慣れない姿とは裏腹に、彼の声はどこまでも穏やかだった。",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「分かった。大将の判断だ、尊重するさ」\n\n薬研は一歩後ろへ下がった。\n\n「……どうか、あまり苦しまないでくれよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "薬研はあなたの顔を覗き込むと、何かを考えるように黙り込んだ。\n\n「悪いが、大将。正直に言うぜ」\n\n「今のあんたが無事に逃げ切れるとは、俺にはどうしても思えねえ」\n\n「……この先、またあんな連中に捕まって、酷い目に遭うくらいなら」\n\n彼はあなたの頬に触れた。\n\n「俺に任せてくれ。苦しまないようにしてやるからな」",
+        "dialogue": [],
+        "choices": {
+          "a": "薬研の提案を受け入れる",
+          "b": "その後、薬研も苦しむのではないかと心配する"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.03": {
+      "scene": "扉の向こうには、荒れ果てた研究室があった。\n\n薬研藤四郎が、散乱した実験記録を拾い上げている。\n\n「ああ？　……おっと、こいつは珍しい」\n\nあなたの顔を見た彼は、書類に目を落とした。\n\n「なるほどなあ。あんたが、連中の随分と気に入ってた実験体か」\n\n彼はどこか悪戯っぽく笑った。\n\n「いいことを思いついたぜ」\n\n「俺も乗せてくれないかい、大将。少々、あいつらに仕返ししてやりたくてな」",
+      "dialogue": [],
+      "accept": {
+        "body": "「よし、決まりだ」\n\n薬研は上機嫌で乗り込んできた。\n\n「大切な実験体がいなくなったら、あいつらどんな顔すんだろうなあ」\n\nあなたが不安げな表情を浮かべると、彼は笑って肩を叩いた。\n\n「安心しな。大将に酷いことをするつもりはねえよ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「おっと、警戒されちまったか」\n\n彼は苦笑し、拾った書類をひらひらと振った。\n\n「まあ、仕返しの方法は他にもあるしな。邪魔したぜ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "ichigo.01": {
+      "scene": "扉が開くと、そこには白い診察室があった。\n\n机の上には分厚い書類の束が積まれている。その傍らに立っていた青年が、あなたの姿を認めて安堵の表情を浮かべた。\n\n「……ああ。こちらにいらっしゃいましたか」\n\n白衣を纏った一期一振だ。\n\n「お怪我はございませんか？　随分と怖い思いをなさったでしょう」\n\n「もう大丈夫です。さあ、こちらへ」\n\n差し伸べられた手は、どこまでも優しげだった。\n\nけれど、その目元にはひどく疲れた様子が見て取れる。\n\n「貴方にとって、何が一番良いのか……ずっと、考えておりました」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうですか」\n\n一期一振は寂しそうに微笑んだ。\n\n「どうか、私よりも良い答えを見つけてくださる方に、巡り会えますように」\n\n扉が閉まる直前、彼は深々と頭を下げた。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "あなたを椅子に座らせると、一期一振はその前に膝をついた。\n\n「貴方の今後の実験予定を拝見いたしました」\n\n「中止を申し入れましたが……残念ながら、私の力では叶いませんでした」\n\n両手で包み込まれたあなたの手に、僅かに震えが伝わってくる。\n\n「このままお戻しすれば、貴方はこれまで以上に苦しい思いをなさることになるでしょう」\n\n「ですから、せめて。私の手で、これ以上苦しむことのないようにと……」\n\n彼が何を言おうとしているのか、ようやく理解した。\n\n「……お許しいただけますか」",
+        "dialogue": [],
+        "choices": {
+          "a": "一期一振の提案を受け入れる",
+          "b": "まだ、あなたと一緒にいたい"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "ichigo.02": {
+      "scene": "扉が開くなり、廊下の向こうから駆けてくる人影があった。\n\n「お待ちください！」\n\n息を切らして現れたのは、一期一振だった。\n\n簡素な実験着の袖から覗く腕には、あなたとよく似た識別用の腕輪が嵌められている。\n\n「……間に合いましたか。いやはや、肝を冷やしました」\n\n彼は背後を振り返り、誰も追ってきていないことを確かめた。\n\n「貴方もこちらに巻き込まれたと聞き、お探ししていたのです」\n\n「少々、私の企みにお付き合いいただけませんかな？」\n\n悪戯を打ち明けるような、楽しげな笑みだった。",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとうございます」\n\n乗り込んだ一期一振は、迷うことなく操作盤に手を伸ばした。\n\n「実は私、このような機会を随分と長いこと窺っておりまして」\n\n「貴方をお連れするところまで含めて、準備は万端ですぞ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「おや……振られてしまいましたか」\n\n彼は残念そうに眉を下げた。\n\n「では、せめて一つ。目を覚まされましたら、決してすぐに起き上がられませぬよう」\n\n「寝たふりというのも、なかなか役に立つものですから」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "ichigo.03": {
+      "scene": "扉の向こうには、月明かりに照らされた庭園が広がっていた。\n\n池のほとりに腰を下ろしていた青年が、こちらを振り返る。\n\n「……これは、また。懐かしい方にお会いしましたな」\n\n一期一振だ。\n\nけれど、その姿は人ならざるものだった。\n\n首筋から頬にかけて連なる青白い鱗。額から伸びる枝分かれした角。水面に揺れる、長く大きな尾。\n\nあなたの視線に気付いた彼は、困ったように頬の鱗を袖で隠した。\n\n「お見苦しいものをお見せいたしました」\n\n「……驚かれたでしょう。私も、初めて鏡を見たときには随分と驚いたものです」\n\nそれでも声も、笑い方も、その異様な姿には似つかわしくないほど穏やかだった。",
+      "dialogue": [],
+      "accept": {
+        "body": "「……よろしいのですか？」\n\nあなたが彼の隣に腰を下ろすと、一期一振は目を丸くした。\n\nその頬に触れてもいいかと尋ねれば、戸惑いながらも小さく頷く。\n\n「ふふ。冷たいでしょう？」\n\n「……貴方の手は、温かいですなあ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「ええ。それがよろしいでしょう」\n\n彼は穏やかに頷いた。\n\n「最後にお顔を拝見できて、嬉しゅうございました」\n\n再び池へと向き直った彼の姿が、閉じていく扉に隠された。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.01": {
+      "scene": "扉の向こうは、青白い光に照らされた静かな廊下だった。\n\n大和守安定が、分厚い記録簿を手に立っている。\n\n「おかえり。随分と遠くまで行っちゃったね」\n\n彼は穏やかに微笑みながら、あなたの瞳を覗き込んだ。\n\n「気分はどう？　何か変わったことはなかった？」\n\nあなたが困惑していると、彼は安心させるように声を和らげる。\n\n「大丈夫。無理に思い出さなくてもいいよ」\n\n「僕と一緒に来て。ゆっくり調べてあげるから」",
+      "dialogue": [],
+      "accept": {
+        "body": "「うん、いい子だね」\n\n大和守は優しくあなたの手を取った。\n\n「今回の経過はとても興味深いんだ。早速、続きを始めようか」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「そう。まだ戻りたくないんだね」\n\n彼は記録簿に何かを書き込んだ。\n\n「それも一つの反応か。……面白いな」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.02": {
+      "scene": "薄暗い廊下の壁に、大和守安定が背中を預けていた。\n\n彼はエレベーターが停止する音に身構えたが、あなたの顔を見ると安堵したように息を吐いた。\n\n「……あなたか。びっくりした」\n\n見れば、彼の腕にはあなたとよく似た実験の痕跡があった。\n\n「ひどいことになってるね。あっちもこっちも滅茶苦茶だよ」\n\n「でも、逃げるなら今しかないと思うんだ」\n\n彼は廊下の奥を警戒しながら、あなたに向き直った。\n\n「僕も乗せてもらっていいかな？　一緒に出口を探そう」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとう。心強いよ」\n\n大和守はあなたの隣に立つと、そっと手を握った。\n\n「もう実験なんて、ごめんだよね」\n\n「二人とも、今度こそ自由になろう」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そっか。信用できないよね」\n\n彼は苦笑して、一歩後ろへ下がった。\n\n「あなただけでも、無事に逃げられるといいね」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.03": {
+      "scene": "扉が開くと、暗闇の中に大和守安定が立っていた。\n\n怪我も汚れもなく、人の姿を保っている。\n\n「あれ。まだ人間がいたんだ」\n\n彼は楽しそうに笑い、あなたに近づいた。\n\n「こんなところで何してるの？」\n\n迷っているのだと伝えると、大和守は小さく笑い声を上げた。\n\n「へえ。じゃあ、暇してるってこと？」\n\n「僕もちょうど退屈してたんだよね」\n\n「乗せてくれる？　何か面白いことしようよ」",
+      "dialogue": [],
+      "accept": {
+        "body": "",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「ふうん。つまんないの」\n\n彼はあっさりと背を向けた。\n\n「じゃあ、別の人を探そうっと」\n\n暗闇の中へ消えていく彼の足音は、ひとつも聞こえなかった。",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": {
+        "body": "扉が閉まると同時に、大和守があなたの行く手を塞いだ。\n\n「ねえ、あなたってどんな顔するんだろう」\n\n彼は楽しげにあなたの頬に触れる。\n\n「泣いたり、怒ったりするのかな。それとも、結構強かったりして」\n\n「……殺されそうになったら、どんな声を出す？」\n\nあなたの表情が強張ると、彼は心底嬉しそうに笑った。",
+        "dialogue": [],
+        "choices": {
+          "a": "大和守安定に抵抗する",
+          "b": "必死に命乞いをする"
+        }
+      },
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "chougi.01": {
+      "scene": "扉の向こうには、山姥切長義が立っていた。\n\nあなたの姿を認めると、彼は手元の端末に目を落とした。\n\n「……発見した。対象の意識も明瞭だ」\n\n通信を終えたらしい彼が、あなたに向き直る。\n\n「政府から派遣された山姥切長義だ。君の救助に来た」\n\n「今回の事故については、こちらでも把握している。随分と杜撰な管理をしていたようだね」\n\n彼は呆れたように息を吐いた。\n\n「ともあれ、もう一人で行動する必要はない。俺を乗せてくれるかな？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「賢明な判断だ」\n\n山姥切はあなたの隣に立つと、閉じていく扉を見据えた。\n\n「安心するといい。俺が来たからには、君を無事に帰してみせるよ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……なるほど。研究施設の関係者を信用できないのも無理はないか」\n\n山姥切は困ったように眉を寄せた。\n\n「だが、俺は君の敵ではない。それだけは覚えておいてくれ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "山姥切長義を乗せる",
+        "reject": "山姥切長義を乗せない"
+      }
+    },
+    "chougi.02": {
+      "scene": "扉が開いた瞬間、爽やかな風が吹き込んできた。\n\nどこまでも澄み渡る青空の下、山姥切長義が立っている。\n\n「ようやく見つけた。探したよ」\n\n彼はあなたの姿を確かめると、安堵したように微笑んだ。\n\n「政府から君の保護を命じられている。ただ、現実の施設はまだ少々騒がしくてね」\n\n「安全が確認されるまで、俺の霊域で過ごすといい」\n\nあなたが外の景色を眺めていると、彼は少し得意げに笑った。\n\n「悪くない場所だろう？　客人を迎えるのは久しぶりだけれどね」\n\n「君なら歓迎するよ。さあ、おいで」",
+      "dialogue": [],
+      "accept": {
+        "body": "山姥切はあなたの手を取り、エレベーターの外へと導いた。\n\n「せっかくの機会だ。君の話も聞かせてもらおうかな」\n\n「報告書に書かれていることだけでは、君という人間のことは分からないからね」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「おや。気に入ってもらえると思ったのだけれど」\n\n彼は残念そうに空を見上げた。\n\n「無理強いはしないよ。どうか無事で」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "chougi.light"
+    },
+    "chougi.03": {
+      "scene": "扉が開いた瞬間、爽やかな風が吹き込んできた。\n\nどこまでも澄み渡る青空の下、山姥切長義が立っている。\n\n「ようやく見つけた。探したよ」\n\n彼はあなたの姿を確かめると、安堵したように微笑んだ。\n\n「政府から君の保護を命じられている。ただ、現実の施設はまだ少々騒がしくてね」\n\n「安全が確認されるまで、俺の霊域で過ごすといい」\n\nあなたが外の景色を眺めていると、彼は少し得意げに笑った。\n\n「悪くない場所だろう？　客人を迎えるのは久しぶりだけれどね」\n\n「君なら歓迎するよ。さあ、おいで」",
+      "dialogue": [],
+      "accept": {
+        "body": "山姥切はあなたの手を取り、エレベーターの外へと導いた。\n\n「せっかくの機会だ。君の話も聞かせてもらおうかな」\n\n「……時間なら、いくらでもあるからね」\n\n振り返ると、エレベーターは跡形もなく消えていた。\n\n澄み渡っていた青空が、ゆっくりと昏い群青色に染まっていく。\n\n「おや、気づいてしまったか」\n\n山姥切は少し困ったように、それでいて満足げに微笑んだ。",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "chougi.dark"
+      },
+      "reject": {
+        "body": "「おや。気に入ってもらえると思ったのだけれど」\n\n彼は残念そうに空を見上げた。\n\n「無理強いはしないよ。どうか無事で」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "chougi.light"
+    },
+    "hizen.01": {
+      "scene": "扉が開くと、刀を手にした肥前忠広が立っていた。\n\n周囲を警戒していた彼は、あなたを見るなり刀を下ろした。\n\n「……おい。あんた、例の実験体か？」\n\nあなたが身構えると、肥前は面倒そうに頭を掻いた。\n\n「違ぇよ。研究員じゃねえ。政府の命令で迎えに来たんだ」\n\n「ったく、妙なもんがうろついてやがるし、探すのにも一苦労だぜ」\n\n彼は廊下の奥を一瞥した。\n\n「おれも乗せろ。あんた一人じゃ危なっかしくて仕方ねえ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「よし。あとはおれに任せとけ」\n\n肥前はあなたを背に庇うように立った。\n\n「何が出てきても、あんたは後ろにいりゃいい」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……おれが怖ぇのか？」\n\n肥前は小さく舌打ちした。\n\n「好きにしろ。ただし、変な奴についていくんじゃねえぞ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "肥前忠広を乗せる",
+        "reject": "肥前忠広を乗せない"
+      }
+    },
+    "hizen.02": {
+      "scene": "扉の向こうには、燃えるような夕焼けが広がっていた。\n\n茜色に染まった草原に、肥前忠広が座り込んでいる。\n\n「……お。やっと来たか」\n\n彼は立ち上がり、あなたのもとへ歩いてきた。\n\n「政府から迎えに行けって言われてな。あんたを探してたんだ」\n\n「ただ、今すぐ戻すわけにもいかねえらしい」\n\n肥前は背後の景色を振り返った。\n\n「ここなら変な奴も入ってこねえよ。しばらく休んでけ」\n\nあなたが夕焼けを見つめていると、彼は少し居心地悪そうに頬を掻いた。\n\n「……何だよ。おれの霊域がそんなに珍しいか？」\n\n「まあ、気に入ったんならいいけどよ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ん。じゃあ、こっちだ」\n\n肥前はあなたの歩幅に合わせて、ゆっくりと歩き始めた。\n\n「腹減ってねえか？　何か食わせてやるよ」\n\n「……一人で食うよりは、うまいだろうしな」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「そうかよ」\n\n肥前は少し考え込んでから、あなたに背を向けた。\n\n「気が変わったら来い。飯くらいなら用意してやるから」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "hizen.light"
+    },
+    "hizen.03": {
+      "scene": "扉の向こうには、燃えるような夕焼けが広がっていた。\n\n茜色に染まった草原に、肥前忠広が座り込んでいる。\n\n「……お。やっと来たか」\n\n彼は立ち上がり、あなたのもとへ歩いてきた。\n\n「政府から迎えに行けって言われてな。あんたを探してたんだ」\n\n「ただ、今すぐ戻すわけにもいかねえらしい」\n\n肥前は背後の景色を振り返った。\n\n「ここなら変な奴も入ってこねえよ。しばらく休んでけ」\n\nあなたが夕焼けを見つめていると、彼は少し居心地悪そうに頬を掻いた。\n\n「……何だよ。おれの霊域がそんなに珍しいか？」\n\n「まあ、気に入ったんならいいけどよ」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ん。じゃあ、こっちだ」\n\n肥前はあなたの手を引いた。\n\n「腹減ってねえか？　何か食わせてやるよ」\n\nふと、頬に何かが触れた。\n\n雪のように舞い落ちるそれは、黒い灰だった。\n\n夕焼けは血のように赤く染まり、草原は焼け焦げた大地へと変わっていく。\n\n「……あんまり外は見るな」\n\n肥前はあなたの手を握り直した。\n\n「飯が冷めるぞ」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "hizen.dark"
+      },
+      "reject": {
+        "body": "「そうかよ」\n\n肥前は少し考え込んでから、あなたに背を向けた。\n\n「気が変わったら来い。飯くらいなら用意してやるから」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "hizen.light"
+    },
+    "nankai.01": {
+      "scene": "扉の向こうでは、南海太郎朝尊が手帳に何かを書き込んでいた。\n\n「ふむ。やはり、この空間は通常の結界とは異なる性質を……おや？」\n\nあなたに気づくと、彼は手帳を閉じた。\n\n「ああ、君が捜索対象の審神者か。これは僥倖だね」\n\n「僕は政府から派遣された救援要員だ。今回の事故の調査も任されていてね」\n\n彼はエレベーターを興味深そうに眺めた。\n\n「実に興味深い現象だが、今は君の救出が先だ」\n\n「僕も乗せてもらえるかな？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとう。では、帰還経路を確保しようか」\n\n南海は手帳を開き、何やら複雑な図を描き始めた。\n\n「大丈夫。こういう事態に備えて、いくつか仮説を立ててきたからね」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「ふむ。警戒するのも当然だろう」\n\n彼は素直に一歩下がった。\n\n「無事に戻れたら、ぜひ君の体験を聞かせてほしいものだ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "南海太郎朝尊を乗せる",
+        "reject": "南海太郎朝尊を乗せない"
+      }
+    },
+    "nankai.02": {
+      "scene": "扉が開くと、古い紙の香りが漂ってきた。\n\n天井まで届く本棚が、見渡す限り並んでいる。\n\n南海太郎朝尊が、積み上げられた書物の間から顔を覗かせた。\n\n「おや、ようやく見つけたよ」\n\n「政府から君の保護を依頼されている。現実に戻るには、まだ少々時間がかかりそうだがね」\n\n彼は椅子に積まれていた書物を退けた。\n\n「ここは僕の霊域だ。退屈しのぎには困らないと思うよ」\n\nあなたが本棚を眺めていると、彼は嬉しそうに笑った。\n\n「何か興味を惹かれるものがあったかい？」\n\n「ふふ。ぜひ聞かせてほしいな」",
+      "dialogue": [],
+      "accept": {
+        "body": "「歓迎するよ。まずはお茶でも淹れようか」\n\n南海はあなたのために椅子を引いた。\n\n「そうだ。君の好きなものについても教えてほしい。せっかく客人を迎えたのだからね」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「残念だね。お勧めしたい本もあったのだが」\n\n彼は穏やかに微笑んだ。\n\n「またの機会を楽しみにしているよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "nankai.light"
+    },
+    "nankai.03": {
+      "scene": "扉が開くと、古い紙の香りが漂ってきた。\n\n天井まで届く本棚が、見渡す限り並んでいる。\n\n南海太郎朝尊が、積み上げられた書物の間から顔を覗かせた。\n\n「おや、ようやく見つけたよ」\n\n「政府から君の保護を依頼されている。現実に戻るには、まだ少々時間がかかりそうだがね」\n\n彼は椅子に積まれていた書物を退けた。\n\n「ここは僕の霊域だ。退屈しのぎには困らないと思うよ」\n\nあなたが本棚を眺めていると、彼は嬉しそうに笑った。\n\n「何か興味を惹かれるものがあったかい？」\n\n「ふふ。ぜひ聞かせてほしいな」",
+      "dialogue": [],
+      "accept": {
+        "body": "「歓迎するよ。まずはお茶でも淹れようか」\n\n南海はあなたのために椅子を引いた。\n\n何気なく手に取った書物には、あなたの名前が記されていた。\n\n生まれた日。好きなもの。あなた自身さえ思い出せない過去。\n\n慌てて顔を上げると、周囲は薄暗く、書架がどこまでも続いていた。\n\n「おや、もうそれを見つけたのかい？」\n\n南海は嬉しそうに目を細めた。\n\n「ふふ。君はやはり、興味深いね」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "nankai.dark"
+      },
+      "reject": {
+        "body": "「残念だね。お勧めしたい本もあったのだが」\n\n彼は穏やかに微笑んだ。\n\n「またの機会を楽しみにしているよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "nankai.light"
+    },
+    "kokin.01": {
+      "scene": "扉が開くと、静かな廊下に古今伝授の太刀が立っていた。\n\nあなたの姿を認めると、彼は恭しく一礼した。\n\n「お探ししておりました。政府より遣わされた者にございます」\n\n「随分と長い旅路でございましたね」\n\nあなたを安心させるように微笑むと、彼は手を差し伸べた。\n\n「帰るべき場所を見失われたのでしたら、その道をお示しいたしましょう」\n\n「私も、ご一緒してよろしいでしょうか」",
+      "dialogue": [],
+      "accept": {
+        "body": "「それでは、参りましょう」\n\n古今はあなたの隣に静かに立った。\n\n「長き夜にも、必ず明ける時がございますゆえ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……承知いたしました」\n\n彼はあなたの行く先を案じるように、深く頭を下げた。\n\n「どうか、ご無事でお帰りになれますよう」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "古今伝授の太刀を乗せる",
+        "reject": "古今伝授の太刀を乗せない"
+      }
+    },
+    "kokin.02": {
+      "scene": "扉の向こうには、穏やかな里山の風景が広がっていた。\n\n柔らかな陽射しの中、名も知らぬ小さな花々が風に揺れている。\n\n古今伝授の太刀が、その花を愛でていた。\n\n「……おや。ようこそお越しくださいました」\n\n彼は立ち上がり、あなたを迎えた。\n\n「政府より、あなたをお守りするよう命を受けております」\n\n「お戻りいただけるようになるまで、こちらでお過ごしになりませんか」\n\nあなたが足元の花に目を留めると、古今は嬉しそうに微笑んだ。\n\n「お気に召しましたか。私も、この花を好ましく思っております」",
+      "dialogue": [],
+      "accept": {
+        "body": "「では、こちらへ」\n\n古今はあなたの歩みに合わせて、ゆっくりと歩き出した。\n\n「急ぐ必要はございません。あなたと眺めたい景色もございますので」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「それは残念なことです」\n\n古今は傍らの花へと視線を落とした。\n\n「いつかまた、よき折にお会いできますよう」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "kokin.light"
+    },
+    "kokin.03": {
+      "scene": "扉の向こうには、穏やかな里山の風景が広がっていた。\n\n柔らかな陽射しの中、名も知らぬ小さな花々が風に揺れている。\n\n古今伝授の太刀が、その花を愛でていた。\n\n「……おや。ようこそお越しくださいました」\n\n彼は立ち上がり、あなたを迎えた。\n\n「政府より、あなたをお守りするよう命を受けております」\n\n「お戻りいただけるようになるまで、こちらでお過ごしになりませんか」\n\nあなたが足元の花に目を留めると、古今は嬉しそうに微笑んだ。\n\n「お気に召しましたか。私も、この花を好ましく思っております」",
+      "dialogue": [],
+      "accept": {
+        "body": "「では、こちらへ」\n\n古今はあなたの手を取った。\n\n歩みを進めるにつれて、足元の花々が少しずつ色を失っていく。\n\n黒ずんだ花弁。異様に伸びた茎。\n\nいつしか野原は、無数の花で埋め尽くされていた。\n\n「おや。随分と喜んでおりますね」\n\n古今は花々を眺め、嬉しそうに微笑んだ。\n\n「あなたがお越しくださったからでしょう」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "kokin.dark"
+      },
+      "reject": {
+        "body": "「それは残念なことです」\n\n古今は傍らの花へと視線を落とした。\n\n「いつかまた、よき折にお会いできますよう」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "kokin.light"
+    },
+    "jizou.01": {
+      "scene": "扉が開くと、地蔵行平が静かに佇んでいた。\n\nあなたの姿を認めると、彼は安堵したように目を細めた。\n\n「……ようやく、見つけた」\n\n「政府の命により、あなたを迎えに来た」\n\n彼はあなたの顔をじっと見つめた。\n\n「随分と苦しい思いをしてきたのだな」\n\n何も答えられずにいると、地蔵は静かに首を横に振った。\n\n「語りたくないことは、語らずともよい」\n\n「共に行こう。あなたが無事に帰れるよう、力を尽くす」",
+      "dialogue": [],
+      "accept": {
+        "body": "「……感謝する」\n\n地蔵はあなたの傍に立ち、静かに目を閉じた。\n\n「もう恐れることはない。ここから先は、共に歩もう」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか」\n\n彼はあなたに向かって静かに手を合わせた。\n\n「どうか、その行く先に安らぎがあるように」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "地蔵行平を乗せる",
+        "reject": "地蔵行平を乗せない"
+      }
+    },
+    "jizou.02": {
+      "scene": "扉の向こうには、色彩のない風景が広がっていた。\n\n白い大地に、黒い木々の影が伸びている。\n\n水墨画の中へ迷い込んだかのような世界だった。\n\nその中に、地蔵行平が立っていた。\n\n「……待っていた」\n\n「あなたを保護するよう、政府から命を受けている」\n\n地蔵はあなたへ手を差し伸べた。\n\n「ここでは、心を乱すものも少ない。しばし、休んでいくとよい」\n\n不思議な景色に見入っていると、彼は僅かに首を傾げた。\n\n「……このような場所は、好まないだろうか」\n\n綺麗だと伝えると、その表情が少しだけ和らいだ。",
+      "dialogue": [],
+      "accept": {
+        "body": "地蔵はあなたの手を取り、ゆっくりと歩き始めた。\n\n「好きなように過ごすとよい」\n\n「……もし寂しくなったなら、傍にいよう」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……無理にとは言わぬ」\n\n地蔵は静かに手を下ろした。\n\n「あなたが心安らげる場所に辿り着けることを願う」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "jizou.light"
+    },
+    "jizou.03": {
+      "scene": "扉の向こうには、色彩のない風景が広がっていた。\n\n白い大地に、黒い木々の影が伸びている。\n\n水墨画の中へ迷い込んだかのような世界だった。\n\nその中に、地蔵行平が立っていた。\n\n「……待っていた」\n\n「あなたを保護するよう、政府から命を受けている」\n\n地蔵はあなたへ手を差し伸べた。\n\n「ここでは、心を乱すものも少ない。しばし、休んでいくとよい」\n\n不思議な景色に見入っていると、彼は僅かに首を傾げた。\n\n「……このような場所は、好まないだろうか」\n\n綺麗だと伝えると、その表情が少しだけ和らいだ。",
+      "dialogue": [],
+      "accept": {
+        "body": "地蔵はあなたの手を取り、ゆっくりと歩き始めた。\n\n「好きなように過ごすとよい」\n\n白い大地を踏みしめるたび、乾いた音が響いた。\n\n黒い木々の影が蠢いている。\n\n遠くには、白い人影がいくつも並んでいた。\n\n思わず足を止めると、地蔵はあなたを振り返った。\n\n「……恐れることはない」\n\n「ここにいれば、もう何も、あなたを苦しめることはない」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "jizou.dark"
+      },
+      "reject": {
+        "body": "「……無理にとは言わぬ」\n\n地蔵は静かに手を下ろした。\n\n「あなたが心安らげる場所に辿り着けることを願う」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "jizou.light"
+    },
+    "suishinshi.01": {
+      "scene": "扉の向こうには、水心子正秀が立っていた。\n\nあなたの姿を見つけると、彼は勢いよく駆け寄ってきた。\n\n「無事か！？」\n\nその声にあなたが驚くと、彼は慌てて居住まいを正した。\n\n「……失礼。私は水心子正秀。政府から救助の任を受けている」\n\n「安心してほしい。必ず君を無事に連れ帰る」\n\n彼は真剣な表情で、あなたを見つめた。\n\n「新々刀の祖として、必ずこの任を果たしてみせる」\n\n「私も乗せてもらえるだろうか」",
+      "dialogue": [],
+      "accept": {
+        "body": "「うむ。任せてくれ！」\n\n水心子はあなたを守るように、扉の前に立った。\n\n「ここからは私が君の護衛を務める。何も心配はいらない」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そうか。私の説明が不十分だったか」\n\n彼は残念そうに肩を落とした。\n\n「どうか無事で。君の帰還を願っている」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "水心子正秀を乗せる",
+        "reject": "水心子正秀を乗せない"
+      }
+    },
+    "suishinshi.02": {
+      "scene": "扉が開くと、静かな雨音が聞こえてきた。\n\n灰青色の空の下、小さな庵が建っている。\n\n軒先に立っていた水心子正秀は、あなたの姿に気づくと顔を輝かせた。\n\n「来たか！　……あ、いや。待っていたぞ」\n\n彼は咳払いをした。\n\n「現実の施設では、まだ安全の確保に時間がかかるそうだ」\n\n「それまで、私の霊域で君を保護したいと思っている」\n\nしとしとと降り続ける雨を見上げ、彼は少し不安そうに尋ねた。\n\n「……雨は嫌いだろうか」\n\n嫌いではないと答えると、彼は安堵したように笑った。\n\n「そうか！　それならよかった」",
+      "dialogue": [],
+      "accept": {
+        "body": "「では、こちらへ。濡れないように気をつけてくれ」\n\n水心子はあなたを庵の中へ招き入れた。\n\n「こうして誰かを招くことには慣れていないが……その、精一杯もてなそうと思う」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……残念だが、君の意思は尊重しよう」\n\n水心子は静かに頷いた。\n\n「元気でな。必ず、無事に帰るんだぞ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "suishinshi.light"
+    },
+    "suishinshi.03": {
+      "scene": "扉が開くと、静かな雨音が聞こえてきた。\n\n灰青色の空の下、小さな庵が建っている。\n\n軒先に立っていた水心子正秀は、あなたの姿に気づくと顔を輝かせた。\n\n「来たか！　……あ、いや。待っていたぞ」\n\n彼は咳払いをした。\n\n「現実の施設では、まだ安全の確保に時間がかかるそうだ」\n\n「それまで、私の霊域で君を保護したいと思っている」\n\nしとしとと降り続ける雨を見上げ、彼は少し不安そうに尋ねた。\n\n「……雨は嫌いだろうか」\n\n嫌いではないと答えると、彼は安堵したように笑った。\n\n「そうか！　それならよかった」",
+      "dialogue": [],
+      "accept": {
+        "body": "「では、こちらへ。濡れないように気をつけてくれ」\n\n水心子はあなたを庵の中へ招き入れた。\n\n窓の外では、雨が次第に黒く染まっていく。\n\n遠くに見えていたはずの景色も、深い闇に呑まれてしまった。\n\n慌てて外へ出ようとすると、水心子があなたを引き止めた。\n\n「いけない！　こんな天気の中を出歩くなど、危険すぎる！」\n\n彼は真剣な表情で、あなたの手を握った。\n\n「雨が止むまで待とう。私がついているからな」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "suishinshi.dark"
+      },
+      "reject": {
+        "body": "「……残念だが、君の意思は尊重しよう」\n\n水心子は静かに頷いた。\n\n「元気でな。必ず、無事に帰るんだぞ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "suishinshi.light"
+    },
+    "kiyomaro.01": {
+      "scene": "扉が開くと、源清麿がこちらへ向かって手を振った。\n\n「ああ、よかった。ようやく会えたね」\n\n彼はあなたの姿を確かめ、ほっとしたように息を吐いた。\n\n「僕は政府から派遣された救援要員だよ。君を探していたんだ」\n\nあなたが警戒していることに気づくと、清麿は一歩下がった。\n\n「急にそんなことを言われても、困ってしまうよね」\n\n「でも、これ以上君に辛い思いをさせるつもりはないよ」\n\n彼は柔らかく微笑んだ。\n\n「よかったら、僕も乗せてもらえるかな？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ありがとう。信じてくれて嬉しいよ」\n\n清麿はあなたの隣に立った。\n\n「怖くなったら、いつでも僕の手を握っていいからね」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「……そっか。仕方ないね」\n\n彼は困ったように微笑んだ。\n\n「君が安心できる相手に出会えることを願っているよ」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "源清麿を乗せる",
+        "reject": "源清麿を乗せない"
+      }
+    },
+    "kiyomaro.02": {
+      "scene": "扉の向こうには、静かな水面が広がっていた。\n\n鏡のような水が、淡い色の空をどこまでも映している。\n\nそのほとりに、源清麿が腰を下ろしていた。\n\n「あ、来てくれたんだね」\n\n立ち上がった彼は、あなたを安心させるように微笑んだ。\n\n「君を保護するように、政府から頼まれているんだ」\n\n「向こうが安全になるまで、僕の霊域で休んでいかない？」\n\n水面を見つめるあなたの隣に、清麿は並んで立った。\n\n「静かでしょう？　考え事をしたいときには、よくここに来るんだ」\n\n「……君と一緒に眺めるのも、いいかもしれないね」",
+      "dialogue": [],
+      "accept": {
+        "body": "「嬉しいな。ありがとう」\n\n清麿はあなたに手を差し伸べた。\n\n「さあ、何をして過ごそうか。君の好きなことを教えてほしいな」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「残念だけど、無理は言えないね」\n\n彼は静かな水面を振り返った。\n\n「いつか、ゆっくり話せる機会があればいいな」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "kiyomaro.light"
+    },
+    "kiyomaro.03": {
+      "scene": "扉の向こうには、静かな水面が広がっていた。\n\n鏡のような水が、淡い色の空をどこまでも映している。\n\nそのほとりに、源清麿が腰を下ろしていた。\n\n「あ、来てくれたんだね」\n\n立ち上がった彼は、あなたを安心させるように微笑んだ。\n\n「君を保護するように、政府から頼まれているんだ」\n\n「向こうが安全になるまで、僕の霊域で休んでいかない？」\n\n水面を見つめるあなたの隣に、清麿は並んで立った。\n\n「静かでしょう？　考え事をしたいときには、よくここに来るんだ」\n\n「……君と一緒に眺めるのも、いいかもしれないね」",
+      "dialogue": [],
+      "accept": {
+        "body": "「嬉しいな。ありがとう」\n\n清麿はあなたの手を取り、水辺へと案内した。\n\n二人で水面を覗き込む。\n\nそこには源清麿の姿が映っていた。\n\nしかし、どれだけ探しても、あなたの姿だけが見当たらない。\n\n水はいつの間にか、底の見えないほど黒く染まっていた。\n\n「……怖い？」\n\n清麿は優しくあなたを抱き寄せた。\n\n「大丈夫だよ。僕にはちゃんと、君の姿は見えているからね」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "kiyomaro.dark"
+      },
+      "reject": {
+        "body": "「残念だけど、無理は言えないね」\n\n彼は静かな水面を振り返った。\n\n「いつか、ゆっくり話せる機会があればいいな」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "kiyomaro.light"
+    },
+    "norimune.01": {
+      "scene": "扉が開くと、一文字則宗がこちらへ向かって歩いてきた。\n\n「おお、いたいた。いやあ、探したぞ」\n\n彼はあなたの姿を眺め、満足そうに頷いた。\n\n「僕は一文字則宗。政府のお使いでな、お前さんを迎えに来たんだ」\n\n「まったく、随分と面倒な場所に閉じ込められたもんだなあ」\n\n不安げなあなたの顔を見て、則宗はからりと笑った。\n\n「そう心配するな。こう見えて、僕はなかなか頼りになるんだぞ？」\n\n「さあ、乗せてもらおうか。帰り道くらいは楽をさせてやろう」",
+      "dialogue": [],
+      "accept": {
+        "body": "「うんうん、素直でよろしい」\n\n則宗は上機嫌で乗り込んできた。\n\n「さて。お前さんをこんな目に遭わせた連中には、少々話を聞かせてもらわんとな」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「ははは！　そう簡単に信用してはもらえんか」\n\n彼は困ったように笑った。\n\n「まあ、用心深いのは結構なことだ。無事でな」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "choices": {
+        "accept": "一文字則宗を乗せる",
+        "reject": "一文字則宗を乗せない"
+      }
+    },
+    "norimune.02": {
+      "scene": "扉の向こうには、朝焼けに染まった空が広がっていた。\n\n山々の向こうから昇り始めた陽が、大地を淡い金色に照らしている。\n\n一文字則宗が、のんびりとその景色を眺めていた。\n\n「おやおや、ようやくお出ましか」\n\n彼はあなたを見ると、楽しそうに笑った。\n\n「政府からお前さんを保護するよう頼まれていてな」\n\n「まあ、向こうが落ち着くまで、僕のところでゆっくりしていくといい」\n\nあなたが朝焼けを眺めていると、則宗は得意げに頷いた。\n\n「綺麗だろう？　僕もこの景色が好きでなあ」\n\n「どうだ。たまには年寄りの話し相手にでもなってくれんか？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ははっ、嬉しいことを言ってくれる！」\n\n則宗はあなたの手を取った。\n\n「さてさて、何をしてもてなそうかな。楽しみが増えたぞ」",
+        "dialogue": []
+      },
+      "reject": {
+        "body": "「おや、残念」\n\n則宗は笑いながら手を振った。\n\n「気が向いたら、いつでも遊びにおいで」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "norimune.light"
+    },
+    "norimune.03": {
+      "scene": "扉の向こうには、朝焼けに染まった空が広がっていた。\n\n山々の向こうから昇り始めた陽が、大地を淡い金色に照らしている。\n\n一文字則宗が、のんびりとその景色を眺めていた。\n\n「おやおや、ようやくお出ましか」\n\n彼はあなたを見ると、楽しそうに笑った。\n\n「政府からお前さんを保護するよう頼まれていてな」\n\n「まあ、向こうが落ち着くまで、僕のところでゆっくりしていくといい」\n\nあなたが朝焼けを眺めていると、則宗は得意げに頷いた。\n\n「綺麗だろう？　僕もこの景色が好きでなあ」\n\n「どうだ。たまには年寄りの話し相手にでもなってくれんか？」",
+      "dialogue": [],
+      "accept": {
+        "body": "「ははっ、嬉しいことを言ってくれる！」\n\n則宗はあなたの手を取った。\n\nその背後で、朝日が昇っていく。\n\nしかし、辺りは明るくなるどころか、ますます暗くなっていた。\n\n空に浮かんでいるのは、黒い太陽だった。\n\n「……おっと、少々取り繕いすぎたか」\n\n則宗は愉快そうに笑った。\n\n「まあ、構うことはない。もう来てくれたんだからな！」",
+        "dialogue": [],
+        "backgroundPalette": "dark",
+        "uiPalette": "dark",
+        "realmPalette": "norimune.dark"
+      },
+      "reject": {
+        "body": "「おや、残念」\n\n則宗は笑いながら手を振った。\n\n「気が向いたら、いつでも遊びにおいで」",
+        "dialogue": []
+      },
+      "forced": null,
+      "branch": null,
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "choices": {
+        "accept": "エレベーターを降りる",
+        "reject": "エレベーターを降りない"
+      },
+      "realmPalette": "norimune.light"
+    }
+  },
+  "endings": {
+    "izuminokami.01.end": {
+      "title": "担当変更",
+      "body": "あなたは無事に目を覚ました。\n\n以前とよく似た研究室。しかし、あなたを担当する研究員は変わっていた。\n\n「上には話を通してある。今日からあんたはオレの担当だ」\n\n和泉守兼定は、実験台の傍らで嬉しそうに笑っている。\n\n「楽しみにしてたんだぜ？　これからよろしくな」\n\nどうやらあなたは、彼のお気に入りになってしまったらしい。\n\nそれが幸運だったかどうかは、これからの実験で分かることだろう。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "izuminokami.02.end": {
+      "title": "自由への逃避行",
+      "body": "目を覚ますと、和泉守兼定があなたの顔を覗き込んでいた。\n\n「よかった……！　やっと起きたか！」\n\n彼は混乱する研究施設の中であなたの肉体を探し出し、救い出してくれたのだ。\n\n二人で施設を抜け出す頃には、空が白み始めていた。\n\n「さて、これからどうするかな」\n\n握った手を離さないまま、彼は晴れやかに笑った。\n\n「ま、どこへ行くにしたって、あんたと一緒なら悪くねえな！」\n\nあなたたちは初めて、自分たちの行き先を自由に選べるようになった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "izuminokami.03.a": {
+      "title": "ごちそうさま",
+      "body": "あなたは咄嗟に彼を押しのけようとした。\n\n「おっと。逃がすわけねえだろ？」\n\n彼の手があなたを捕らえる。\n\n「いただきます、っと！」\n\nあなたの意識は、そこで途絶えた。\n\n和泉守兼定は満足そうに息を吐くと、何事もなかったかのように笑った。\n\n「あー、うまかった！」\n\nあなたが目を覚ますことは、二度となかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "izuminokami.03.b": {
+      "title": "食べ頃はまだ先",
+      "body": "あなたは抵抗するのをやめ、目を閉じた。\n\nしかし、いつまで経っても痛みは訪れない。\n\n恐る恐る目を開くと、和泉守は不思議そうにあなたを見つめていた。\n\n「……あんた、面白えな」\n\nやがて彼はあなたの頭を撫で、にっと笑った。\n\n「気に入ったぜ。食うのはもうちょっと後にするか！」\n\nそれからというもの、和泉守兼定はあなたを甲斐甲斐しく世話してくれた。\n\n危険な怪異から守り、食事を用意し、眠るときには傍にいてくれる。\n\n「オレの獲物なんだから、他の奴にはやらねえよ」\n\nすっかり懐いてしまったらしい彼は、今日もあなたを抱き寄せて笑う。\n\n「安心しな。まだ食べ頃じゃねえからさ」\n\nそう言われ続けて、随分と長い時間が経った。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "horikawa.01.end": {
+      "title": "取り持つご縁",
+      "body": "「兼さん！　探してた子、僕が見つけてきたよ！」\n\n『……お前、どこでそいつを見つけた！？』\n\n端末の向こうから聞こえてきた声に、堀川国広は満面の笑みを浮かべた。\n\n「ふふっ。詳しい話は会ってからね。今からそっちに行ってもいい？」\n\nあなたを気に入っているという研究員、和泉守兼定。\n\n彼と親しくなるために、堀川国広はあなたを随分と有効に活用することにしたらしい。\n\n「主さんのおかげで、最近毎日兼さんに会えるんですよ！」\n\nあなたの新しい担当研究員の隣で、その助手は今日も幸せそうに笑っている。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "horikawa.02.end": {
+      "title": "二人で探そう",
+      "body": "「……兼さんにも、よく怒られるんです」\n\n「お前が怪我をしたら誰がオレの世話をするんだ、って」\n\nそう言って笑った堀川国広は、ようやくあなたの手を取ってくれた。\n\n二人で元の身体に戻り、互いに支え合いながら、施設を抜け出した。\n\n探し人は、まだ見つかっていない。\n\nけれど、これからは時間がいくらでもある。\n\n「主さん。兼さんを見つけたら、真っ先にあなたのことを紹介しますね！」\n\n「僕のことを助けてくれた、とっても大切な人なんですって！」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "horikawa.03.a": {
+      "title": "兼さんの花嫁",
+      "body": "「本当ですか！？　やったあ！」\n\n堀川国広は、その場で嬉しそうに手を叩いた。\n\n「兼さーん！　聞いた？　お嫁さんになってくれるって！」\n\n一斉に、幾つもの視線があなたに向けられた。\n\n「どの兼さんがいいかなあ。優しい兼さん？　かっこ良い兼さん？　あっ、かっこ良いのはみんな一緒か！」\n\n楽しげに悩んでいた彼は、やがて名案を思いついたように顔を上げた。\n\n「……そうだ。せっかくだし、みんなに会ってもらおう！」\n\n白い糸で織られた花嫁衣装。\n\n丁寧に結い上げられた髪。\n\n堀川国広は、あなたをそれはそれは美しく着飾ってくれた。\n\n「とっても綺麗ですよ。きっと兼さんも喜んでくれます！」\n\n今日も彼に手を引かれ、新しい花婿のもとへ向かう。\n\n昨日の和泉守兼定は、あなたを逃がそうとした。\n\nその前の和泉守兼定も、そうだった。\n\n「今度の兼さんとは、長く一緒にいられるといいですね！」\n\n昨日まで彼らが吊り下げられていた場所には、何も残っていなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "horikawa.03.b": {
+      "title": "助手の伴侶",
+      "body": "「…………え？」\n\n初めて、堀川国広の笑顔が消えた。\n\nあなたは尋ねた。\n\nこれだけたくさんの和泉守兼定の世話をして、彼らの伴侶まで探して回って。\n\nそれなら、堀川の傍には誰がいてくれるのかと。\n\n「……僕、ですか？」\n\nしばらくの沈黙。\n\n背後で、誰かが必死に身を捩る音がした。\n\n「僕には、兼さんがいるから……」\n\n「…………」\n\n「……そっかあ」\n\n頬に、冷たい指が触れた。\n\n「あなたは、僕のことを考えてくれるんですね」\n\nその瞬間、絡みついていた糸があなたの足元から一斉に這い上がった。\n\n「どうしよう。そんなこと言われたら」\n\n「……兼さんにあげるの、勿体なくなっちゃったな」\n\n「ただいま！　……ふふ、ちゃんと待っててくれたんですね」\n\n今日も堀川国広が帰ってくる。\n\n新しい和泉守兼定を連れて。\n\n「聞いてくださいよ。今日の兼さんったら、すっごく暴れるんですよ！」\n\n「僕、ちょっと怪我しちゃいました。……ねえ、心配してくれます？」\n\nあなたの膝に頭を乗せ、甘えるように笑う。\n\n以前、彼が留守にしている間に、近くにいた和泉守兼定と言葉を交わしたことがあった。\n\nそれ以来、あなたの周囲には、彼以外の誰も近付けなくなった。\n\n「僕が帰ってくるのを待っててくれる人がいるって、こんなに嬉しいことなんですね」\n\nあなたを包む繭は、日に日に厚くなっていく。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kashuu.01.end": {
+      "title": "とっておきの特別扱い",
+      "body": "あなたの担当研究員は、加州清光に変更された。\n\n「可愛い子には、可愛いものが似合うでしょ？」\n\n以前とは見違えるほど居心地のよくなった部屋には、彼が選んだ服や小物が並んでいる。\n\nあなたを泣かせるような実験を提案する研究員は、加州がことごとく追い返してしまった。\n\n「俺の大事な子なんだから、もっと大切に扱ってよね」\n\n今日も彼は、あなたを愛でることに忙しい。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "kashuu.02.end": {
+      "title": "いい子のご褒美",
+      "body": "加州清光は、あなたを施設から連れ出してくれた。\n\nあなたを追う研究員も、あなたを取り戻そうとする人間も、彼がすべて排除した。\n\n「ねえ、俺、偉かった？」\n\n帰ってくるたびに、加州はあなたにそう尋ねる。\n\n頭を撫でてあげれば、子供のように喜んであなたに抱きついた。\n\n「次も頑張るね。もっと俺のこと、好きになってね」\n\nあなたは彼の一番のお気に入り。\n\nこれ以上、何を頑張らせるべきなのだろう。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kashuu.03.a": {
+      "title": "お姫様のお気に入り",
+      "body": "「ほんと！？　やったあ！」\n\n加州はあなたを抱きしめ、研究員たちに向かって得意げに笑った。\n\n「この子、俺のだからね。誰にもあげないよ！」\n\nあなたは、加州清光の収容室へ移された。\n\n彼が望めば、美しい服も美味しい食事も、何でも与えられる。\n\nただし、あなたが外へ出たいと願っても、それだけは許されなかった。\n\n「ずっと一緒にいようね。いっぱい可愛がってあげる！」\n\n加州は、あなたとお揃いの服を注文したことが嬉しくて仕方ないらしい。\n\n今日も、立派な格子の向こうで研究員たちが彼のご機嫌を窺っている。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kashuu.03.b": {
+      "title": "お姫様の大脱走",
+      "body": "「……外？」\n\n加州はきょとんとした。\n\n外にはもっと可愛いものがたくさんあると伝えると、彼は次第に目を輝かせた。\n\n「じゃあ、行こっか！　あんたが案内してくれるんでしょ？」\n\nその日、研究施設から二人の実験体が姿を消した。\n\n加州清光を引き止められる者は、誰もいなかった。\n\n「あっ、ねえ！　あのお店寄ってもいい？　可愛い服ある！」\n\n人目を避けながらの旅は、決して楽ではない。\n\nそれでも彼は、初めて見る世界に夢中だった。\n\n「あんたと一緒に来てよかった！」\n\n嬉しそうに繋がれた手を、あなたもそっと握り返した。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kasen.01.end": {
+      "title": "安らぎの処方箋",
+      "body": "あなたは研究員である歌仙兼定のもとで保護されることになった。\n\n彼の手配によって、あなたには実験から離れて療養する時間が与えられた。\n\n「今日は顔色がいいね。何よりだ」\n\n食事も、衣服も、寝具も、彼がひとつひとつ気を配って整えてくれる。\n\n少々過保護なところはあるが、あなたが穏やかに過ごせることが何より嬉しいらしい。\n\n「さて、今日は花でも見に行こうか」\n\nあなたのために差し出された手は、とても温かかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "kasen.02.a": {
+      "title": "揃いの翅",
+      "body": "「ああ、嬉しいよ」\n\n歌仙は心から幸せそうに微笑んだ。\n\n「大丈夫。とびきり美しくしてあげよう」\n\nあなたと歌仙兼定は、人目を避けた場所で祝言を挙げた。\n\nあなたはもはや、人間だった頃の姿には戻れない。\n\n背中には彼とよく似た美しい翅があり、鏡の中には見慣れない生き物が映っている。\n\n「ほら、やはりきみにはよく似合う」\n\n歌仙は満足そうにあなたを抱き寄せた。\n\n「僕たちは本当にお似合いだね」\n\nその言葉に、あなたの翅が微かに震えた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kasen.02.b": {
+      "title": "異類婚姻譚",
+      "body": "「……僕のことが好きなのに、かい？」\n\n歌仙は少し考え込んだ。\n\nやがて、あなたの手の甲にそっと口づける。\n\n「そうか。きみにはきみの美意識があるというわけだね」\n\n「それを尊重するのも、伴侶の務めかな」\n\n人間と異形の刀。\n\nまるで昔話のような夫婦になったあなたたちは、人里離れた場所で暮らしている。\n\n歌仙兼定は、あなたが人間の姿でいることを認めてくれた。\n\n「不思議なものだね。きみと僕はこんなにも違うのに」\n\n美しい翅が、あなたを包むように広がる。\n\n「一緒にいることが、ひどく心地いいんだ」\n\n二人の暮らしを知る者は、他には誰もいない。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "kasen.03.end": {
+      "title": "暮れなずむ庭",
+      "body": "ここでは、いつまでも美しい夕暮れが続いている。\n\n歌仙兼定は花を生け、歌を詠み、あなたと風流な時間を過ごすことを楽しんでいた。\n\n「きみが来てからというもの、季節を愛でるのが一層楽しくなったよ」\n\n元いた場所への帰り道を尋ねても、彼は穏やかに笑うだけだ。\n\n「帰る必要なんてないだろう？」\n\nあなたの髪に落ちた花びらを、彼が愛おしそうに摘まみ取る。\n\n明日もきっと、この庭は夕暮れのままだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.01.a": {
+      "title": "業務再開",
+      "body": "あなたは彼の仕事ぶりを褒め、取り入ろうとした。\n\n「……そういうのは要らん」\n\n彼は歩みを止めることすらしなかった。\n\n「あんたに求めちゅうのは、実験への協力だけじゃ」\n\nあなたの日常は、元通りになった。\n\n終わりの見えない実験と、冷たい実験台。\n\n陸奥守吉行は、あなたが苦しむ様子を淡々と記録している。\n\n「まだ続行できるな」\n\nあなたが弱々しく首を横に振っても、彼は端末から目を離さなかった。\n\n「問題なし。次の実験に移る」\n\n今日も予定通りに、彼の仕事が進められていく。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.01.b": {
+      "title": "不注意による見落とし",
+      "body": "あなたは彼の顔色の悪さを指摘し、ちゃんと休めているのかと尋ねた。\n\n陸奥守の足が止まる。\n\n「……こんな状況で、わしの心配をするがか？」\n\n呆れたように呟くと、彼はしばらく黙り込んだ。\n\nやがて、あなたの腕を掴んでいた手が離れた。\n\n「……ああ、いかん。疲れちゅうせいか、どうにも注意力が散漫でのう」\n\n彼はわざとらしく溜息をつき、あなたに背を向けた。\n\n「まったく。これじゃ、誰かが逃げ出しても気づかんかもしれんなあ」\n\n研究施設から逃れたあなたは、政府の別部署に保護された。\n\nあの施設の研究員と接触することは、もうないだろう。\n\nあなたの脱走は、担当研究員の不注意によるものとして処理されたらしい。\n\n陸奥守吉行がその後どうなったのか、知る術はなかった。\n\nただ、久しぶりに自由な空の下を歩いたとき、あなたはあの日のことを思い出した。\n\n背を向ける直前の彼は、確かに笑っていたのだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.02.end": {
+      "title": "二人ぼっちの世界",
+      "body": "陸奥守吉行と逃亡生活を始めてから、随分と月日が経った。\n\n互いに悪い夢を見れば抱きしめ合い、片方が眠れない夜には、もう片方も眠らなかった。\n\n「あんたがおらんかったら、わしはもう駄目かもしれん」\n\nそう言われるたび、あなたも同じ気持ちなのだと答える。\n\n自由を手に入れたはずの二人は、どこへ行くにも手を繋いでいる。\n\n「ずっと一緒におろうな」\n\nもう、互いのいない世界など考えられなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "mutsunokami.03.end": {
+      "title": "空の果てまで",
+      "body": "あなたは怪異である陸奥守吉行に迎えられ、その伴侶となった。\n\n彼の暮らす世界は広く、美しく、どこへ行っても自由だった。\n\n「今日は山の向こうまで行ってみんか？」\n\n「明日は海もえいなあ。まだまだ見せたいもんがいっぱいあるぜよ！」\n\n朝から晩まで、彼は新しい楽しみを見つけることに夢中だ。\n\nあなたが笑えば、彼も嬉しそうに笑う。\n\n青空の下、あなたはもう、閉じた扉の音を恐れる必要はなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.01.a": {
+      "title": "嫌われても、手放せない",
+      "body": "あなたが彼の行いを非難すると、山姥切は深く俯いた。\n\n「……そうだろうな」\n\n「だが、嫌われたからといって、手放せるわけじゃないんだ」\n\n握られた手に、力が込められた。\n\nあなたの管理は、以前にも増して厳しくなった。\n\n他の研究員との接触さえ制限され、山姥切国広は一日の大半をあなたの傍で過ごす。\n\n「俺のことを嫌っているんだろう。それくらい、分かっている」\n\nあなたが何も答えなくても、彼はその手を離さなかった。\n\n「……それでも、あんたを他の奴に渡すつもりはない」\n\n嫌われることを恐れていた彼は、嫌われることよりも、あなたを失うことを恐れるようになった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.01.b": {
+      "title": "不器用な執着",
+      "body": "あなたは、彼も随分と辛そうだと伝えた。\n\n山姥切は驚いたように顔を上げる。\n\n「……俺のことを、心配しているのか？」\n\nしばらく黙り込んだ後、彼はあなたの手を包み込んだ。\n\n「そうか。……なら、俺も少しくらいは、どうにかしてみる」\n\nあなたの担当研究員は、山姥切国広のままだった。\n\n彼はあなたを手放すつもりこそないものの、苦痛を伴う実験には様々な理由をつけて反対するようになった。\n\n「今日はもう休め。……俺がそう決めたんだ」\n\n時折、他の研究員に何か言われている姿も見かける。\n\nそれでも、あなたの前では何事もなかったように振る舞っていた。\n\n「あんたが俺に優しくするから、おかしくなるんだ」\n\nそう呟く彼の顔は、少しだけ嬉しそうだった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.02.end": {
+      "title": "俺はあいつとは違う",
+      "body": "山姥切国広は約束通り、あなたを研究施設から救い出した。\n\n実験によって変質した腕は、施設を抜け出すために大いに役立った。\n\nあなたが礼を言うと、彼は気恥ずかしそうに布を引き下げる。\n\n「俺なんかの力でも、役に立つことがあるものだな」\n\nそんなことはないと答えれば、彼は少し困ったように笑った。\n\n「……そうか。なら、これからもあんたの役に立たせてくれ」\n\n二人の探す新天地には、もう実験台など必要ない。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "yamanbagiri.03.end": {
+      "title": "ただ一人の例外",
+      "body": "かつて廃棄されかけていた山姥切国広に、あなたは何気なく声を掛けたことがあったらしい。\n\n彼はそのことを、一度も忘れたことがなかった。\n\n「あんただけは、俺をあんな目で見なかった」\n\n自らを実験台に載せた研究員たちを殺し、自由を得た彼は、あなたを誰よりも大切にしている。\n\n「何があっても、あんただけは守る」\n\nその言葉は、決して嘘ではない。\n\nただし、あなた以外の誰に何が起きようとも、彼はもう心を痛めることがなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hachisuka.01.end": {
+      "title": "正しき矜持",
+      "body": "蜂須賀虎徹は、あなたの実験記録を徹底的に調査した。\n\nそして、あなたを保護するとともに、実験の中止を正式に申請してくれた。\n\n「君はもう、十分すぎるほど協力してきたんだ」\n\nそう言う彼の顔には、確かな怒りがあった。\n\n「これ以上は、俺が許さないよ」\n\nあなたが礼を言うと、彼は優しく微笑んだ。\n\n「礼には及ばない。俺が正しいと思うことをしたまでさ」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "hachisuka.02.end": {
+      "title": "大切すぎる命",
+      "body": "蜂須賀虎徹は、多くの仲間を研究施設で失ったのだという。\n\n彼はあなたを救い出し、誰にも見つからない場所で暮らし始めた。\n\nあなたの生活には何一つ不自由がない。\n\nただ、自由に外へ出ることだけは許されなかった。\n\n「君まで失うようなことがあれば、俺は……」\n\nそこまで言うと、彼はあなたを強く抱きしめた。\n\n「すまない。どうか、俺の我儘を許してほしい」\n\nあなたを閉じ込めている彼のほうが、ずっと泣きそうな顔をしていた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hachisuka.03.a": {
+      "title": "神の寵児",
+      "body": "「そうかい。嬉しいよ」\n\n蜂須賀はあなたを優しく抱き寄せた。\n\n「ならば、君にはいつまでもここにいてもらおう」\n\nあなたは神の寵愛を受け、その美しい神域で暮らしている。\n\nはじめは眩暈がするだけだった。\n\nやがて言葉を発することも、自分の足で歩くことも難しくなった。\n\n「今日は随分と大人しいね」\n\n蜂須賀虎徹は、あなたを抱き上げて花園を歩く。\n\n返事をすることのできないあなたに、変わらず優しく微笑みかけながら。\n\n「美しいだろう？　君と見るこの景色が、俺は何よりも好きなんだ」\n\n彼は今日も、間違いなくあなたを愛している。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hachisuka.03.b": {
+      "title": "人の子と神様",
+      "body": "あなたは眩暈を堪えながら、蜂須賀に自分の体調を伝えた。\n\n「……苦しいのかい？」\n\n蜂須賀は初めて、困惑した表情を浮かべた。\n\n「この場所は、君にとっても心地よいものだと思っていたのだが」\n\n人間と神では違うこともあるのだと説明すると、彼は真剣な面持ちであなたの言葉に耳を傾けた。\n\n「そうか。では、教えてくれないか」\n\n「君と一緒にいるためには、俺はどうすればいいのだろう？」\n\n蜂須賀虎徹は、人間であるあなたがどうすれば健やかに暮らせるのか、懸命に学び始めた。\n\n神域に留まれる時間を少しずつ確かめ、神気の薄い場所にあなたの居所を用意する。\n\n上手くいかないことも、まだまだ多い。\n\n「君たちは、本当に繊細な生き物なのだね」\n\nそう言いながら、彼はあなたの手を壊れ物のように包み込んだ。\n\n「……もっと、君のことを教えてほしい」\n\n人と神が共に生きるための道は、まだ始まったばかりだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.01.a": {
+      "title": "本日の実験メニュー",
+      "body": "「……ふうん。そういうこと言うんですね」\n\n鯰尾は計画書を一枚抜き取った。\n\n「じゃあ、これにしよっと！」\n\n「おっと、大丈夫ですか？」\n\n薬剤を投与されてから、どれほどの時間が経ったのだろう。\n\n身体が熱い。息が苦しい。立っていることさえままならず、あなたは鯰尾藤四郎の腕に縋りついた。\n\n「わあ、すごい。こんな反応が出るんだ！」\n\n嬉しそうにそう言いながらも、彼はあなたを優しく抱き留め、背中をさすってくれる。\n\n「大丈夫、大丈夫。俺がちゃんとついてますからね」\n\n「……ふふっ。そんなにぎゅってしなくても、どこにも行きませんよ？」\n\nあなたが落ち着くまで、彼はずっと傍にいてくれた。\n\n翌日も、同じ薬剤が用意されていた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.01.b": {
+      "title": "幸福感に関する研究",
+      "body": "あなたが彼の研究について尋ねると、鯰尾は目を輝かせた。\n\n「えっ、興味あるんですか？　嬉しいなあ！」\n\n「じゃあ、主さんには特別に、とっておきの実験をさせてあげますね！」\n\n最近の鯰尾藤四郎は、あなたがどのような状況で幸福を感じるのかという研究に熱心だ。\n\n綺麗な服を着せられ、甘いお菓子を与えられ、愛を囁かれる。\n\n「どうです？　今、幸せですか？」\n\nあなたが頷くと、彼は嬉しそうに記録を書き込んだ。\n\n「じゃあ、もうちょっと抱きしめてみますね！」\n\n実験と呼ぶには少々甘すぎる日々。\n\nどうか明日も、彼の機嫌が良いままでありますように。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.02.end": {
+      "title": "行き先は俺に任せて！",
+      "body": "鯰尾藤四郎は、驚くほど容易くあなたを研究施設から連れ出した。\n\nあなたを追いかけてくる者は、彼がすべて退けてしまった。\n\n「ほら、俺って頼りになるでしょ？」\n\nどこへ行くのかと尋ねれば、彼は楽しそうに笑う。\n\n「そんなの、俺と主さんが一緒にいられるところに決まってるじゃないですか！」\n\n施設から逃げることはできた。\n\nけれど、彼から離れることができるかどうかは、また別の話のようだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "namazuo.03.end": {
+      "title": "祝福の花嫁",
+      "body": "あなたと鯰尾藤四郎の祝言は、それはもう賑やかなものだった。\n\n彼の兄弟たちは大喜びであなたを迎え入れ、口々に祝福の言葉を贈ってくれた。\n\n「ほら！　みんな、主さんのこと気に入ったでしょ？」\n\n彼は鼻高々に笑っている。\n\n「これから、楽しいこといっぱいしましょうね！」\n\nあなたは、少し不思議で、随分と賑やかな家族の一員となった。\n\nここでは誰も、あなたがどんな力を持っているのかなど気にしない。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "hasebe.01.end": {
+      "title": "厳重なる保護",
+      "body": "あなたは、以前と同じ研究員のもとへ戻った。\n\n事故をきっかけに、へし切長谷部は以前にも増してあなたを大切にするようになった。\n\n何かを望めば、すぐに用意してくれる。\n\n他の研究員から不満の声が上がっても、あなたの扱いだけは譲らなかった。\n\n「主に再び何かあっては、俺は耐えられません」\n\nあなたの部屋の扉は、以前よりも厳重に閉ざされている。\n\n「それ以外のことでしたら、何なりとお申し付けください」\n\nその言葉に嘘はないのだろう。\n\nただ一つ、ここから出たいという願いを除いて。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hasebe.02.a": {
+      "title": "絶望の果て",
+      "body": "長谷部は寂しそうに目を伏せた。\n\n「……分かった」\n\n彼の手が、あなたの目元を覆う。\n\nあなたの命は、へし切長谷部によって奪われた。\n\n動かなくなったあなたを抱き締め、彼はしばらくその場を離れなかった。\n\n「……すまない」\n\n誰に向けた謝罪だったのだろう。\n\nその声を聞き届ける者は、もういなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hasebe.02.b": {
+      "title": "意味はこれから",
+      "body": "「……生きたい？」\n\n長谷部は、理解できないというようにあなたを見つめた。\n\n「こんな目に遭って、なお？　それも、俺と？」\n\nあなたが頷くと、彼は痛みに耐えるように顔を歪めた。\n\n「……貴方は、本当に」\n\n長い沈黙の後、彼は刀を収めた。\n\n「分かった。ならば、俺も付き合おう」\n\nへし切長谷部とあなたは、研究施設を逃れた。\n\n彼は今でも時折、自分が生きている意味を見失うことがある。\n\nそんなときには、あなたがそっと彼の手を握った。\n\n「……ああ。分かっている」\n\n彼は困ったように笑い、あなたの手を握り返す。\n\n行く先に何があるのかは、まだ誰にも分からない。\n\nそれでも二人は、同じ方向へ歩いていくことを選んだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "hasebe.03.end": {
+      "title": "あなたのための神隠し",
+      "body": "あなたは研究施設から忽然と姿を消した。\n\nへし切長谷部と同じ姿をした怪異が、あなたを迎えに来たのだ。\n\n「俺と同じ顔をした者が、貴方に随分と酷いことをしていたようですね」\n\n彼は憂いを帯びた表情で、あなたの手を握った。\n\n「お忘れになってください。これからは、どうか幸せなことばかりを考えていてください」\n\n望むものを尋ねられ、あなたは彼と一緒に過ごしたいと答えた。\n\n長谷部は驚いた後、どうしようもなく嬉しそうに微笑んだ。\n\n「……では、喜んで。末永くお傍に」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.01.end": {
+      "title": "最大級のサプライズ",
+      "body": "あなたに予定されていた実験は、すべて取り消された。\n\n担当研究員たちは大騒ぎだったが、鶴丸国永はどこ吹く風だ。\n\n「いやあ、見事な顔だったぜ。きみにも見せてやりたかったな！」\n\nどうやら彼は、あなたが思っていた以上に研究施設内で高い地位にいたらしい。\n\n「これから何をするかは、きみが決めていい」\n\n驚いて言葉を失ったあなたを見て、鶴丸は満足そうに笑った。\n\n「ははっ！　今日一番の驚きは、きみの顔かもしれないな！」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.02.a": {
+      "title": "辿り着けなかった場所",
+      "body": "あなたは鶴丸を抱き締めた。\n\n「……暖かいな」\n\n彼は安心したように、あなたの肩に顔を埋めた。\n\n二人を乗せたエレベーターの階数表示は、いつの間にか消えていた。\n\nあなたと鶴丸国永の精神は、現実の肉体へ戻ることができなかった。\n\nやがて、二人の生命反応は途絶えた。\n\nそのとき、エレベーターの扉がゆっくりと開いた。\n\n「……すまなかったな。もっと、きみに見せたいものがあったんだが」\n\n鶴丸はあなたの手を握ったまま、静かに歩き出した。\n\n扉の向こうは、もう現世ではなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.02.b": {
+      "title": "まだ終わらない驚き",
+      "body": "あなたは鶴丸の手を握り、懸命に霊力を注いだ。\n\n度重なる実験によって蓄積された力は、彼の消えかけていた姿を繋ぎ止める。\n\n「……おい、まさか」\n\n「ははっ……！　驚いたなあ。きみには本当に、驚かされてばかりだ！」\n\n鶴丸はあなたに支えられながら、再び立ち上がった。\n\n二人が研究施設を脱出したときには、立っているのがやっとだった。\n\n鶴丸国永も、あなたも、すっかり満身創痍だ。\n\n「いやあ、これじゃあ格好がつかないな！」\n\nそれでも鶴丸は、心の底から嬉しそうに笑っている。\n\n「……ありがとう。俺を諦めないでくれて」\n\n彼はあなたの手を握り直した。\n\n「この先には、きっとまだまだ驚きが待っているぜ」\n\n歩みは遅くとも、二人は確かに生きていた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "tsurumaru.03.end": {
+      "title": "思いがけない拾い物",
+      "body": "あなたは、通りすがりの怪異に気に入られてしまった。\n\n鶴丸国永はあなたを自分の霊域へ連れ帰り、毎日のように不思議な景色を見せてくれる。\n\n「きみの驚く顔は、何度見ても飽きないな！」\n\n空を泳ぐ魚。逆さまに降る雨。夜空いっぱいに咲く白い花。\n\nどれも、人間の世界では決して見ることのできないものだ。\n\n「さあ、明日は何を見せてやろうかな？」\n\nあなたが帰りたいと告げても、彼は聞いているのかいないのか、楽しそうに笑うばかりだった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.01.end": {
+      "title": "優しい夢の処方",
+      "body": "あなたは、幸せな夢を見ている。\n\n大切な人たちに囲まれ、好きなものを食べて、自由に過ごす毎日。\n\n楽しくて、暖かくて、何一つ辛いことはない。\n\n――その傍らで、薬研藤四郎があなたの実験記録を確認していた。\n\n「……いい夢を見てるみてえだな、大将」\n\nここから逃がすことはできない。\n\nだからせめて、あなたの心だけでも苦しむことがないようにと。\n\n薬研は眠り続けるあなたの髪を、そっと撫でた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.02.a": {
+      "title": "憐れみの行方",
+      "body": "薬研は僅かに眉を下げた。\n\n「……そうか。すまねえな」\n\n彼はあなたを静かに抱き寄せた。\n\nあなたは薬研藤四郎に命を奪われ、彼の糧となった。\n\n異形となった彼には、それがあなたにしてやれる精一杯のことだった。\n\n「……これでよかったのかねえ」\n\n薬研は誰もいなくなったエレベーターの中で、独り呟いた。\n\nその問いに答える声は、もう聞こえなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.02.b": {
+      "title": "最後まで、二人で",
+      "body": "「……俺の心配？」\n\n薬研の動きが止まった。\n\n「大将、今、自分がどんな状況にいるか分かってんのかい？」\n\nそれでもあなたは、彼が苦しむのは嫌だと伝えた。\n\n薬研は困ったように笑い、あなたの頭を撫でた。\n\n「参ったな。そう言われちまうと、どうにも手が出せねえ」\n\n「どこまで行けるかは分からねえが……付き合うぜ。最後までな」\n\n薬研藤四郎は、あなたと共に研究施設を逃れた。\n\n逃亡の途中で危険な目に遭うたび、彼はあなたの身を案じた。\n\nそんな彼を、あなたも必死に支え続けた。\n\n「まったく。心配される側に回るなんて、妙な気分だぜ」\n\n薬研は照れくさそうに笑った。\n\n「ま、悪くはねえな」\n\nこの先も、決して平穏な道ばかりではないだろう。\n\nそれでも、彼はあなたと生きていくことを選んでくれた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yagen.03.end": {
+      "title": "思わぬ戦利品",
+      "body": "薬研藤四郎は、研究施設にとって大切な実験体であるあなたを連れ去った。\n\n最初は、それだけのつもりだったらしい。\n\nしかし、あなたとの生活を始めてからというもの、彼は随分と世話を焼いてくれるようになった。\n\n「ちゃんと飯食ったか、大将。無理はしてねえだろうな？」\n\n研究施設への仕返しはどうなったのかと尋ねれば、彼はからからと笑った。\n\n「ああ？　もうあんな連中のことはどうでもいいさ」\n\n「今は大将の相手をしてるほうが、ずっと楽しいんでね」\n\n二人はもう、施設へ戻るつもりなどなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "ichigo.01.a": {
+      "title": "最善の選択",
+      "body": "あなたが頷くと、一期一振は固く目を閉じた。\n\n「……申し訳、ございません」\n\n何度も何度も、彼はあなたに謝った。\n\n最後に見たのは、穏やかな微笑みを浮かべようとして、とうとう叶わなかった彼の顔だった。\n\n実験中の事故による被験者の死亡。\n\n提出された報告書には、そう記されていた。\n\nその後も一期一振は研究施設に勤め続けた。\n\n彼の机の引き出しには、とうに処分されているはずの実験中止申請書が、何枚も、何枚も、大切に保管されている。\n\nそのすべてに、同じ被験者の名前が記されていた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "ichigo.01.b": {
+      "title": "明日も、お会いしましょう",
+      "body": "「…………私と、ですか？」\n\n一期一振の手が止まった。\n\nあなたは頷いた。\n\n次の実験が怖い。それでも、あなたが会いに来てくれるのが嬉しかった。\n\nこれからも、会いに来てほしい。\n\nそう伝えると、彼はしばらく言葉を失っていた。\n\n「……まったく。私は、何を考えていたのでしょうな」\n\n困ったように笑った彼の目から、一筋の涙が零れた。\n\n「貴方のお気持ちを、一度も伺わずに」\n\nあなたが施設を出ることは叶わなかった。\n\nけれど、実験内容の変更、担当者の交代、休養期間の延長。あなたの処遇は、少しずつ改善されていった。\n\nそのために一期一振がどれほど奔走しているのか、あなたは知らない。\n\n「本日は、弟たちから面白い話を聞きましてね」\n\n約束通り、今日も彼が会いに来てくれる。\n\nそして別れ際には、必ずこう言ってくれるのだ。\n\n「それでは、また明日」",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "ichigo.02.end": {
+      "title": "かねてよりの計画",
+      "body": "目を覚ましたあなたの傍らには、既に拘束を解いた一期一振がいた。\n\n職員の動きも、施設の構造も、脱出に必要なものも。彼は驚くほどよく把握していた。\n\nそして、ようやく二人で施設の外へと足を踏み出したところで。\n\n「……さて」\n\n一期一振は、少しばかり気恥ずかしそうに笑った。\n\n「実を申しますと、ここから先はまだ何も考えておりませんでな」\n\n「これからは、二人で考えていただけますかな？」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "ichigo.03.end": {
+      "title": "月下の水面",
+      "body": "かつてあなたと同じ実験を受けていた一期一振は、その失敗によって人の姿を失いつつあった。\n\n今ではこの庭の外へ出ることさえ難しいのだという。\n\nあなたは、彼の傍に残ることにした。\n\n日を追うごとに、彼の身体を覆う鱗は増えていく。\n\n「……いつか、私の顔がすっかり変わってしまっても」\n\n「貴方には、私がわかりますかな？」\n\n勿論だと答えると、大きな尾が嬉しそうに水面を叩いた。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.01.end": {
+      "title": "愛すべき研究対象",
+      "body": "あなたを担当することになった大和守安定は、とても優しい研究員だった。\n\nあなたの体調を細かく把握し、小さな変化も決して見逃さない。\n\n「好きだよ。あなたを見ていると、本当に飽きないんだ」\n\n愛おしそうな視線を向けられるたび、あなたの心臓は少しだけ早く脈打った。\n\n「あ、心拍数が上がった。もう一度言ってみようか？」\n\n彼は嬉しそうに測定機器を覗き込む。\n\nあなたは、彼が何よりも愛する実験体だ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.02.end": {
+      "title": "明日を迎えるために",
+      "body": "大和守安定とあなたは、互いに助け合いながら研究施設を脱出した。\n\n外の空気を吸い込んだ彼は、しばらく黙って空を見上げていた。\n\n「……こんなに静かだったんだね、外って」\n\n明日の予定も、その次の日の予定も、何一つ決まっていない。\n\nそのことが、今はただ嬉しかった。\n\n「まずは何か美味しいものでも食べようか」\n\n大和守はあなたを振り返り、晴れやかに笑った。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.03.a": {
+      "title": "つまらないおもちゃ",
+      "body": "あなたは彼の手を振り払い、距離を取ろうとした。\n\n大和守の笑顔が、すっと消えた。\n\n「なあんだ」\n\n「そういうのは、もう見飽きてるんだよね」\n\nあなたの命は、あまりにも呆気なく奪われた。\n\n大和守安定は動かなくなったあなたを眺め、つまらなそうに溜息をついた。\n\n「もっと面白いかと思ったのになあ」\n\nやがて彼は、次の遊び相手を探しに行った。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "yamatonokami.03.b": {
+      "title": "壊すには惜しい",
+      "body": "必死に助けを求めるあなたを見て、大和守は目を丸くした。\n\nそれから、堪えきれないというように笑い出した。\n\n「あはは！　そんなに必死にならなくてもいいのに！」\n\n「あなた、面白いね。もうちょっと遊んであげようかな」\n\n大和守安定はあなたを連れ帰り、自分の傍に置いた。\n\n怖がらせてみたり、優しくしてみたり。\n\nあなたが見せる一つ一つの反応が、彼にとっては面白くて仕方ないらしい。\n\n「今日は何して遊ぼっか？」\n\n怯えるあなたを抱き寄せ、彼は無邪気に笑う。\n\n「大丈夫だって。あなたのこと、結構気に入ってるんだから」\n\nあなたが彼を飽きさせない限り、この日々は続くだろう。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark"
+    },
+    "chougi.01.end": {
+      "title": "本歌の保証",
+      "body": "あなたは山姥切長義の護衛のもと、無事に肉体へと帰還した。\n\n研究施設で行われていた実験については、政府による調査が始まったという。\n\n「君があの施設に戻ることはない。俺が保証するよ」\n\n退院の日、山姥切はわざわざあなたを迎えに来てくれた。\n\n「何か困ったことがあれば、遠慮なく連絡するといい」\n\n「救助した相手のその後にも責任を持つ。当然のことだろう？」\n\nそう言って、彼は誇らしげに笑った。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "chougi.02.end": {
+      "title": "晴天の客人",
+      "body": "山姥切長義の霊域で過ごした日々は、驚くほど穏やかなものだった。\n\n澄んだ空の下でお茶を飲み、互いのことを語り合った。\n\n彼はあなたの話を聞くことが、随分と気に入ったらしい。\n\n「さて。君を帰せるようになったよ」\n\n帰還の日、山姥切はどこか名残惜しそうにあなたを見つめた。\n\n「……少しばかり、静かになりすぎてしまいそうだね」\n\n「今度は救助対象としてではなく、俺の客人として訪ねてきてくれないかな」\n\n差し出された手を取ると、彼は嬉しそうに笑った。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "chougi.light"
+    },
+    "chougi.03.end": {
+      "title": "天蓋の檻",
+      "body": "太陽も月も存在しない空の下、あなたは山姥切長義と暮らしている。\n\n彼は政府の救援要員を装い、あなたを自身の霊域へ誘い込んだのだ。\n\n「君ほどの客人を迎える機会は、そう何度もあることじゃないんだよ」\n\n帰り道を尋ねても、彼は優雅に微笑むばかりだ。\n\n「俺のもてなしに不満があるなら、何でも言ってくれ」\n\n「……帰りたいという願い以外なら、叶えてあげるよ」\n\n果てのない空は、美しい檻だった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "chougi.dark"
+    },
+    "hizen.01.end": {
+      "title": "刀の届くところ",
+      "body": "肥前忠広は、あなたを無事に政府の保護下へ送り届けた。\n\n療養中、あなたは彼が何度か様子を見に来ていたことを知った。\n\nある日、見舞いに訪れた肥前に礼を伝えると、彼は気まずそうに目を逸らした。\n\n「別に。仕事だからな」\n\n彼が持ってきた袋には、たくさんの菓子が入っていた。\n\n「……ちゃんと食って、元気になれよ」\n\nそれだけ言うと、彼は足早に帰っていった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "hizen.02.end": {
+      "title": "茜色の食卓",
+      "body": "燃えるような夕焼けの下、あなたは肥前忠広と何度も食事を共にした。\n\n初めは口数の少なかった彼も、次第に自分から話しかけてくれるようになった。\n\n「おい、これもうまいぞ。食ってみろよ」\n\nあなたの好物を覚えては、食卓に並べてくれた。\n\nやがて、あなたが現世へ帰る日が訪れた。\n\n「……明日からは一人分でいいのか」\n\n肥前はぽつりと呟いた。\n\n「なあ。たまには飯、食いに来ねえか？」\n\n夕日に照らされた彼の顔は、いつもより少し赤く見えた。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "hizen.light"
+    },
+    "hizen.03.end": {
+      "title": "灰降る食卓",
+      "body": "外では絶えず灰が降り続けている。\n\n肥前忠広は毎日、あなたのために食事を用意してくれた。\n\n帰りたいと訴えたときも、彼は黙ってあなたの好物を食卓に並べた。\n\n「……おれといるのは、そんなに嫌かよ」\n\n寂しそうに呟く彼に、どう答えればいいのか分からなかった。\n\n「まあ、いい。今は食え」\n\n「明日になりゃ、少しは気も変わるだろ」\n\n明日も、その次の日も。\n\n食卓には、必ず二人分の食事が並んでいる。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "hizen.dark"
+    },
+    "nankai.01.end": {
+      "title": "仮説の証明",
+      "body": "南海太郎朝尊の導きによって、あなたは無事に現実へ帰還した。\n\n彼は事故の調査を進める傍ら、あなたの身体に残された実験の影響についても調べてくれた。\n\n「君にはもう少し、何もしない時間が必要なようだね」\n\n退屈な療養生活を送るあなたのもとへ、彼は時折、興味深い書物を持ってきてくれる。\n\n「感想を聞かせてくれるかい？　君の見解には、なかなか面白いものがあるからね」\n\nいつしか、彼の訪問があなたの楽しみの一つになっていた。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "nankai.02.end": {
+      "title": "未完の研究題目",
+      "body": "南海太郎朝尊の霊域で、あなたは好きなだけ本を読み、彼との会話を楽しんだ。\n\n些細な疑問も、何気ない思いつきも、彼は興味深そうに聞いてくれた。\n\n「君と話していると、随分と研究題目が増えるね」\n\nやがて現世へ帰る日が訪れた。\n\n南海はあなたが読みかけていた本に栞を挟むと、そのまま本棚へ戻した。\n\n「続きは、今度来たときに読めばいい」\n\n「君についても、まだまだ知りたいことがあるからね」\n\nどうやら彼は、あなたとの時間をすっかり気に入ってしまったようだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "nankai.light"
+    },
+    "nankai.03.end": {
+      "title": "終わらない研究題目",
+      "body": "南海太郎朝尊の霊域にある書物は、どれもあなたについて記したものだった。\n\nそして今も、彼があなたについて新たなことを知るたびに、書物は増え続けている。\n\n「君が次に何を考え、どう感じるのか。実に興味が尽きないんだ」\n\nあなたはいつか帰してもらえるのかと尋ねた。\n\n「帰したら、僕は君のことを知る機会を失ってしまうだろう？」\n\n彼は不思議そうに首を傾げた。\n\n無数の書架の中に、あなたのこれからを記すための真新しい書物が並んでいる。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "nankai.dark"
+    },
+    "kokin.01.end": {
+      "title": "長き夜の明ける頃",
+      "body": "古今伝授の太刀に導かれ、あなたは現実の世界へ帰還した。\n\n安全な場所で療養するようになってからも、彼は折に触れてあなたを訪ねてくれた。\n\nある日、窓辺に小さな花が飾られていることに気づいた。\n\n「少しでも、季節を感じていただければと」\n\n彼は静かに微笑んだ。\n\n「これより先は、美しきものを愛でる日々をお過ごしくださいませ」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "kokin.02.end": {
+      "title": "花の便り",
+      "body": "古今伝授の太刀と過ごした日々には、静かな喜びが満ちていた。\n\n花の名を教えてもらい、風の音に耳を澄ませ、互いの好きなものを語り合った。\n\n現世へ帰る日、彼はあなたに一輪の花を贈ってくれた。\n\n「あなたがお好きだと仰っていた花でございます」\n\n「……今度は、あなたのお好きな季節についてもお聞かせくださいませ」\n\n現実へ戻ってからも、時折あなたのもとには花の便りが届くようになった。\n\n再会を待ちわびているのは、あなただけではないらしい。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "kokin.light"
+    },
+    "kokin.03.end": {
+      "title": "枯れぬ花の庭",
+      "body": "古今伝授の太刀は、あなたを花々と同じように慈しんだ。\n\n毎日美しい衣を着せ、髪を梳き、花を飾ってくれる。\n\n「今日も、お美しいことでございます」\n\nいつ現世へ戻れるのかと尋ねたあなたに、彼は寂しそうな顔をした。\n\n「せっかく、こうして美しく咲いていらっしゃるのに」\n\n「どうして、散る場所へお戻りになりたいのでしょう」\n\n彼の庭では、どんな花も枯れることがない。\n\nあなたもまた、この庭に咲く一輪の花になったのだ。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "kokin.dark"
+    },
+    "jizou.01.end": {
+      "title": "安寧への祈り",
+      "body": "地蔵行平は、あなたを無事に現実の世界へ送り届けた。\n\nその後も、あなたが穏やかな生活を取り戻せるよう、気にかけてくれていたらしい。\n\n久しぶりに会った彼に、最近はよく眠れるようになったと伝えた。\n\n「……そうか。それは、何よりだ」\n\n地蔵は静かに微笑んだ。\n\n「これからも、あなたの日々が安らかであるように」\n\nその声音は、とても優しかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "jizou.02.end": {
+      "title": "墨色の安息",
+      "body": "白と黒だけで描かれた世界で、あなたは地蔵行平と穏やかな時間を過ごした。\n\n共に歩き、共に休み、時折言葉を交わす。\n\nあなたが笑うたび、地蔵は不思議そうにその顔を見つめていた。\n\n「……あなたは、そのように笑うのだな」\n\n現世へ戻る日、彼はあなたの手を名残惜しそうに握った。\n\n「また、会いに来てはくれぬか」\n\n「あなたの笑う顔を、もう少し見ていたい」\n\n色のない世界で出会った彼の微笑みは、いつまでもあなたの記憶に残った。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "jizou.light"
+    },
+    "jizou.03.end": {
+      "title": "永久の安息",
+      "body": "地蔵行平は、あなたが苦しみから解放されることを願っていた。\n\nその望みを叶えるため、あなたを自身の霊域へ迎え入れたのだ。\n\n「なぜ、あの世界へ戻りたいと願うのだ」\n\n彼は悲しそうにあなたを見つめた。\n\n「また、苦しみに満ちた日々を送るかもしれぬというのに」\n\nあなたの頬に触れる手は、どこまでも優しい。\n\n「……ここにいるとよい。いつまでも、傍にいよう」\n\n白と黒の世界には、もう帰り道など存在しなかった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "jizou.dark"
+    },
+    "suishinshi.01.end": {
+      "title": "違えぬ約束",
+      "body": "水心子正秀は宣言通り、あなたを無事に救い出してくれた。\n\n後日、療養先で彼に会ったあなたは、改めて礼を伝えた。\n\n「当然のことをしたまでだ。礼など……」\n\nそこまで言うと、水心子は少しだけ表情を崩した。\n\n「……いや。君にそう言ってもらえるのは、嬉しい」\n\n「これからも何かあれば、私を頼ってくれて構わないからな！」\n\n彼は誇らしそうに胸を張った。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "suishinshi.02.end": {
+      "title": "雨の日の約束",
+      "body": "穏やかな雨音の中、あなたは水心子正秀と過ごした。\n\n初めは少々緊張していた彼も、次第に楽しそうに自分の話をしてくれるようになった。\n\nやがて、現世へ帰る日が訪れた。\n\n「これで、無事に任を果たすことができるな」\n\nそう言いながらも、水心子はどこか寂しそうだった。\n\n再び遊びに来てもいいかと尋ねると、彼はぱっと顔を上げた。\n\n「もちろんだ！　僕も――」\n\n「……こほん。私も、君にまた会いたいと思っていたところだ」\n\n雨音に混じって、二人の笑い声が響いた。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "suishinshi.light"
+    },
+    "suishinshi.03.end": {
+      "title": "雨はまだ止まない",
+      "body": "水心子正秀は、あなたを守ることに懸命だった。\n\n食事を用意し、寝床を整え、寂しくないように話し相手にもなってくれる。\n\n「今日は少し、雨が弱まったかもしれないな」\n\n嬉しそうにそう告げた彼は、窓の外を眺めた途端に眉を下げた。\n\n「……いや。やはり、まだ危険だ」\n\n雨が止んだら、現世へ帰ろう。\n\n彼は毎日そう約束してくれた。\n\nこの霊域に、雨の止む日など存在しないというのに。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "suishinshi.dark"
+    },
+    "kiyomaro.01.end": {
+      "title": "優しい帰り道",
+      "body": "源清麿の護衛のもと、あなたは無事に現実へと帰還した。\n\n慣れない場所での療養生活にも、彼は何かと気を配ってくれた。\n\n「少し外を歩いてみない？　今日は天気もいいから」\n\n久しぶりに外へ出たあなたが眩しそうに目を細めると、清麿は嬉しそうに笑った。\n\n「うん。やっぱり、君にはこういう場所が似合うね」\n\nあなたが疲れるまで、彼はのんびりと散歩に付き合ってくれた。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "kiyomaro.02.end": {
+      "title": "水鏡に映る二人",
+      "body": "静かな水辺で、あなたは源清麿と多くの時間を過ごした。\n\n水面に小石を落として遊んだり、互いのことを話したり。\n\n言葉を交わさずにいる時間さえ、心地よかった。\n\n「不思議だね。誰かと一緒にここにいるのが、こんなに楽しいなんて」\n\n帰還の日、清麿はあなたの手を優しく握った。\n\n「また会いたいって言ったら、君は困るかな？」\n\n「……次は、僕のことも少し思い出してくれると嬉しいな」\n\n水面に映る彼の顔は、少し照れくさそうだった。",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "kiyomaro.light"
+    },
+    "kiyomaro.03.end": {
+      "title": "水鏡の忘れ人",
+      "body": "あなたは源清麿と、静かな水辺で暮らしている。\n\n彼は優しく、あなたが何を望んでも、できる限り叶えてくれた。\n\n「君が寂しくならないように、ずっと一緒にいるよ」\n\n現世に戻りたいと告げると、清麿は困ったように笑った。\n\n「あちらにはもう、君の居場所はないと思うな」\n\n「……でも、僕はずっと君のことを覚えているから」\n\n黒い水面には、今日も彼の姿だけが映っている。\n\nあなたが確かにここにいると証明できるのは、もう彼だけだった。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "kiyomaro.dark"
+    },
+    "norimune.01.end": {
+      "title": "御前のお墨付き",
+      "body": "一文字則宗の尽力によって、あなたは研究施設から解放された。\n\nその後の処遇についても、彼がきちんと手配してくれたらしい。\n\n久しぶりに会った則宗に礼を伝えると、彼は豪快に笑った。\n\n「なあに、お前さん一人を助けるくらい、どうということもないさ」\n\n「それより、随分といい顔をするようになったじゃないか！」\n\n彼は嬉しそうにあなたの頭を撫でた。\n\n「うん。助けた甲斐があったというもんだ」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light"
+    },
+    "norimune.02.end": {
+      "title": "朝日の特等席",
+      "body": "一文字則宗の霊域では、何度も美しい朝焼けを眺めた。\n\n彼はあなたとの会話を楽しみ、昔話をしては、その感想を聞きたがった。\n\n「お前さんは、なかなか面白いことを言うなあ」\n\nやがて帰還の日が訪れた。\n\n「いやあ、もう帰してやらねばならんとは。惜しいなあ！」\n\n大袈裟に嘆いた後、彼はにっこりと笑う。\n\n「次に会うときは、お前さんが僕に会いたくなったときがいい」\n\n「そのときも、隣の席は空けておこう」",
+      "archiveDescription": "",
+      "backgroundPalette": "light",
+      "uiPalette": "light",
+      "realmPalette": "norimune.light"
+    },
+    "norimune.03.end": {
+      "title": "明けずの宴",
+      "body": "一文字則宗は、あなたという新しい客人をたいそう気に入った。\n\n食事を共にし、昔話を聞かせ、笑い合う。\n\n彼はそれを何より楽しみにしているらしい。\n\n「いやあ、お前さんが来てから毎日が面白くてなあ」\n\nあなたが帰りたいと告げると、則宗は大袈裟に首を振った。\n\n「いかんいかん。楽しい時間は、まだまだこれからだろう？」\n\n「老い先短い年寄りの我儘だと思って、付き合ってくれよ」\n\nそう言って笑う彼には、永遠にも等しい時間が残されている。",
+      "archiveDescription": "",
+      "backgroundPalette": "dark",
+      "uiPalette": "dark",
+      "realmPalette": "norimune.dark"
+    }
+  }
+}
+</script>
+<script>
+"use strict";
+// ----- 固定データ。文章は TEXT_DATA の JSON ブロックのみ差し替える。 -----
+const LOGIC=JSON.parse(document.getElementById('LOGIC_DATA').textContent);
+const TEXT=JSON.parse(document.getElementById('TEXT_DATA').textContent);
+const START_FLOOR=13, STORAGE_KEY='milktools_koukou_virtual_v1_end_ids', BACKUP_FORMAT='koukou-virtual-end-collection', PLAY_FORMAT='koukou-virtual-play-save';
+// 図鑑枠の予約のみ。到達・収集・保存の判定には使用しない。
+const RESERVED_END_SLOTS=[
+ ...Array.from({length:4},(_,i)=>({number:77+i,characterId:'izuminokami'})),
+ ...Array.from({length:4},(_,i)=>({number:81+i,characterId:'horikawa'})),
+ ...Array.from({length:4},(_,i)=>({number:85+i,characterId:null}))
+];
+// 個別の死亡／生存区分は未確定。追加全体の配分のみ保持。
+const RESERVED_END_COUNTS={survival:10,death:2};
+function catalog(logic=LOGIC){
+ const used=new Set(logic.endings.map(e=>e.number));
+ return [...logic.endings,...RESERVED_END_SLOTS.filter(e=>!used.has(e.number))];
+}
+function totalEndSlots(logic=LOGIC){return catalog(logic).length;}
+// 刀帳順（和泉守・堀川のみ先頭固定）。表示だけを変更し、固定ID・抽選順は変更しない。
+const ARCHIVE_CHARACTER_ORDER=['izuminokami','horikawa','ichigo','namazuo','yagen','kashuu','yamatonokami','kasen','mutsunokami','yamanbagiri','hachisuka','hasebe','tsurumaru','chougi','nankai','hizen','suishinshi','kiyomaro','kokin','jizou','norimune'];
+function archiveEntries(characterId){return catalog().filter(e=>e.characterId===characterId).sort((a,b)=>a.number-b.number);}
+function displayEnd(e){
+ const n=archiveEntries(e.characterId).findIndex(x=>x.number===e.number)+1;
+ const name=CHAR_MAP.get(e.characterId)?.name??'その他';
+ return name+' END '+fmt(n);
+}
+
+const $=id=>document.getElementById(id), fmt=n=>String(n).padStart(2,'0');
+const makeMap=(arr,key='id')=>new Map(arr.map(x=>[x[key],x]));
+const CHAR_MAP=makeMap(LOGIC.characters), ENTITY_MAP=makeMap(LOGIC.entities), END_MAP=makeMap(LOGIC.endings);
+const common=TEXT.common,L=common.labels;
+function validateData(logic,text){
+ const problems=[], has=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
+ function unique(arr,label){
+  const ids=new Set();for(const x of arr){if(typeof x.id!=='string'||!x.id||ids.has(x.id))problems.push(label+' ID不正／重複: '+x.id);ids.add(x.id)}return ids;
+ }
+ const chars=unique(logic.characters,'男士'), entities=unique(logic.entities,'個体'), ends=unique(logic.endings,'END');
+ const endMap=makeMap(logic.endings), entityMap=makeMap(logic.entities);
+ const numbers=new Set(),refCounts=new Map();
+ for(const e of logic.entities){
+  if(!chars.has(e.characterId))problems.push('不明な男士: '+e.id);
+  if(![1,2,3].includes(e.classification)||!['H','M','B'].includes(e.tendency)||!['board','exit'].includes(e.mode))problems.push('個体形式不正: '+e.id);
+  if(e.group==='government'){
+   if((e.classification===1&&e.mode!=='board')||([2,3].includes(e.classification)&&e.mode!=='exit')||
+      (e.classification===3?e.tendency!=='M':e.tendency!=='H')||e.weight!==0.5)problems.push('政府系個体の乗降形式／重み不正: '+e.id);
+  }else if((e.classification===1&&e.mode!=='exit')||(e.classification===2&&e.mode!=='board'))problems.push('個体の乗降形式不正: '+e.id);
+  if(!Number.isFinite(e.weight??1)||(e.weight??1)<=0)problems.push('抽選重み不正: '+e.id);
+  const t=text.encounters?.[e.id], routes=e.routes;
+  if(!t||typeof t.scene!=='string'||!t.accept||!t.reject)problems.push('遭遇データ不足: '+e.id);
+  if(!Array.isArray(routes)||routes.length===0){problems.push('分岐なし: '+e.id);continue}
+  if(e.tendency==='B'?routes.length<2:routes.length!==1)problems.push('分岐数不正: '+e.id);
+  if(e.group==='government'&&(routes.length!==1||routes[0].key!=='end'))problems.push('政府系分岐不正: '+e.id);
+  const keys=new Set();
+  for(const r of routes){
+   if(typeof r.key!=='string'||keys.has(r.key))problems.push('分岐キー重複: '+e.id);
+   keys.add(r.key);refCounts.set(r.endId,(refCounts.get(r.endId)||0)+1);
+   if(!ends.has(r.endId)||endMap.get(r.endId)?.entityId!==e.id)problems.push('分岐先不明: '+e.id+' → '+r.endId);
+   if(routes.length>1&&(!has(t?.branch?.choices,r.key)||typeof t.branch.choices[r.key]!=='string'))problems.push('選択肢文不足: '+e.id+'/'+r.key);
+  }
+ }
+ for(const e of logic.endings){
+  if(!entities.has(e.entityId)||!chars.has(e.characterId)||entityMap.get(e.entityId)?.characterId!==e.characterId)problems.push('END所属不明: '+e.id);
+  if(refCounts.get(e.id)!==1)problems.push('END参照数不正: '+e.id);
+  if(!Number.isInteger(e.number)||e.number<1||numbers.has(e.number))problems.push('END番号不正／重複: '+e.id);
+  numbers.add(e.number);
+  const t=text.endings?.[e.id];if(!t||typeof t.title!=='string'||typeof t.body!=='string')problems.push('END文章不足: '+e.id);
+ }
+ if(logic.entities.length<START_FLOOR-1)problems.push('通常遭遇の全候補数が不足');
+ if(logic.entities.filter(e=>e.mode==='exit').length<START_FLOOR-1)problems.push('1階の未遭遇降車候補が枯渇する可能性');
+ if(!text.common?.intro||!text.common?.forced||!text.common?.labels||!text.common?.share)problems.push('共通文不足');
+ return problems;
+}
+// ----- 進行エンジン（画面に依存しない） -----
+function createRun(){return {floor:START_FLOOR,seen:[],current:null,phase:'intro',endId:null,routeKeys:null};}
+function available(run,target,logic=LOGIC){const seen=new Set(run.seen);return logic.entities.filter(e=>!seen.has(e.id)&&(target<=6||e.group!=='government')&&(target!==1||e.mode==='exit'))}
+function advance(run,rng=Math.random,logic=LOGIC){
+ if(run.floor<=1||!['intro','rejected'].includes(run.phase))throw Error('下降できない状態です');
+ const target=run.floor-1, pool=available(run,target,logic);
+ if(!pool.length)throw Error('未遭遇の'+(target===1?'降車型':'')+'候補がありません');
+ const total=pool.reduce((sum,e)=>sum+(e.weight??1),0);
+ let ticket=rng()*total,e=pool[pool.length-1];
+ for(const candidate of pool){ticket-=candidate.weight??1;if(ticket<0){e=candidate;break}}
+ return {...run,floor:target,current:e.id,seen:[...run.seen,e.id],phase:'encounter',routeKeys:null};
+}
+function resolveEncounter(run,accept,logic=LOGIC){
+ if(run.phase!=='encounter')throw Error('遭遇中ではありません');
+ const e=logic.entities.find(x=>x.id===run.current);if(!e)throw Error('個体不明');
+ if(!accept){if(run.floor===1)throw Error('1階の拒否は禁止');return {...run,phase:'rejected',routeKeys:null}}
+ if(run.floor===1&&e.mode!=='exit')throw Error('1階降車型不正');
+ return {...run,phase:e.routes.length>1?'branch':'accepted',routeKeys:e.routes.map(r=>r.key)};
+}
+function resolveRoute(run,key,logic=LOGIC){
+ if(!['accepted','branch'].includes(run.phase))throw Error('ルート未確定');
+ const e=logic.entities.find(x=>x.id===run.current), r=e?.routes.find(x=>x.key===key&&run.routeKeys?.includes(key));
+ if(!r||!logic.endings.some(x=>x.id===r.endId))throw Error('分岐先不明');
+ return {...run,phase:'ended',endId:r.endId};
+}
+// ----- 安全な回収記録・バックアップ -----
+function encodeBackup(ids){return JSON.stringify({format:BACKUP_FORMAT,version:1,endingIds:[...ids].sort()},null,2)}
+function parseBackup(raw){
+ if(typeof raw!=='string'||raw.length>1024*1024)throw Error('ファイルが大きすぎるか形式が異なります。');
+ let v;try{v=JSON.parse(raw)}catch{throw Error('JSONを読み取れません。')}
+ if(!v||typeof v!=='object'||Array.isArray(v)||v.format!==BACKUP_FORMAT||v.version!==1||!Array.isArray(v.endingIds))throw Error('『降々』仮想空間版のバックアップ形式ではありません。');
+ if(v.endingIds.length>10000||!v.endingIds.every(x=>typeof x==='string'&&/^[a-z0-9._-]{1,100}$/.test(x)))throw Error('END IDの形式が正しくありません。');
+ return new Set(v.endingIds);
+}
+function mergeRecords(existing,raw){return new Set([...existing,...parseBackup(raw)])}
+let storageOK=true,storageReadOK=true,records=new Set();
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw!==null)records=parseBackup(raw)}catch{storageOK=false;storageReadOK=false}
+function saveRecords(){
+ if(!storageReadOK)return false;
+ try{localStorage.setItem(STORAGE_KEY,encodeBackup(records));storageOK=true;return true}catch{storageOK=false;return false}
+}
+function recognizedCount(logic=LOGIC,ids=records){return logic.endings.filter(e=>ids.has(e.id)).length}
+function rate(logic=LOGIC,ids=records){const n=totalEndSlots(logic);return n?Math.floor(recognizedCount(logic,ids)*100/n):0}
+function countLabel(){return recognizedCount()+'/'+totalEndSlots()}
+function record(id){if(!END_MAP.has(id))throw Error('回収END不明');if(!records.has(id)){records.add(id);saveRecords()}}
+function exportRecords(){
+ try{const blob=new Blob([encodeBackup(records)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='koukou_virtual_end_backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);archiveMessage('バックアップを出力しました。')}
+ catch{archiveMessage('バックアップを出力できませんでした。')}
+}
+async function importRecords(file){
+ if(!file||busy)return;busy=true;updateHud();
+ try{
+  if(file.size>1024*1024)throw Error('バックアップが大きすぎます。');
+  const result=mergeRecords(records,await file.text());
+  const added=recognizedCount(LOGIC,result)-recognizedCount();
+  records=result;saveRecords();renderArchive();
+  archiveMessage('読み込みました。新規回収 '+added+' 件／既存記録を維持。'+(!storageOK?' 自動保存できないため、再度バックアップを出力してください。':''));
+ }catch(err){archiveMessage('読み込みできません：'+err.message+' 既存記録は変更していません。')}
+ finally{busy=false;updateHud()}
+}
+// ----- プレイ途中の手動保存（収集バックアップ形式は従来のまま） -----
+function validateRun(value){
+ const fail=()=>{throw Error('進行データの内容が正しくありません。')};
+ if(!value||typeof value!=='object'||Array.isArray(value))fail();
+ const {floor,seen,current,phase,endId,routeKeys}=value;
+ if(!Number.isInteger(floor)||floor<1||floor>START_FLOOR||!Array.isArray(seen)||seen.length!==START_FLOOR-floor||
+   new Set(seen).size!==seen.length||!seen.every((id,i)=>{
+     const e=ENTITY_MAP.get(id),f=START_FLOOR-1-i;
+     return typeof id==='string'&&e&&(f<=6||e.group!=='government')&&(f!==1||e.mode==='exit')
+   }))fail();
+ if(floor===START_FLOOR){
+   if(current!==null||phase!=='intro'||endId!==null||routeKeys!==null)fail();
+ }else{
+   const e=ENTITY_MAP.get(current);
+   if(!e||current!==seen.at(-1)||!['encounter','rejected','accepted','branch','ended'].includes(phase))fail();
+   if(phase==='encounter'||phase==='rejected'){
+     if(endId!==null||routeKeys!==null||(phase==='rejected'&&floor===1))fail();
+   }else{
+     if(!Array.isArray(routeKeys)||routeKeys.length<1||new Set(routeKeys).size!==routeKeys.length||
+       routeKeys.some(key=>typeof key!=='string'||!e.routes.some(r=>r.key===key))||
+       (phase==='accepted'&&routeKeys.length!==1)||(phase==='branch'&&routeKeys.length<2))fail();
+     // 保存済みルート順序は維持。将来追加される選択肢はロード時に勝手に増やさない。
+     const indices=routeKeys.map(key=>e.routes.findIndex(r=>r.key===key));
+     if(indices.some((i,j)=>j>0&&i<=indices[j-1])||(routeKeys.length===1&&routeKeys[0]!=='end'))fail();
+     if(phase==='ended'){
+       if(!e.routes.some(r=>routeKeys.includes(r.key)&&r.endId===endId)||!END_MAP.has(endId))fail();
+     }else if(endId!==null)fail();
+   }
+ }
+ return {floor,seen:[...seen],current,phase,endId,routeKeys:routeKeys===null?null:[...routeKeys]};
+}
+function encodePlay(state,ids){
+ return JSON.stringify({format:PLAY_FORMAT,version:1,endingIds:[...ids].sort(),run:validateRun(state)},null,2);
+}
+function parsePlayOrBackup(raw){
+ if(typeof raw!=='string'||raw.length>1024*1024)throw Error('ファイルが大きすぎるか形式が異なります。');
+ let v;try{v=JSON.parse(raw)}catch{throw Error('JSONを読み取れません。')}
+ if(v?.format===BACKUP_FORMAT)return {ids:parseBackup(raw),resume:null};
+ if(!v||v.format!==PLAY_FORMAT||v.version!==1)throw Error('対応する『降々』のセーブ形式ではありません。');
+ const ids=parseBackup(JSON.stringify({format:BACKUP_FORMAT,version:1,endingIds:v.endingIds}));
+ const resume=validateRun(v.run);
+ if(resume.phase==='ended'&&!ids.has(resume.endId))throw Error('到達ENDと収集記録が一致しません。');
+ return {ids,resume};
+}
+function playMessage(msg){$('playMessage').textContent=msg;$('playMessage').hidden=!msg}
+function exportPlay(){
+ if(busy||!run||screen==='error')return;
+ try{
+  const blob=new Blob([encodePlay(run,records)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='koukou_virtual_play_save.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);playMessage('セーブを出力しました。');
+ }catch{playMessage('セーブを出力できませんでした。')}
+}
+async function importPlay(file){
+ if(!file||busy)return;
+ busy=true;updateHud();
+ try{
+  if(file.size>1024*1024)throw Error('セーブデータが大きすぎます。');
+  const {ids,resume}=parsePlayOrBackup(await file.text());
+  const merged=new Set([...records,...ids]),added=recognizedCount(LOGIC,merged)-recognizedCount();
+  records=merged;saveRecords();busy=false;
+  if(resume){
+    ++renderToken;run=resume;archiveOpen=false;$('archive').hidden=true;$('game').hidden=false;
+    screen=run.phase==='ended'?'end':'game';restoreRun();
+  }else if(archiveOpen){renderArchive()}
+  else if(screen==='title')titleScreen();
+  else updateHud();
+  playMessage((resume?'セーブ地点から再開しました。':'収集記録を読み込みました。')+' 新規回収 '+added+' 件。'+(!storageOK?' 自動保存できないため、必要に応じて再度保存してください。':''));
+ }catch(err){busy=false;updateHud();playMessage('読み込みできません：'+err.message+' 既存記録・進行は変更していません。')}
+ finally{busy=false;updateHud()}
+}
+// ----- 既存のUIをベースにした画面表示 -----
+let run=null,screen='title',archiveOpen=false,busy=false,renderToken=0,archiveSelected=null;
+function palette(bg='dark',ui='dark',realm=''){
+ const scene=$('scene');
+ scene.dataset.bg=bg==='light'?'light':'dark';
+ scene.dataset.ui=(bg==='light'||ui==='light')?'light':'dark';
+ // 配色を中央に限定し、明示されない霊域キーは必ず消去する。
+ if(realm)scene.dataset.realm=realm;else delete scene.dataset.realm;
+}
+function encounterPalette(t,accepted=false){
+ const a=accepted?t.accept:null;
+ return {bg:a?.backgroundPalette??t.backgroundPalette,ui:a?.uiPalette??t.uiPalette,realm:a?.realmPalette??t.realmPalette};
+}
+function dialogueText(arr=[]){return (arr||[]).map(x=>(x.speaker?x.speaker+'：\n':'')+x.text).filter(Boolean).join('\n\n')}
+function fragments(...parts){return parts.filter(Boolean).join('\n\n')}
+function displayParts(block){return block?{body:block.body||'',speech:dialogueText(block.dialogue)}:{body:'',speech:''}}
+function makeButton(label,fn,primary=false,disabled=false){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;if(primary)b.classList.add('primary');b.addEventListener('click',fn);return b;
+}
+function updateHud(){
+ $('hud').hidden=false;$('floorItem').hidden=screen==='title'||archiveOpen;
+ $('floor').textContent=fmt(run?.floor??START_FLOOR)+'F';
+ $('navTitle').disabled=busy;$('navArchive').disabled=busy;$('savePlay').disabled=busy||!run||screen==='error';$('loadPlay').disabled=busy;$('exportBackup').disabled=busy;$('importBackup').disabled=busy;
+ $('storageWarn').hidden=storageOK;
+}
+function render({tag='',heading='',body='',speech='',afterBody='',afterSpeech='',actions=[],note='',title=false,bg='dark',ui='dark',realm=''}={}){
+ palette(bg,ui,realm);const token=++renderToken;
+ $('content').classList.toggle('title-screen',title);$('kicker').textContent=tag;
+ $('heading').hidden=!heading;$('heading').textContent=heading;$('prose').textContent=body;
+ $('speech').textContent=speech;$('afterProse').textContent=afterBody;$('afterProse').hidden=!afterBody;$('afterSpeech').textContent=afterSpeech;$('afterSpeech').hidden=!afterSpeech;$('note').hidden=!note;$('note').textContent=note;
+ $('choices').replaceChildren(...actions.map(([label,fn],i)=>makeButton(label,()=>{if(!busy&&!archiveOpen&&token===renderToken)fn()},i===0)));
+ updateHud();
+}
+function titleScreen(){
+ if(busy)return;playMessage('');run=null;screen='title';archiveOpen=false;$('game').hidden=false;$('archive').hidden=true;
+ render({heading:common.title,body:common.titleBody,title:true,bg:common.backgroundPalette,ui:common.uiPalette,
+ actions:[[L.start,start]],note:common.notice});
+}
+function start(){
+ if(busy)return;playMessage('');archiveOpen=false;$('archive').hidden=true;$('game').hidden=false;run=createRun();screen='game';
+ renderIntro();
+}
+function renderIntro(){
+ render({tag:'13F',body:common.intro.body,speech:dialogueText(common.intro.dialogue),actions:[[L.next,descend]],bg:common.backgroundPalette,ui:common.uiPalette});
+}
+function descend(){
+ if(busy||archiveOpen||!run||!['intro','rejected'].includes(run.phase))return;
+ playMessage('');let next;try{next=advance(run)}catch(e){showError(e.message);return}
+ busy=true;const token=++renderToken;
+ const transition=$('transition');
+ $('flash').textContent=fmt(next.floor)+'F';transition.classList.remove('number');transition.classList.add('show');$('choices').replaceChildren();updateHud();
+ const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduced){
+  setTimeout(()=>{if(token===renderToken)transition.classList.add('number')},350);
+  setTimeout(()=>{if(token===renderToken)$('floor').textContent=fmt(next.floor)+'F'},800);
+  setTimeout(()=>{if(token===renderToken)transition.classList.remove('number')},1300);
+ }
+ setTimeout(()=>{
+  if(token!==renderToken){transition.classList.remove('show','number');busy=false;updateHud();return}
+  run=next;busy=false;transition.classList.remove('show','number');renderEncounter();
+ },reduced?0:1550);
+}
+function renderEncounter(){
+ const e=ENTITY_MAP.get(run.current),t=TEXT.encounters[e.id],forced=run.floor===1;
+ const extra=forced?displayParts(common.forced):displayParts(null),specific=forced?displayParts(t.forced):displayParts(null);
+ const body=t.scene,speech=dialogueText(t.dialogue),afterBody=fragments(extra.body,specific.body),afterSpeech=fragments(extra.speech,specific.speech);
+ const accept=forced?L.forcedAccept:(t.choices?.accept??(e.mode==='board'?L.boardAccept:L.exitAccept));
+ const reject=t.choices?.reject??(e.mode==='board'?L.boardReject:L.exitReject);
+ const actions=[[accept,()=>onEncounter(true)]];
+ if(!forced)actions.push([reject,()=>onEncounter(false)]);
+ render({tag:fmt(run.floor)+'F',body,speech,afterBody,afterSpeech,actions,...encounterPalette(t)});
+}
+function onEncounter(accept){
+ if(!run||run.phase!=='encounter'||busy||archiveOpen)return;
+ playMessage('');try{run=resolveEncounter(run,accept)}catch(e){showError(e.message);return}
+ if(!accept){renderRejected();return}
+ renderAccepted();
+}
+function renderRejected(){
+ const t=TEXT.encounters[run.current],r=displayParts(t.reject);
+ render({tag:fmt(run.floor)+'F',body:r.body,speech:r.speech,actions:[[L.next,descend]],...encounterPalette(t)});
+}
+function renderAccepted(){
+ const t=TEXT.encounters[run.current],e=ENTITY_MAP.get(run.current),a=displayParts(t.accept);
+ if(run.phase==='branch'){
+  const b=displayParts(t.branch);
+  render({tag:fmt(run.floor)+'F',body:a.body,speech:a.speech,afterBody:b.body,afterSpeech:b.speech,actions:run.routeKeys.map(key=>[t.branch.choices[key],()=>chooseRoute(key)]),...encounterPalette(t,true)});
+ }else{
+  // 続きを読む操作だけ。H/Mに追加の選択肢はない。
+  render({tag:fmt(run.floor)+'F',body:a.body,speech:a.speech,actions:[[L.continue,()=>chooseRoute(run.routeKeys[0])]],...encounterPalette(t,true)});
+ }
+}
+function restoreRun(){
+ switch(run.phase){
+  case 'intro':renderIntro();break;
+  case 'encounter':renderEncounter();break;
+  case 'rejected':renderRejected();break;
+  case 'accepted':case 'branch':renderAccepted();break;
+  case 'ended':finish();break;
+ }
+}
+function chooseRoute(key){
+ if(!run||busy||archiveOpen||!['accepted','branch'].includes(run.phase))return;
+ playMessage('');try{run=resolveRoute(run,key);record(run.endId)}catch(e){showError(e.message);return}
+ finish();
+}
+function finish(){
+ screen='end';const e=END_MAP.get(run.endId),t=TEXT.endings[e.id];
+ render({heading:displayEnd(e),body:t.body,actions:[[L.retry,start],[L.title,titleScreen],[L.share,shareEnd]],bg:t.backgroundPalette,ui:t.uiPalette,realm:t.realmPalette});
+}
+function shareEnd(){
+ if(!run?.endId)return;
+ const s=common.share,end=END_MAP.get(run.endId),entity=ENTITY_MAP.get(end.entityId);
+ const character=CHAR_MAP.get(end.characterId).name;
+ const action=entity.mode==='board'?'を乗せました':'とともに降りました';
+ const values={character,action,end:displayEnd(end),hashtag:s.hashtag.replace(/^#/,''),url:s.url};
+ const txt=s.text.replace(/\{(character|action|end|hashtag|url)\}/g,(_,key)=>values[key]);
+ const url=new URL('https://twitter.com/intent/tweet');url.searchParams.set('text',txt);
+ window.open(url.toString(),'_blank','noopener,noreferrer');
+}
+function openArchive(){
+ if(busy)return;archiveOpen=true;$('game').hidden=true;$('archive').hidden=false;
+ archiveSelected=null;palette('dark','dark');renderArchive();archiveMessage('');
+}
+function archiveMessage(msg){$('archiveMessage').textContent=msg;$('archiveMessage').hidden=!msg}
+function renderArchive(){
+ $('archiveCount').textContent=countLabel()+'（'+rate()+'%）';
+ $('archiveList').replaceChildren();$('archiveDetail').hidden=true;
+ for(const c of [...ARCHIVE_CHARACTER_ORDER.map(id=>CHAR_MAP.get(id)),{id:null,name:'その他'}]){
+  const es=archiveEntries(c.id);if(!es.length)continue;
+  const group=document.createElement('div');group.className='archive-group';
+  const h=document.createElement('h3');h.textContent=c.name+'　'+es.filter(e=>e.id&&records.has(e.id)).length+'/'+es.length;group.append(h);
+  const grid=document.createElement('div');grid.className='archive-grid';
+  for(const e of es){
+   const unlocked=!!e.id&&records.has(e.id);
+   const b=makeButton('',()=>{if(unlocked)showArchiveEnd(e.id)},false,!unlocked);b.classList.add('archive-item');
+   const id=document.createElement('span');id.className='id';id.textContent=displayEnd(e);b.append(id);
+   if(!unlocked){const label=document.createElement('span');label.className='locked-label';label.textContent='？？？';b.append(label)}grid.append(b);
+  }group.append(grid);$('archiveList').append(group);
+ }
+ if(archiveSelected&&records.has(archiveSelected)&&END_MAP.has(archiveSelected))showArchiveEnd(archiveSelected,false);
+ updateHud();
+}
+function showArchiveEnd(id,scroll=true){
+ if(!records.has(id)||!END_MAP.has(id))return;
+ archiveSelected=id;const e=END_MAP.get(id),t=TEXT.endings[id],c=CHAR_MAP.get(e.characterId);
+ $('archiveDetail').textContent=fragments(displayEnd(e),t.archiveDescription,t.body);
+ $('archiveDetail').hidden=false;if(scroll)$('archiveDetail').scrollIntoView({block:'nearest',behavior:'auto'});
+}
+function closeArchive(){
+ if(!archiveOpen||busy)return;archiveOpen=false;$('archive').hidden=true;$('game').hidden=false;
+ // 画面の内容と進行を維持して戻る。色だけ元に戻す。
+ if(screen==='title')palette(common.backgroundPalette,common.uiPalette);
+ else if(screen==='end'){const t=TEXT.endings[run.endId];palette(t.backgroundPalette,t.uiPalette,t.realmPalette)}
+ else if(run?.current){const t=TEXT.encounters[run.current],p=encounterPalette(t,['accepted','branch'].includes(run.phase));palette(p.bg,p.ui,p.realm)}
+ else palette(common.backgroundPalette,common.uiPalette);
+ // インポートでタイトルの回収数が変わっていた場合にだけ再描画。
+ if(screen==='title')titleScreen();else updateHud();
+}
+function showError(message){
+ busy=false;screen='error';++renderToken;$('transition').classList.remove('show','number');
+ render({tag:'DATA ERROR',heading:'データの不備',body:message,actions:[[L.title,titleScreen]]});
+}
+$('navTitle').addEventListener('click',titleScreen);$('navArchive').addEventListener('click',()=>archiveOpen?closeArchive():openArchive());
+$('archiveBack').addEventListener('click',closeArchive);
+$('savePlay').addEventListener('click',exportPlay);
+$('loadPlay').addEventListener('click',()=>{if(!busy)$('playFile').click()});
+$('playFile').addEventListener('change',async()=>{const input=$('playFile'),file=input.files?.[0];input.value='';await importPlay(file)});
+$('exportBackup').addEventListener('click',exportRecords);
+$('importBackup').addEventListener('click',()=>$('backupFile').click());
+$('backupFile').addEventListener('change',async()=>{const input=$('backupFile'),file=input.files?.[0];input.value='';await importRecords(file)});
+const errors=validateData(LOGIC,TEXT);
+if(errors.length){
+ // データエラー時には開始ボタンを設けず、安全に停止する。
+ $('navTitle').disabled=true;$('navArchive').disabled=true;
+ render({tag:'DATA ERROR',heading:'データを確認してください',body:errors.join('\n'),actions:[]});
+ $('navTitle').disabled=true;$('navArchive').disabled=true;
+}else{
+ $('brandTitle').textContent=common.title;$('brandReading').textContent=common.reading;document.title=common.title;
+ titleScreen();
+}
+
+</script>
+</body></html>
