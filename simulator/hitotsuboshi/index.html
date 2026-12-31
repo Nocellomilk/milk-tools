@@ -522,7 +522,7 @@ function siblingChange(s,p,x){
  }
  if(x.action==="child"){const partner=personBy(s,p.partnerId);if(p.maritalStatus!=="married"||!partner?.alive)return false;
   const sex=x.sex||pick(s,["male","female"]),rel=sex==="male"?"甥":"姪",child=addPerson(s,x.name||p.name+"の"+rel+((p.childrenIds?.length||0)+1),"human",["きょうだいの子",rel],{family:true,birthElapsed:s.elapsed,sex,parents:[p.id,partner.id],closeness:20});
-  (p.childrenIds??=[]).push(child.id);(partner.childrenIds??=[]).push(child.id);log(s,"system.kinship",p.name+"に子が生まれた。",{personId:p.id});return true;
+  (p.childrenIds??=[]).push(child.id);(partner.childrenIds??=[]).push(child.id);if(!x.quiet)log(s,"system.kinship",p.name+"に子が生まれた。",{personId:p.id});return true;
  }
  return false;
 }
@@ -1452,7 +1452,7 @@ function apply(s,effects,ctx){let result=[];const p=personBy(s,ctx.personId);
  case "education":if(x.action==="enroll")enrollSchool(s,x.school);else if(x.action==="graduate")endSchool(s,"graduated",x.reason);else if(x.action==="withdraw")endSchool(s,"withdrawn",x.reason);break;
  case "club":if(x.action==="join")joinClub(s,x.name);else if(x.action==="leave")leaveClub(s,x.reason||"引退");break;
  case "employment":if(x.action==="start")startJob(s,x.type,x.occupation,x.salary);else changeJob(s,x);break;
- case "sibling":siblingChange(s,p,x);break;
+ case "sibling":siblingChange(s,p,ctx.id==="A56"&&x.action==="child"?{...x,quiet:true}:x);break;
  case "career":career(s,x.value);break;
  case "createSibling":createSibling(s,{...x,quiet:["I23","demo.olderSibling","demo.youngerSibling"].includes(ctx.id)});break;
  case "createCaregiver":createCaregiver(s);break;
