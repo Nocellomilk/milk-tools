@@ -1,1 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>初春めぐり</title>
+<style>
+:root{--paper:#fffaf0;--cream:#f8f0df;--ink:#28463e;--green:#31584c;--deep:#173e35;--wine:#a63f44;--red:#7d3037;--gold:#be9660;--line:#d7c5a8;--muted:#766d59;--shadow:0 8px 26px #33351d0c}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(90deg,#31584c0b 50%,transparent 50%),linear-gradient(#31584c0b 50%,transparent 50%),#f5edda;background-size:24px 24px;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #bd943d;outline-offset:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 20px 32px}
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff7df;text-align:center;padding:28px 20px 24px;border:1px solid #1e4b3c;border-radius:16px 16px 6px 6px;box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(135deg,#9b3e41 0 10px,#fff1ce 10px 20px,#285344 20px 30px,#fff1ce 30px 40px)}
+.hero:before{top:0}.hero:after{bottom:0}
+.ornament{color:#e3c48a;letter-spacing:.6em;font-size:14px;margin:0 0 5px 7px}
+.english{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,6vw,48px);line-height:1.07;letter-spacing:.025em;font-weight:normal;margin:0}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:600;font-size:clamp(15px,3vw,22px);letter-spacing:.15em;margin:8px 0 0}
+.tag{display:inline-block;background:#fff2d9;color:var(--red);border:1px solid #eacb9b;border-radius:99px;padding:3px 12px;font-size:11px;font-weight:bold;letter-spacing:.08em;margin-top:12px}
+.note{margin:12px 0 16px;background:#fff9ee;border-left:4px solid var(--red);padding:9px 12px;border-radius:0 8px 8px 0;color:#5b5549;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:17px}
+.board-panel{grid-row:1 / span 2;min-width:0}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}
+h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:18px;letter-spacing:.06em;margin:0;font-weight:600}
+.en{font-family:Georgia,serif;color:var(--muted);font-size:11px;letter-spacing:.15em}
+.startrow{display:flex;align-items:center;gap:8px;margin-bottom:11px;font-size:12px;color:var(--muted)}
+.start{border:1px solid var(--line);background:#fffdf5;border-radius:8px;padding:6px 12px;font-family:Georgia,serif;font-weight:bold;letter-spacing:.12em;color:var(--green)}
+.start.current{background:var(--wine);color:#fff;border-color:var(--red)}
+.startrow .down{color:var(--gold);font-size:19px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;padding:4px 0}
+.cell{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:69px;aspect-ratio:1.08;border:1px solid #d8c7a7;border-radius:8px;background:#fff9eb;color:var(--ink);box-shadow:inset 0 -3px #eadcc1;transition:background .15s,color .15s;isolation:isolate}
+.cell:nth-child(4n+2){background:#f0f4e9}
+.cell:nth-child(4n+3){background:#f7eddf}
+.cell .num{font-family:Georgia,serif;font-size:clamp(19px,4vw,29px);line-height:1;font-weight:normal;font-variant-numeric:tabular-nums}
+.cell .small{font-size:9px;line-height:1.3;color:var(--muted);margin-top:4px;white-space:nowrap}
+.cell.passed{background:#f1eee4;color:#8d897a;box-shadow:none}
+.cell.visited{background:#e0ecd9;border-color:#8da88b;color:#254e3d;box-shadow:inset 0 -3px #bfceb4}
+.cell.visited .small{color:#31584c}
+.cell.current{background:var(--wine);border:2px solid var(--red);color:#fffdf5;box-shadow:0 0 0 2px #dbbe82,inset 0 -3px #7d3037;z-index:2}
+.cell.current .small{color:#ffebc2;font-weight:bold}
+.cell.finish:not(.current):not(.visited){border-color:var(--gold);background:#f8e8c9}
+.cell[data-dir]:after{position:absolute;z-index:3;display:grid;place-items:center;width:11px;height:11px;line-height:1;font-size:12px;font-weight:bold;color:#a88450;pointer-events:none}
+.cell[data-dir="right"]:after{content:"›";right:-12px;top:calc(50% - 5px)}
+.cell[data-dir="left"]:after{content:"‹";left:-12px;top:calc(50% - 5px)}
+.cell[data-dir="down"]:after{content:"⌄";bottom:-12px;left:calc(50% - 5px)}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #d0c0a3;border-radius:3px;vertical-align:-1px;background:#fff9eb}
+.dot.now{background:var(--wine);border-color:var(--wine)}.dot.vis{background:#e0ecd9;border-color:#8da88b}.dot.pass{background:#f1eee4;color:#a39a88}
+.statuses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:#f5ecdc;border:1px solid #eee0c6;border-radius:8px;text-align:center;padding:9px 7px}
+.stat-label{font-size:11px;color:var(--muted);display:block}
+.stat strong{font-family:Georgia,"Yu Mincho",serif;font-size:27px;line-height:1.2;font-weight:normal}
+.stat small{font-size:12px;color:var(--muted)}
+.dice-tray{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0 16px}
+.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:7px;aspect-ratio:1;border:1px solid #ceb997;border-radius:7px;background:#fffdf6;box-shadow:0 3px #dfc9a7}
+.die:not(.used){display:grid;place-items:center;grid-template-columns:1fr;grid-template-rows:1fr;color:#988461;font-family:Georgia,serif;font-size:18px;}
+.die.used{background:#e9eddf;border-color:#b5c4ac;box-shadow:0 3px #c5ceb8}
+.die.last{background:#a63f44;border-color:#7d3037;box-shadow:0 3px #7d3037}
+.pip{border-radius:50%;background:transparent;aspect-ratio:1;align-self:center;justify-self:center;width:100%;max-width:8px}
+.pip.on{background:#31584c}.last .pip.on{background:#fff7df}
+.roll{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wine);color:#fff8e7;border:1px solid var(--red);padding:12px 10px;border-radius:8px;width:100%;font-size:17px;font-weight:bold;letter-spacing:.06em;box-shadow:0 3px var(--red);}
+.roll:not(:disabled):hover{background:#8e323c;transform:translateY(-1px)}
+.roll:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.roll:disabled{background:#d4cabb;color:#746d60;border-color:#b8ad9b;box-shadow:0 3px #b8ad9b;cursor:default}
+.message{border:1px dashed #c7b38f;margin:14px 0 0;border-radius:8px;background:#fffdf5;min-height:65px;padding:10px 12px;font-size:13px;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.message b{color:var(--red)}
+.message.finished{background:#f0f4e9;border-color:#8fa48c}
+.controls{display:flex;justify-content:flex-end;margin-top:10px}
+.secondary{color:var(--green);background:transparent;border:1px solid #cdbb9f;border-radius:6px;padding:5px 10px;font-size:12px}
+.secondary:hover{background:#f2e8d6}
+.log{list-style:none;margin:0;padding:0;max-height:290px;overflow:auto}
+.log li{padding:10px 0;border-bottom:1px dashed #ded0b7;display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:center;font-size:13px}
+.log li:last-child{border-bottom:none}
+.log .turn{font-family:Georgia,serif;color:var(--muted);font-size:13px}
+.log strong{color:var(--wine);font-weight:bold}
+.empty{font-size:13px;color:var(--muted);margin:4px 0 0}
+.footer{text-align:center;font-size:11px;color:var(--muted);margin:18px 0 0}
+@media(max-width:730px){
+.wrap{padding:11px 11px 25px}.hero{padding:22px 10px 19px}.layout{grid-template-columns:minmax(0,1fr);gap:11px}.panel{padding:12px}.board-panel{grid-row:auto;order:2}.play-panel{order:1}.log-panel{order:3}
+.statuses{margin-bottom:8px}.stat{padding:5px}.stat strong{font-size:24px}
+.dice-tray{max-width:310px;margin:9px auto 12px}.die{min-width:0;max-height:42px;padding:6px}
+.roll{padding:10px;font-size:16px}.message{min-height:0;padding:8px 10px;margin-top:10px}.controls{margin-top:7px}.section-title{margin-bottom:8px}
+.cell{min-height:44px;aspect-ratio:1.05;border-radius:6px}.board{gap:8px}.cell[data-dir="right"]:after{right:-10px}.cell[data-dir="left"]:after{left:-10px}.cell[data-dir="down"]:after{bottom:-10px}.cell .small{font-size:8px;margin-top:3px}.legend{gap:8px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--red:#790C30;--wine:#A23C5C;--green:#304F3A;--sage:#8EAA79;--cream:#F5EFE2;--pink:#C58F98;--ink:var(--green);--jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+[hidden]{display:none!important}
+body{background:radial-gradient(#a23c5c19 1px,transparent 1px) center/15px 15px var(--cream);font:16px/1.75 var(--jp);overflow-wrap:anywhere;min-height:100vh;display:flex;flex-direction:column}
+body:before,body:after{content:'';height:19px;border-block:3px double var(--sage);background:linear-gradient(90deg,#790c3080 50%,transparent 50%),linear-gradient(#790c3080 50%,transparent 50%),var(--pink);background-size:20px 20px}
+body:after{margin-top:auto}.wrap{width:100%}
+.hero{background:var(--cream);color:var(--red);border-color:var(--pink);margin-bottom:16px;padding-block:18px}
+.hero:before,.hero:after{height:1px;background:var(--sage);margin:5px}
+.english{font:normal clamp(26px,6vw,54px)/1.1 "Yeseva One",Georgia,serif;letter-spacing:0}
+.ornament{color:var(--wine)}h1,h2{font-family:var(--jp)}h1{color:var(--green);font-size:17px}
+.en{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px "Cormorant Garamond",Georgia,serif;color:var(--green);letter-spacing:.1em}
+.en:before,.en:after{content:'';width:1.7em;border-top:1px solid var(--sage)}
+.panel{outline:1px dashed var(--pink);outline-offset:-6px;min-width:0}
+.card{max-width:640px;margin:auto;padding:24px clamp(17px,4vw,36px)}
+.card .en{font-size:23px;color:var(--red)}
+button,button.roll{background:var(--green);color:var(--cream);border:4px double var(--cream);border-radius:9px;padding:9px;width:100%;min-height:46px;touch-action:manipulation;font-weight:bold;box-shadow:none;overflow-wrap:anywhere}
+button:hover,button.roll:hover{background:var(--red)}
+.secondary{width:auto;color:var(--green);min-height:40px;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+label{display:flex;align-items:center;gap:6px;padding:8px;background:var(--cream);border-radius:7px;cursor:pointer;min-height:46px;font-size:15px}
+input{accent-color:var(--red);min-width:0;margin:0}input[type=radio]{flex:none}
+label:has(:checked){box-shadow:inset 0 0 0 1px var(--wine);color:var(--red);background:#f8e7e4}
+.names label{font:bold 19px Georgia;color:var(--red);background:none;padding:0}
+.names input{font:16px var(--jp);padding:10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);width:100%}
+fieldset{min-width:0;border:0;border-top:1px solid var(--line);padding:0;margin:18px 0 6px}legend{padding-right:12px;font-weight:bold}
+#resume{margin-bottom:16px}#warning,#notice,#people,#title{text-align:center;white-space:pre-wrap;color:var(--red);margin-bottom:10px}#warning:empty{display:none}
+#title{font-size:23px;border-block:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--red);padding:8px 0}
+#full,#ending,.prose{white-space:pre-wrap;line-height:1.85}
+.message{font-size:16px;display:block}.message h2{color:var(--red);margin:5px 0 10px}.message button{margin-top:8px}.message small{display:block;font-size:14px}
+.log{max-height:420px}.log details{border-bottom:1px dotted var(--pink)}
+.board .cell{background:var(--tile);color:#233529;box-shadow:inset 0 -3px #0001;width:100%;min-height:0}
+.cell .small,.cell.current .small{color:inherit;font-size:12px}
+.cell.passed{background:linear-gradient(#fff8,#fff8),var(--tile);border-style:dashed}
+.cell.visited{border:2px solid var(--green)}
+.cell.current{background:var(--red);color:white;border-color:var(--paper);box-shadow:0 0 0 2px var(--red)}
+.cell:before{content:attr(data-mark) attr(data-time);position:absolute;left:3px;top:0;font:bold 11px var(--jp)}
+.cell.passed:before{font-size:16px;line-height:1}
+.legend{color:var(--ink);font-size:13px;gap:8px}
+.die{min-width:0;padding:5px;gap:2px}.die.last{background:var(--wine)}
+@media(max-width:900px){.cell .num{font-size:20px}.cell .small{font-size:10px;margin-top:1px}.cell:before{font-size:9px}.cell{padding-top:7px}.section-title .en:before,.section-title .en:after{display:none}}
+@media(max-width:450px){#relations{grid-template-columns:1fr}.pair label{font-size:14px}.cell .num{font-size:16px}.cell .small{font-size:9px}.cell:before{font-size:8px;left:1px}.board{gap:7px}.board .cell{min-height:41px}.section-title .en{font-size:11px}.card .en{font-size:18px}.section-title h2{font-size:16px}.panel{padding:14px}.pair button{font-size:14px}}
 
+.cell.happening .small{font-size:10px;font-weight:700;letter-spacing:-.04em}
+@media(max-width:450px){.cell.happening .small{font-size:clamp(6px,2.15vw,10px)}}
+@media(prefers-reduced-motion:no-preference){.rolling .last{animation:pop .28s ease-out}@keyframes pop{from{transform:rotate(-45deg) scale(.65)}}}
+
+/* 仮デザイン：和風パレット。正式デザイン時はこのブロックを変更。 */
+:root{--paper:#fffdf7;--cream:#f8f3e8;--ink:#493529;--green:#775124;--deep:#952d28;--wine:#bd483a;--red:#9e3027;--gold:#b78b38;--line:#dfcba7;--muted:#776752;--sage:#c7a465;--pink:#e0b995;--shadow:0 7px 25px #54371a0c}
+body{background:radial-gradient(circle at 0 0,#b78b3813 0 3px,transparent 3px) 0 0/22px 22px,var(--cream);color:var(--ink)}
+body:before,body:after{height:15px;border-block:2px solid #c8a768;background:repeating-linear-gradient(135deg,#9e3027 0 14px,#b8493e 14px 28px)}
+.hero{background:linear-gradient(135deg,#fffdf7,#f9ebd7);border:1px solid var(--gold);color:var(--red);padding:24px 12px}
+.hero:before,.hero:after{background:#bc9450}.hero .english{font:600 clamp(26px,6vw,44px)/1.2 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.13em}
+.hero h1{font:normal 12px Georgia,serif;letter-spacing:.15em;color:var(--muted);margin-top:12px}
+.ornament{color:var(--gold);letter-spacing:1em}.panel{outline-color:#dfcba7}.en{color:var(--gold)}
+button,button.roll{background:var(--red);color:#fffaf0;border-color:#fff1d8}.secondary{background:#fffaf0;color:var(--red);border:1px solid var(--line)}
+label:has(:checked){background:#f8e6d9}.stat{background:#fff6e8;border-color:#ead3b2}
+.board .cell{color:#4a382a;box-shadow:inset 0 -3px #7d613019}.board .cell.current{color:#fffdf5;background:var(--wine)}
+.cell.visited{border-color:var(--red)}.cell .small{font-size:11px;white-space:normal;text-align:center;line-height:1.1}.cell .cat-icon{font-size:14px;line-height:1;color:inherit;margin-top:2px}
+.cell.finish{border:2px solid var(--gold)}.cell.finish .num{font-weight:bold}
+.die.last{background:var(--wine);border-color:var(--red)}.pip.on{background:var(--red)}.last .pip.on{background:#fff7df}
+.collection-panel{margin-top:16px}.collection-panel summary{font-size:17px}.collection-panel h3{font-size:15px;border-bottom:1px solid var(--line);margin:15px 0 7px}
+.end-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.end-grid button{background:#fff9ee;border:1px solid var(--line);color:var(--red);font-size:13px;font-weight:normal;text-align:left;padding:9px}.end-grid button:disabled{color:var(--muted);background:#f1ebdf;cursor:default}.collection-panel #collectionDetail{border:1px solid var(--gold);padding:12px;border-radius:8px;background:#fff9ee;white-space:pre-wrap}
+@media(max-width:450px){.cell .small{font-size:clamp(7px,2vw,10px)}.cell .cat-icon{font-size:11px}.board .cell{min-height:50px}.end-grid{grid-template-columns:1fr}.hero{padding-block:18px}}
+
+/* 初春めぐり：承認済みの桃色・紅白・金色の正月意匠。
+   既存のレイアウト、操作、表示状態を変更しない外観差分。 */
+:root{
+ --paper:#fffcf3;--cream:#fff3e6;--ink:#63413b;--green:#885043;--deep:#aa3025;
+ --wine:#bd3d2c;--red:#b83225;--gold:#b18a37;--line:#e7cdaa;--muted:#84635a;
+ --sage:#e2bb65;--pink:#e8aa94;--shadow:0 5px 20px #9e452c15;
+ --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+ --ume:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23e98e79' stroke='%23fff4eb' stroke-width='1.6'%3E%3Ccircle cx='50' cy='28' r='22'/%3E%3Ccircle cx='72' cy='44' r='22'/%3E%3Ccircle cx='64' cy='69' r='22'/%3E%3Ccircle cx='36' cy='69' r='22'/%3E%3Ccircle cx='28' cy='44' r='22'/%3E%3C/g%3E%3Ccircle cx='50' cy='51' r='12' fill='%23fff5df'/%3E%3Cg stroke='%23c99a42' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M50 39v24M39 47l22 8M41 59l18-16'/%3E%3C/g%3E%3Ccircle cx='50' cy='51' r='3' fill='%23b4823a'/%3E%3C/svg%3E");
+ --ume-pair-left:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%3E%3Cg%20transform%3D%22translate%2855%2065%29%22%3E%3Cg%20fill%3D%22%23d74435%22%20stroke%3D%22%23fff3e6%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%220.000%22%20cy%3D%22-25.300%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%2224.062%22%20cy%3D%22-7.818%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%2214.871%22%20cy%3D%2220.468%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%22-14.871%22%20cy%3D%2220.468%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%22-24.062%22%20cy%3D%22-7.818%22%20r%3D%2225.300%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%2213.75%22%20fill%3D%22%23fff3d9%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8893c%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%200L9.900%200.000%22%2F%3E%3Cpath%20d%3D%22M0%200L3.059%209.415%22%2F%3E%3Cpath%20d%3D%22M0%200L-8.009%205.819%22%2F%3E%3Cpath%20d%3D%22M0%200L-8.009%20-5.819%22%2F%3E%3Cpath%20d%3D%22M0%200L3.059%20-9.415%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28119%2037%29%22%3E%3Cg%20fill%3D%22%23f2b09a%22%20stroke%3D%22%23fff3e6%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%220.000%22%20cy%3D%22-16.560%22%20r%3D%2216.560%22%2F%3E%3Ccircle%20cx%3D%2215.749%22%20cy%3D%22-5.117%22%20r%3D%2216.560%22%2F%3E%3Ccircle%20cx%3D%229.734%22%20cy%3D%2213.397%22%20r%3D%2216.560%22%2F%3E%3Ccircle%20cx%3D%22-9.734%22%20cy%3D%2213.397%22%20r%3D%2216.560%22%2F%3E%3Ccircle%20cx%3D%22-15.749%22%20cy%3D%22-5.117%22%20r%3D%2216.560%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%229.0%22%20fill%3D%22%23fff3d9%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8893c%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%200L6.480%200.000%22%2F%3E%3Cpath%20d%3D%22M0%200L2.002%206.163%22%2F%3E%3Cpath%20d%3D%22M0%200L-5.242%203.809%22%2F%3E%3Cpath%20d%3D%22M0%200L-5.242%20-3.809%22%2F%3E%3Cpath%20d%3D%22M0%200L2.002%20-6.163%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --ume-pair-right:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%3E%3Cg%20transform%3D%22translate%28105%2055%29%22%3E%3Cg%20fill%3D%22%23d74435%22%20stroke%3D%22%23fff3e6%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%220.000%22%20cy%3D%22-25.300%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%2224.062%22%20cy%3D%22-7.818%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%2214.871%22%20cy%3D%2220.468%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%22-14.871%22%20cy%3D%2220.468%22%20r%3D%2225.300%22%2F%3E%3Ccircle%20cx%3D%22-24.062%22%20cy%3D%22-7.818%22%20r%3D%2225.300%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%2213.75%22%20fill%3D%22%23fff3d9%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8893c%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%200L9.900%200.000%22%2F%3E%3Cpath%20d%3D%22M0%200L3.059%209.415%22%2F%3E%3Cpath%20d%3D%22M0%200L-8.009%205.819%22%2F%3E%3Cpath%20d%3D%22M0%200L-8.009%20-5.819%22%2F%3E%3Cpath%20d%3D%22M0%200L3.059%20-9.415%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2841%2083%29%22%3E%3Cg%20fill%3D%22%23f2b09a%22%20stroke%3D%22%23fff3e6%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%220.000%22%20cy%3D%22-16.100%22%20r%3D%2216.100%22%2F%3E%3Ccircle%20cx%3D%2215.312%22%20cy%3D%22-4.975%22%20r%3D%2216.100%22%2F%3E%3Ccircle%20cx%3D%229.463%22%20cy%3D%2213.025%22%20r%3D%2216.100%22%2F%3E%3Ccircle%20cx%3D%22-9.463%22%20cy%3D%2213.025%22%20r%3D%2216.100%22%2F%3E%3Ccircle%20cx%3D%22-15.312%22%20cy%3D%22-4.975%22%20r%3D%2216.100%22%2F%3E%3C%2Fg%3E%3Ccircle%20r%3D%228.75%22%20fill%3D%22%23fff3d9%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b8893c%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M0%200L6.300%200.000%22%2F%3E%3Cpath%20d%3D%22M0%200L1.947%205.992%22%2F%3E%3Cpath%20d%3D%22M0%200L-5.097%203.703%22%2F%3E%3Cpath%20d%3D%22M0%200L-5.097%20-3.703%22%2F%3E%3Cpath%20d%3D%22M0%200L1.947%20-5.992%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --gold-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='42' viewBox='0 0 72 42'%3E%3Cg fill='none' stroke='%23d9b66b' stroke-opacity='.28' stroke-width='1'%3E%3Cpath d='M0 21 12 0h24l12 21-12 21H12ZM24 21 36 0h24l12 21-12 21H36ZM0 21h72M12 0l24 42M36 0 12 42M36 0l24 42M60 0 36 42'/%3E%3C/g%3E%3C/svg%3E");
+}
+body{
+ background:var(--gold-pattern) repeat,linear-gradient(135deg,#fffdf6 0%,#fff5e9 48%,#fce9dc 100%);
+ background-attachment:scroll,fixed;color:var(--ink);line-height:1.75;font-size:16px;
+}
+body::before,body::after{
+ width:100%;flex:none;height:16px;border-block:1px solid #bc9350;
+ background:repeating-linear-gradient(120deg,#bd3b2c 0 8px,#df8a69 8px 16px,#f2c770 16px 19px,#fff5df 19px 27px);
+}
+.wrap{padding-top:20px}
+.hero{
+ position:relative;isolation:isolate;color:var(--red);text-align:center;
+ border:1px solid #cf9b57;border-radius:14px;outline:1px solid #fff7e0;outline-offset:-6px;
+ margin-bottom:18px;padding:30px 80px 27px;
+ background:
+  var(--ume-pair-left) left 16px top 17px/104px 78px no-repeat,
+  var(--ume-pair-right) right 18px bottom 15px/120px 90px no-repeat,
+  linear-gradient(125deg,#efa58c 0%,#ffead7 35%,#fff9ef 50%,#ffe8d4 66%,#efa58c 100%);
+ box-shadow:0 5px 20px #b14b3022;
+}
+.hero::before,.hero::after{left:14px;right:14px;margin:0;height:2px;background:linear-gradient(90deg,transparent,#c89f50,transparent)}
+.hero::before{top:9px}.hero::after{bottom:9px}
+.hero .english{font:700 clamp(30px,5vw,54px)/1.18 var(--jp);letter-spacing:.13em;text-shadow:0 2px 0 #fff9f1,0 0 18px #fff8ea;margin:2px 0 0}
+.hero h1{font:500 12px/1.6 Georgia,var(--jp);letter-spacing:.16em;color:#865c53;margin-top:8px}
+.ornament{color:#b37f38;font-size:15px;letter-spacing:.7em;margin:0 0 7px 8px}
+.panel{
+ background:var(--paper);border:1px solid #e4c8a5;border-radius:12px;outline:1px solid #f2e0c6;outline-offset:-6px;
+ box-shadow:var(--shadow);
+}
+.card{padding:25px clamp(20px,4vw,36px)}
+.section-title{border-color:#ebd6b5;gap:6px}
+.section-title h2{color:#a83b48}
+.section-title h2::before{content:"";display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-4px;background:var(--ume) center/contain no-repeat}
+.en{color:#a07b38;letter-spacing:.08em}
+.en::before,.en::after{border-color:#ddbb71}
+.card .en{font:700 22px/1.6 var(--jp);color:#a82c44}
+button,button.roll{
+ background:linear-gradient(180deg,#ce5138,#b93626);color:#fffdf6;border:1px solid #a33023;
+ border-radius:9px;box-shadow:inset 0 0 0 2px #f9d6c3,0 3px 0 #9d3024;
+ min-height:46px;padding:10px 14px;font-weight:700;
+}
+button:hover,button.roll:hover,button.roll:not(:disabled):hover{background:#a93225}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 0 0 2px #f9d6c3}
+button:focus-visible,input:focus-visible{outline:3px solid #b18a37;outline-offset:2px}
+button:disabled,button.roll:disabled{background:#f0e4db;color:#876e63;border-color:#ddc8b9;box-shadow:none}
+.secondary{background:#fff9f2;color:#a93849;border:1px solid #ddbca5;box-shadow:none;min-height:40px}
+.secondary:hover{background:#fce4e0;color:#a02b43}
+label{background:#fdf2e7;border:1px solid #f0d7d0}
+label:has(:checked){background:#fce6d7;border-color:#d9a18b;color:#9c3443;box-shadow:none}
+.names label{border:none;font-family:Georgia,var(--jp);color:#aa2b43}
+.names input{background:#fffdf8;color:var(--ink);border-color:#e6c5b8}
+fieldset{border-color:#ebd7b7}legend{color:#9e3a46}
+.start{background:#fff9ec;border-color:#dbba7f;color:#9d394a}
+.start.current{background:#bd3d2c;color:white;border-color:#a62a42}
+.board-panel{min-width:0}
+.board{gap:10px}
+.board .cell{
+ border-color:#e0cbb5;border-radius:8px;color:#63413b;box-shadow:inset 0 -3px #7d463011;
+}
+.board .cell[aria-label*=" 飲食"]{--tile:#fbd8bd!important}
+.board .cell[aria-label*=" 買い物"]{--tile:#f8e8ab!important}
+.board .cell[aria-label*=" 体験"]{--tile:#d8e7f4!important}
+.board .cell[aria-label*=" 仲良し"]{--tile:#dcead3!important}
+.board .cell[aria-label*=" ハプニング"]{--tile:#e9dcf5!important}
+.board .cell[aria-label*=" 恋愛"]{--tile:#f9c5d3!important}
+.board .cell[aria-label*=" ゴール"]{--tile:#f4d697!important}
+.board .cell.passed{background:linear-gradient(#fff9,#fff9),var(--tile);border-style:dashed;color:#8c7a70;box-shadow:none}
+.board .cell.visited{border:2px solid #ae8241}
+.board .cell.current{background:#c23c2c;color:#fffdf6;border:2px solid #fff3cf;box-shadow:0 0 0 2px #ab3828,0 3px 6px #aa38282d;z-index:2}
+.cell.current .small{font-weight:700;color:inherit}
+.cell[data-dir]::after{color:#a97623;font-size:14px}
+.cell.finish{border:2px solid #b18a37}
+.cell.finish:not(.current):not(.visited){background:#f4d697}
+.cell .small{font-weight:500}
+.cell.happening .small{letter-spacing:-.055em}
+.legend{font-size:12px;color:#73534b}
+.legend span:last-child{max-width:100%;overflow-wrap:anywhere}
+.legend span:nth-child(1) .dot{background:#fbd8bd!important}
+.legend span:nth-child(2) .dot{background:#f8e8ab!important}
+.legend span:nth-child(3) .dot{background:#d8e7f4!important}
+.legend span:nth-child(4) .dot{background:#dcead3!important}
+.legend span:nth-child(5) .dot{background:#e9dcf5!important}
+.legend span:nth-child(6):not(:last-child) .dot{background:#f9c5d3!important}
+.legend span:nth-last-child(2) .dot{background:#f4d697!important}
+.stat{background:#fff2e5;border:1px solid #f0d8ba}
+.stat strong{color:#a33844}
+.stat-label{color:#835d58}
+.die{background:#fffdf7;border-color:#dfbaa4;box-shadow:0 3px #e7c5b7}
+.die:not(.used){color:#c79c58}
+.die.used{background:#f5e3d9;border-color:#ddbbad;box-shadow:0 3px #dfc3ac}
+.die.last{background:#bc3c2c;border-color:#a43829;box-shadow:0 3px #a43829}
+.pip.on{background:#a93648}.last .pip.on{background:#fff9ee}
+.message{background:#fffaf3;border:1px solid #ebcdac;border-radius:8px;padding:12px;line-height:1.8}
+.message h2{color:#a63348;font-size:19px}
+.message small{color:#8d6956}
+.message b{color:#aa2e43}
+.message .prose{margin-block:10px}
+.log details{border-color:#efd2be}
+summary{color:#9e3948}
+#people,#title{color:#9d3647}
+#title{border-color:#e6c695;background:#fff3e8;border-radius:6px;padding:12px 8px;line-height:1.5}
+#ending,.prose{color:#63413b;font-size:16px}
+#notice,#warning{color:#983e46}
+.collection-panel h3{border-color:#edd4ad;color:#983947}
+.end-grid button{box-shadow:none;background:#fff5eb;border-color:#e7c9ac;color:#a13a46}
+.end-grid button:not(:disabled):hover{background:#fce4dc;color:#92273c}
+.end-grid button:disabled{background:#f4ebe0;color:#8e7566}
+.collection-panel #collectionDetail{background:#fff9ef;border-color:#e1bd85}
+@media(max-width:730px){
+ .wrap{padding:12px 11px 24px}
+ .hero{padding:25px 56px 22px;background-size:68px 51px,76px 57px,auto;background-position:left 9px top 12px,right 10px bottom 8px,center}
+ .panel{padding:14px}.card{padding:20px 17px}
+ .board{gap:8px}
+ .board .cell .num{font-size:20px}
+ .message{padding:11px}
+}
+@media(max-width:450px){
+ .hero{padding:23px 44px 20px;background-size:52px 39px,60px 45px,auto}.hero .english{font-size:clamp(26px,8vw,38px);letter-spacing:.08em}
+ .hero h1{font-size:10px;letter-spacing:.11em}
+ .hero .ornament{font-size:12px}
+ .panel{padding:12px}.card{padding:18px 15px}
+ .board{gap:7px}.board .cell{min-height:50px;aspect-ratio:auto;padding-top:6px}
+ .board .cell .num{font-size:17px}
+ .board .cell .small{font-size:clamp(8px,2.35vw,10px)}
+ .board .cell.happening .small{font-size:clamp(6px,1.9vw,9px)}
+ .section-title h2::before{width:18px;height:18px;vertical-align:-4px}
+ .section-title .en{font-size:10px}
+ .pair.names{grid-template-columns:1fr}
+ .legend{font-size:11px}
+ .end-grid{grid-template-columns:1fr}
+ #people,#title{font-size:18px}
+}
+/* 正式HTMLではセマンティックなh1をタイトルに使用。旧h1指定より後に上書き。 */
+.hero h1.english{
+ font:700 clamp(30px,5vw,54px)/1.18 var(--jp);letter-spacing:.13em;
+ color:var(--red);margin:2px 0 0;text-shadow:0 2px 0 #fff9f1,0 0 18px #fff8ea;
+}
+.hero .hero-subtitle{font:500 12px/1.6 var(--jp);letter-spacing:.16em;color:#865c53;margin:8px 0 0}
+@media(max-width:450px){
+ .hero h1.english{font-size:clamp(26px,8vw,38px);letter-spacing:.08em}
+ .hero .hero-subtitle{font-size:10px;letter-spacing:.11em}
+}
+@media(max-width:450px){
+ .board .cell.happening .small{font-size:clamp(8px,2.2vw,10px);line-height:1.15;overflow-wrap:anywhere}
+ .board .cell{min-height:52px}
+}
+
+.cat-icon svg{display:block;width:18px;height:18px;overflow:visible}
+@media(max-width:450px){.cat-icon svg{width:15px;height:15px}}
+</style><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Yeseva+One&amp;family=Zen+Maru+Gothic:wght@400;700&amp;display=swap">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<p class="ornament" aria-hidden="true">❀ ◇ ❀</p>
+<h1 class="english">初春めぐり</h1>
+<p class="hero-subtitle">HARUMEGU 2027</p>
+</header>
+<div id="warning" role="alert"></div>
+<form id="setup" class="panel card">
+<button type="button" id="resume" hidden>続きから</button>
+<div class="en">初詣へ</div>
+<p>ダイスを6個、ひとつずつ振って、二人で全27マスを巡ります。1が2回連続で出たら、一度だけダイスを1個プレゼント！ 27マス目に着くかダイスを使い切ると終了します。</p>
+
+<div class="pair names"><label>A<input id="a" maxlength="80" placeholder="名前を入力" required></label><label>B<input id="b" maxlength="80" placeholder="名前を入力" required></label></div>
+<fieldset><legend>二人の関係</legend><div class="pair" id="relations"></div></fieldset>
+<button id="begin">初詣へ出かける</button>
+</form>
+<section hidden class="panel card" id="end">
+<div class="en">New Year Memories</div>
+<div id="people"></div><h2 id="title"></h2>
+<p id="ending"></p>
+<details><summary>思い出ログを読む</summary><div id="full"></div></details>
+<div class="pair"><button id="txt">ログを保存（TXT）</button><button id="png">思い出画像を保存</button><button id="share">Xでシェア</button><button id="again">もう一度遊ぶ</button></div>
+<div id="notice" role="status"></div>
+</section>
+<main hidden id="game" class="layout">
+<section class="panel board-panel" aria-labelledby="board-title">
+<div class="section-title"><h2 id="board-title">初春めぐり</h2><span class="en">27 SPACES</span></div>
+<div class="startrow"><span id="start" class="start current" aria-current="location">START</span><span class="down" aria-hidden="true">↓</span><span>1番のマスへ進みます</span></div>
+<div id="board" class="board" aria-label="27マスのすごろく盤面"></div>
+<div class="legend" id="legend"></div>
+</section>
+<section class="panel play-panel" aria-labelledby="play-title">
+<div class="section-title"><h2 id="play-title">ダイス</h2><span class="en">DICE</span></div>
+<div class="statuses"><div class="stat"><span class="stat-label">残りダイス</span><strong id="remaining">6</strong><small> / 6 個</small></div><div class="stat"><span class="stat-label">現在地</span><strong id="position">START</strong><small id="position-unit"></small></div></div>
+<div id="dice-tray" class="dice-tray" aria-label="ダイスの使用状況"></div>
+<button id="roll" class="roll" type="button"><span aria-hidden="true">⚄</span><span>ダイスを振る</span></button>
+<div class="message" id="message" role="status" aria-live="polite">ダイスを振ると、出た目の分だけ進みます。</div>
+<div class="controls"><button id="reset" type="button" class="secondary">はじめから</button></div>
+</section>
+<section class="panel log-panel" aria-labelledby="log-title">
+<div class="section-title"><h2 id="log-title">今回の足あと</h2><span class="en">MEMORIES</span></div>
+<p id="empty" class="empty">まだダイスを振っていません。</p>
+<ol class="log" id="log" aria-label="出目と停止マスのログ"></ol>
+</section>
+</main>
+<section class="panel card collection-panel" id="collectionPanel">
+<details id="collection"><summary>END図鑑 <span id="collectionCount"></span></summary>
+<p class="empty">到達したENDのみ本文を読めます。収集状況はこの端末に保存されます。</p>
+<div id="collectionRows"></div><p id="collectionDetail" class="prose" hidden></p>
+</details>
+</section>
+</div><script>
+"use strict";
+const D={
+  "f01": {
+    "id": "f01",
+    "k": 0,
+    "title": "甘酒",
+    "kind": "each",
+    "body": "境内を歩いていると、甘酒の屋台を見つけた。温かな湯気と甘い香りに誘われ、二人は少し休憩することにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を味わった。冷えた身体が内側からじんわりと温まっていく。",
+    "options": [
+      {
+        "label": "米麹の甘酒"
+      },
+      {
+        "label": "生姜入りの甘酒"
+      },
+      {
+        "label": "柚子風味の甘酒"
+      }
+    ],
+    "variants": {}
+  },
+  "f02": {
+    "id": "f02",
+    "k": 0,
+    "title": "焼き餅",
+    "kind": "each",
+    "body": "こんがりと焼けたお餅の香ばしい匂いが漂ってくる。二人は好きな味のお餅を注文した。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を堪能した。焼きたてのお餅は柔らかく、食べ応えも十分だった。",
+    "options": [
+      {
+        "label": "磯辺焼き"
+      },
+      {
+        "label": "きなこ餅"
+      },
+      {
+        "label": "あんこ餅"
+      },
+      {
+        "label": "砂糖醤油餅"
+      }
+    ],
+    "variants": {}
+  },
+  "f03": {
+    "id": "f03",
+    "k": 0,
+    "title": "たい焼き",
+    "kind": "each",
+    "body": "たい焼きの屋台には、定番から少し珍しいものまで、様々な味が並んでいる。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}のたい焼きを購入した。焼きたての生地は香ばしく、中身は熱々だった。",
+    "options": [
+      {
+        "label": "つぶあん"
+      },
+      {
+        "label": "カスタード"
+      },
+      {
+        "label": "チョコレート"
+      },
+      {
+        "label": "さつまいも"
+      },
+      {
+        "label": "チーズ"
+      }
+    ],
+    "variants": {}
+  },
+  "f04": {
+    "id": "f04",
+    "k": 0,
+    "title": "おしるこ",
+    "kind": "each",
+    "body": "温かいおしるこを売る屋台を見つけた。冷たい風を避けられる場所で、二人は腰を落ち着けることにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を楽しんだ。優しい甘さに、思わず頬が緩む。",
+    "options": [
+      {
+        "label": "焼き餅入りのおしるこ"
+      },
+      {
+        "label": "白玉入りのおしるこ"
+      },
+      {
+        "label": "栗入りのおしるこ"
+      }
+    ],
+    "variants": {}
+  },
+  "f05": {
+    "id": "f05",
+    "k": 0,
+    "title": "りんご飴",
+    "kind": "each",
+    "body": "艶やかなりんご飴がずらりと並んでいる。色とりどりの飴は、眺めているだけでも楽しい。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を購入した。ぱりっとした飴の食感と、りんごの甘酸っぱさを楽しんだ。",
+    "options": [
+      {
+        "label": "定番の赤いりんご飴"
+      },
+      {
+        "label": "小さな姫りんご飴"
+      },
+      {
+        "label": "シナモン風味のりんご飴"
+      },
+      {
+        "label": "カラフルなりんご飴"
+      }
+    ],
+    "variants": {}
+  },
+  "f06": {
+    "id": "f06",
+    "k": 0,
+    "title": "たこ焼き",
+    "kind": "shared",
+    "body": "鉄板の上で、たこ焼きが次々と丸く焼き上がっていく。二人は一舟買って分け合うことにした。",
+    "post": "二人は{choice}のたこ焼きを分け合った。あまりの熱さに、少し冷ましてから食べることにした。",
+    "options": [
+      {
+        "label": "定番ソース"
+      },
+      {
+        "label": "ねぎポン酢"
+      },
+      {
+        "label": "塩マヨネーズ"
+      },
+      {
+        "label": "明太マヨネーズ"
+      }
+    ],
+    "variants": {}
+  },
+  "f07": {
+    "id": "f07",
+    "k": 0,
+    "title": "じゃがバター",
+    "kind": "each",
+    "body": "ほくほくのじゃがいもに、バターがとろりと溶けている。二人は好みのトッピングを選んだ。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}のじゃがバターを味わった。温かく食べ応えのある一品に、二人とも満足した。",
+    "options": [
+      {
+        "label": "バターと塩"
+      },
+      {
+        "label": "バターと醤油"
+      },
+      {
+        "label": "バターとチーズ"
+      },
+      {
+        "label": "バターと明太子"
+      }
+    ],
+    "variants": {}
+  },
+  "f08": {
+    "id": "f08",
+    "k": 0,
+    "title": "ベビーカステラ",
+    "kind": "shared",
+    "body": "甘い香りに誘われて、ベビーカステラの屋台に立ち寄った。ころころとした小さなカステラが、袋いっぱいに詰められていく。",
+    "post": "",
+    "options": [
+      {
+        "label": "小袋を買う",
+        "result": "二人は小袋のベビーカステラを分け合いながら、境内を散策した。"
+      },
+      {
+        "label": "大袋を買う",
+        "result": "たっぷり入ったベビーカステラを、二人で少しずつ楽しんだ。"
+      },
+      {
+        "label": "お土産の分まで買う",
+        "result": "食べ歩き用とお土産用のベビーカステラを購入した。帰宅してからも楽しめそうだ。"
+      }
+    ],
+    "variants": {}
+  },
+  "f09": {
+    "id": "f09",
+    "k": 0,
+    "title": "焼き団子",
+    "kind": "each",
+    "body": "串に刺さった団子が、網の上でこんがりと焼かれている。二人は好きな味を選ぶことにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}の焼き団子を味わった。もちもちとした食感と香ばしさがたまらない。",
+    "options": [
+      {
+        "label": "みたらし"
+      },
+      {
+        "label": "あんこ"
+      },
+      {
+        "label": "胡麻"
+      },
+      {
+        "label": "味噌"
+      }
+    ],
+    "variants": {}
+  },
+  "f10": {
+    "id": "f10",
+    "k": 0,
+    "title": "豚汁",
+    "kind": "each",
+    "body": "大きな鍋で煮込まれた豚汁から、食欲をそそる香りが漂っている。二人は温かな一杯をいただくことにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}豚汁を楽しんだ。具だくさんの豚汁に、お腹も身体も満たされた。",
+    "options": [
+      {
+        "label": "そのまま",
+        "value": "そのまま"
+      },
+      {
+        "label": "七味唐辛子を加える",
+        "value": "七味唐辛子を加えて"
+      },
+      {
+        "label": "おろし生姜を加える",
+        "value": "おろし生姜を加えて"
+      }
+    ],
+    "variants": {}
+  },
+  "s01": {
+    "id": "s01",
+    "k": 1,
+    "title": "お守り",
+    "kind": "each",
+    "body": "授与所には、様々な願いを込めたお守りが並んでいる。二人は今年一年のお守りを選ぶことにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を授かった。込めた願いが叶うよう、大切に持ち歩くことにした。",
+    "options": [
+      {
+        "label": "健康守"
+      },
+      {
+        "label": "開運守"
+      },
+      {
+        "label": "縁結び守"
+      },
+      {
+        "label": "厄除守"
+      },
+      {
+        "label": "交通安全守"
+      },
+      {
+        "label": "学業成就守"
+      },
+      {
+        "label": "仕事守"
+      },
+      {
+        "label": "金運守"
+      }
+    ],
+    "variants": {}
+  },
+  "s02": {
+    "id": "s02",
+    "k": 1,
+    "title": "干支の置物",
+    "kind": "each",
+    "body": "今年の干支である羊をかたどった、かわいらしい置物が並んでいる。どれも少しずつ表情や姿が異なり、目移りしてしまう。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}の置物を選んだ。家のどこに飾ろうかと考えるのも楽しい。",
+    "options": [
+      {
+        "label": "真っ白な子羊"
+      },
+      {
+        "label": "桃色の花を飾った羊"
+      },
+      {
+        "label": "金色の角を持つ羊"
+      },
+      {
+        "label": "丸くなって眠る羊"
+      },
+      {
+        "label": "仲良く寄り添う二匹の羊"
+      }
+    ],
+    "variants": {}
+  },
+  "s03": {
+    "id": "s03",
+    "k": 1,
+    "title": "破魔矢",
+    "kind": "each",
+    "body": "新年の災いを払い、福を招くという破魔矢が目に留まった。美しい飾りのついた破魔矢がいくつも並んでいる。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を授かった。今年一年、災いなく過ごせますように。",
+    "options": [
+      {
+        "label": "紅白の飾り紐がついた破魔矢"
+      },
+      {
+        "label": "金色の鈴がついた破魔矢"
+      },
+      {
+        "label": "干支の絵馬がついた破魔矢"
+      },
+      {
+        "label": "梅の花飾りがついた破魔矢"
+      }
+    ],
+    "variants": {}
+  },
+  "s04": {
+    "id": "s04",
+    "k": 1,
+    "title": "福鈴",
+    "kind": "each",
+    "body": "小さな鈴の澄んだ音色に足を止めた。福を招くという鈴には、様々な色や形のものがある。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を選んだ。歩くたびに聞こえる涼やかな音色が、なんとも心地よい。",
+    "options": [
+      {
+        "label": "紅梅の福鈴"
+      },
+      {
+        "label": "白梅の福鈴"
+      },
+      {
+        "label": "金色の福鈴"
+      },
+      {
+        "label": "羊の福鈴"
+      },
+      {
+        "label": "手毬の福鈴"
+      }
+    ],
+    "variants": {}
+  },
+  "s05": {
+    "id": "s05",
+    "k": 1,
+    "title": "干支のお菓子",
+    "kind": "each",
+    "body": "お正月限定のお菓子を扱う店を見つけた。今年の干支にちなんだ、食べてしまうのが惜しいほどかわいらしい品々が並んでいる。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を購入した。帰ってからのお茶の時間が楽しみになった。",
+    "options": [
+      {
+        "label": "羊の形の最中"
+      },
+      {
+        "label": "子羊の練り切り"
+      },
+      {
+        "label": "羊の焼き印入りのお饅頭"
+      },
+      {
+        "label": "羊をかたどった落雁"
+      },
+      {
+        "label": "羊のアイシングクッキー"
+      }
+    ],
+    "variants": {}
+  },
+  "s06": {
+    "id": "s06",
+    "k": 1,
+    "title": "縁起物のだるま",
+    "kind": "each",
+    "body": "色とりどりのだるまが、棚いっぱいに並んでいる。二人は今年の願いを込めるため、それぞれ好きな色のだるまを選んだ。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を購入した。願いが叶い、もう片方の目を入れられる日が待ち遠しい。",
+    "options": [
+      {
+        "label": "赤色のだるま"
+      },
+      {
+        "label": "白色のだるま"
+      },
+      {
+        "label": "金色のだるま"
+      },
+      {
+        "label": "桃色のだるま"
+      },
+      {
+        "label": "青色のだるま"
+      },
+      {
+        "label": "紫色のだるま"
+      },
+      {
+        "label": "緑色のだるま"
+      },
+      {
+        "label": "黒色のだるま"
+      }
+    ],
+    "variants": {}
+  },
+  "t01": {
+    "id": "t01",
+    "k": 2,
+    "title": "おみくじ",
+    "kind": "fortune",
+    "body": "新年最初の運試しに、二人はおみくじを引くことにした。今年はどんな一年になるのだろう。",
+    "post": "{A}は{fortuneA}、{B}は{fortuneB}を引いた。二人は互いのおみくじを見せ合いながら、書かれている言葉をじっくりと読んだ。",
+    "options": [],
+    "variants": {}
+  },
+  "t02": {
+    "id": "t02",
+    "k": 2,
+    "title": "絵馬",
+    "kind": "each",
+    "body": "たくさんの願い事が書かれた絵馬が奉納されている。二人もそれぞれの願いを絵馬に託すことにした。",
+    "post": "{A}と{B}は、それぞれの願いを書いた絵馬を奉納した。新しい一年への期待が膨らんでいく。",
+    "options": [
+      {
+        "label": "健やかに過ごせますように"
+      },
+      {
+        "label": "たくさんの幸せが訪れますように"
+      },
+      {
+        "label": "大切な人たちが笑顔でいられますように"
+      },
+      {
+        "label": "努力が実を結びますように"
+      },
+      {
+        "label": "素敵な出会いがありますように"
+      },
+      {
+        "label": "今年も楽しく過ごせますように"
+      },
+      {
+        "label": "願い事は内緒"
+      }
+    ],
+    "variants": {}
+  },
+  "t03": {
+    "id": "t03",
+    "k": 2,
+    "title": "新年の参拝",
+    "kind": "each",
+    "body": "拝殿の前までやってきた。二人は賽銭を納め、静かに手を合わせることにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}を賽銭箱に納めた。冬の澄んだ空気の中、二人は心を込めて新年の祈りを捧げた。",
+    "options": [
+      {
+        "label": "５円"
+      },
+      {
+        "label": "15円"
+      },
+      {
+        "label": "50円"
+      },
+      {
+        "label": "100円"
+      },
+      {
+        "label": "500円"
+      }
+    ],
+    "variants": {}
+  },
+  "t04": {
+    "id": "t04",
+    "k": 2,
+    "title": "獅子舞",
+    "kind": "shared",
+    "body": "賑やかなお囃子とともに、獅子舞がやってきた。軽快な動きに、周囲から歓声が上がっている。",
+    "post": "",
+    "options": [
+      {
+        "label": "二人とも頭を噛んでもらう",
+        "result": "二人揃って獅子に頭を噛んでもらった。今年は揃って福に恵まれそうだ。"
+      },
+      {
+        "label": "{A}が頭を噛んでもらう",
+        "result": "獅子に頭を噛んでもらった{A}を、{B}は楽しそうに見守った。"
+      },
+      {
+        "label": "{B}が頭を噛んでもらう",
+        "result": "獅子に頭を噛んでもらった{B}を、{A}は楽しそうに見守った。"
+      },
+      {
+        "label": "少し離れて鑑賞する",
+        "result": "二人は見事な獅子舞に拍手を送った。お正月らしい賑やかなひとときを楽しんだ。"
+      }
+    ],
+    "variants": {}
+  },
+  "t05": {
+    "id": "t05",
+    "k": 2,
+    "title": "新春の記念撮影",
+    "kind": "shared",
+    "body": "初詣の記念に写真を撮ることにした。せっかくなら、お正月らしい景色を背景に残しておきたい。",
+    "post": "二人は{choice}記念写真を撮った。新年最初の思い出が、写真の中に残された。",
+    "options": [
+      {
+        "label": "大きな鳥居の前",
+        "value": "大きな鳥居の前で"
+      },
+      {
+        "label": "華やかな門松の隣",
+        "value": "華やかな門松の隣で"
+      },
+      {
+        "label": "干支の大絵馬の前",
+        "value": "干支の大絵馬の前で"
+      },
+      {
+        "label": "冬の青空を背景に",
+        "value": "冬の青空を背景に"
+      },
+      {
+        "label": "賑やかな屋台通り",
+        "value": "賑やかな屋台通りで"
+      }
+    ],
+    "variants": {}
+  },
+  "t06": {
+    "id": "t06",
+    "k": 2,
+    "title": "射的",
+    "kind": "shooting",
+    "body": "景品がずらりと並んだ射的の屋台を見つけた。二人はそれぞれ気になる景品を狙って挑戦することにした。",
+    "post": "二人は射的に夢中になり、すっかり盛り上がった。",
+    "options": [
+      {
+        "label": "羊のぬいぐるみ"
+      },
+      {
+        "label": "小さなお菓子の箱"
+      },
+      {
+        "label": "レトロなおもちゃ"
+      },
+      {
+        "label": "かわいいキーホルダー"
+      },
+      {
+        "label": "大きなお菓子の詰め合わせ"
+      }
+    ],
+    "variants": {},
+    "success": "{name}は見事に{choice}を撃ち落とした！",
+    "failure": "{name}の狙った{choice}は、惜しくも落ちなかった。"
+  },
+  "t07": {
+    "id": "t07",
+    "k": 2,
+    "title": "新春福引き",
+    "kind": "raffle",
+    "body": "新春福引きの会場から、景品が当たったことを知らせる鐘の音が聞こえてきた。二人も今年の運を試してみることにした。",
+    "post": "{A}は{rankA}の{prizeA}、{B}は{rankB}の{prizeB}を手に入れた。思いがけない新年のお土産が増えた。",
+    "options": [],
+    "variants": {}
+  },
+  "t08": {
+    "id": "t08",
+    "k": 2,
+    "title": "御朱印",
+    "kind": "each",
+    "body": "お正月限定の御朱印が授与されている。新年の参拝の記念に、二人も御朱印をいただくことにした。",
+    "post": "{A}は{choiceA}、{B}は{choiceB}をいただいた。今年最初の参拝の、素敵な記念になった。",
+    "options": [
+      {
+        "label": "金色の文字が美しい御朱印"
+      },
+      {
+        "label": "紅白の梅が描かれた御朱印"
+      },
+      {
+        "label": "羊の絵柄が入った御朱印"
+      },
+      {
+        "label": "初日の出が描かれた御朱印"
+      },
+      {
+        "label": "墨文字の美しい通常の御朱印"
+      }
+    ],
+    "variants": {}
+  },
+  "b01": {
+    "id": "b01",
+    "k": 3,
+    "title": "今年の抱負",
+    "kind": "each",
+    "body": "新しい一年が始まった。二人は歩きながら、それぞれの今年の抱負について話すことにした。",
+    "post": "二人は互いの抱負を聞き、応援し合った。来年の今頃には、どんな一年だったと振り返っているだろう。",
+    "options": [
+      {
+        "label": "新しいことに挑戦する"
+      },
+      {
+        "label": "好きなことをもっと楽しむ"
+      },
+      {
+        "label": "仕事や勉強を頑張る"
+      },
+      {
+        "label": "健康を大切にする"
+      },
+      {
+        "label": "大切な人との時間を増やす"
+      },
+      {
+        "label": "のんびり自分らしく過ごす"
+      }
+    ],
+    "variants": {}
+  },
+  "b02": {
+    "id": "b02",
+    "k": 3,
+    "title": "お守りの贈り合い",
+    "kind": "each",
+    "body": "授与所に並ぶお守りを眺めているうちに、二人は互いのためにお守りを選ぶことにした。",
+    "post": "{A}は{B}に{choiceA}を、{B}は{A}に{choiceB}を贈った。相手の幸せを願って選んだお守りは、何よりも心強い。",
+    "options": [
+      {
+        "label": "健康守"
+      },
+      {
+        "label": "開運守"
+      },
+      {
+        "label": "厄除守"
+      },
+      {
+        "label": "幸福守"
+      },
+      {
+        "label": "心願成就守"
+      }
+    ],
+    "variants": {}
+  },
+  "b03": {
+    "id": "b03",
+    "k": 3,
+    "title": "願い事の内緒話",
+    "kind": "shared",
+    "body": "参拝に訪れた人々は、それぞれどんな願いを神様に届けているのだろう。二人はふと、互いの願い事が気になった。",
+    "post": "",
+    "options": [
+      {
+        "label": "お互いの願い事を教え合う",
+        "result": "二人はこっそりと願い事を打ち明け合った。どちらの願いも叶うといい。"
+      },
+      {
+        "label": "叶ってから教え合う約束をする",
+        "result": "願いが叶ったら真っ先に報告することを約束した。楽しみが一つ増えた。"
+      },
+      {
+        "label": "相手の願い事を予想する",
+        "result": "互いの願い事を予想し合っているうちに、すっかり話が弾んだ。"
+      }
+    ],
+    "variants": {}
+  },
+  "b04": {
+    "id": "b04",
+    "k": 3,
+    "title": "冬の日向ぼっこ",
+    "kind": "none",
+    "body": "境内の片隅に、冬の日差しが降り注ぐ場所を見つけた。二人は並んで腰を下ろし、しばらく休憩することにした。",
+    "post": "賑やかな境内の音を遠くに聞きながら、二人はのんびりと過ごした。何もしない時間も、こうして一緒にいると心地よい。",
+    "options": [],
+    "variants": {}
+  },
+  "b05": {
+    "id": "b05",
+    "k": 3,
+    "title": "お揃いの縁起物",
+    "kind": "shared",
+    "body": "小さな縁起物が並んでいるのを見つけた。せっかく一緒に初詣に来たのだから、お揃いのものを持つのも楽しそうだ。",
+    "post": "二人はお揃いの{choice}を手に入れた。目にするたびに、今日のことを思い出せそうだ。",
+    "options": [
+      {
+        "label": "羊の根付"
+      },
+      {
+        "label": "梅の花のストラップ"
+      },
+      {
+        "label": "紅白の水引飾り"
+      },
+      {
+        "label": "小さな福鈴"
+      },
+      {
+        "label": "招き猫のキーホルダー"
+      }
+    ],
+    "variants": {}
+  },
+  "b06": {
+    "id": "b06",
+    "k": 3,
+    "title": "来年の約束",
+    "kind": "shared",
+    "body": "お正月らしい賑わいを楽しみながら、二人は来年の初詣について話し始めた。",
+    "post": "",
+    "options": [
+      {
+        "label": "来年もここに来る",
+        "result": "来年も二人でここを訪れることを約束した。一年後の楽しみが早くもできた。"
+      },
+      {
+        "label": "来年は別の神社に行く",
+        "result": "来年は違う神社へ足を運ぶことにした。今から行き先を考えるのも楽しそうだ。"
+      },
+      {
+        "label": "来年は年越しから一緒に過ごす",
+        "result": "来年は年越しから一緒に過ごそうと約束した。少し気が早いけれど、楽しみな予定はいくつあってもいい。"
+      }
+    ],
+    "variants": {}
+  },
+  "b07": {
+    "id": "b07",
+    "k": 3,
+    "title": "新年の挨拶",
+    "kind": "none",
+    "body": "こうして一緒に新年を迎えられたことが、なんだか嬉しくなった。二人は改めて向かい合った。",
+    "post": "新年の挨拶を交わし、二人は笑顔になった。今年もよろしく。そんな何気ない言葉が、いつもより少し特別に感じられた。",
+    "options": [],
+    "variants": {}
+  },
+  "b08": {
+    "id": "b08",
+    "k": 3,
+    "title": "屋台巡りの相談",
+    "kind": "each",
+    "body": "境内には魅力的な屋台がまだまだたくさんある。二人は次に何を食べたいか、相談することにした。",
+    "post": "二人は互いの希望を聞きながら、屋台を眺めて歩いた。何を食べるか考えている時間も楽しい。",
+    "options": [
+      {
+        "label": "甘いもの"
+      },
+      {
+        "label": "温かいもの"
+      },
+      {
+        "label": "しょっぱいもの"
+      },
+      {
+        "label": "珍しいもの"
+      },
+      {
+        "label": "相手のおすすめ"
+      }
+    ],
+    "variants": {}
+  },
+  "b09": {
+    "id": "b09",
+    "k": 3,
+    "title": "冬の装い",
+    "kind": "each",
+    "body": "ふと、相手の今日の装いに目が留まった。新年のお出かけにふさわしい、素敵な装いだ。",
+    "post": "互いに褒め言葉を贈り合った。少し照れくさいけれど、相手に褒めてもらえるのはやはり嬉しい。",
+    "options": [
+      {
+        "label": "色合いを褒める"
+      },
+      {
+        "label": "小物のセンスを褒める"
+      },
+      {
+        "label": "全体の雰囲気を褒める"
+      },
+      {
+        "label": "今日の装いがよく似合っていると伝える"
+      }
+    ],
+    "variants": {}
+  },
+  "b10": {
+    "id": "b10",
+    "k": 3,
+    "title": "思い出話",
+    "kind": "shared",
+    "body": "新年を迎え、ふと昨年の出来事が懐かしくなった。二人はこれまでの思い出について話すことにした。",
+    "post": "二人は{choice}について語り合った。話しているうちに、次々と懐かしい出来事が思い浮かんだ。",
+    "options": [
+      {
+        "label": "一緒に笑った思い出"
+      },
+      {
+        "label": "美味しいものを食べた思い出"
+      },
+      {
+        "label": "印象に残っている出来事"
+      },
+      {
+        "label": "何気ない日常の思い出"
+      }
+    ],
+    "variants": {}
+  },
+  "b11": {
+    "id": "b11",
+    "k": 3,
+    "title": "小さなお土産",
+    "kind": "each",
+    "body": "屋台を眺めていると、相手に似合いそうな品物を見つけた。ちょっとした贈り物にするのもよさそうだ。",
+    "post": "{A}は{B}に{choiceA}を、{B}は{A}に{choiceB}を贈った。思いがけず互いに贈り物を用意していたことがわかり、二人は顔を見合わせて笑った。",
+    "options": [
+      {
+        "label": "梅の花の小物"
+      },
+      {
+        "label": "羊のマスコット"
+      },
+      {
+        "label": "お正月限定のお菓子"
+      },
+      {
+        "label": "和柄のハンカチ"
+      },
+      {
+        "label": "小さな巾着袋"
+      }
+    ],
+    "variants": {}
+  },
+  "b12": {
+    "id": "b12",
+    "k": 3,
+    "title": "新年の運試し",
+    "kind": "rps",
+    "body": "境内を巡る途中、二人はちょっとした運試しにじゃんけんをすることにした。",
+    "post": "",
+    "options": [
+      {
+        "label": "グー"
+      },
+      {
+        "label": "チョキ"
+      },
+      {
+        "label": "パー"
+      }
+    ],
+    "variants": {},
+    "rpsResults": [
+      "新年のじゃんけん勝負は{A}の勝利！　次は{A}の行きたい方へ歩いていくことにした。",
+      "新年のじゃんけん勝負は{B}の勝利！　次は{B}の行きたい方へ歩いていくことにした。",
+      "二人の出した手は見事に一致した。新年早々、息がぴったりだ。"
+    ]
+  },
+  "h01": {
+    "id": "h01",
+    "k": 4,
+    "title": "長蛇の列",
+    "kind": "shared",
+    "body": "目的の場所に向かうと、予想以上に長い行列ができていた。どうやら、しばらく待つことになりそうだ。",
+    "post": "",
+    "options": [
+      {
+        "label": "おしゃべりをして待つ",
+        "result": "二人で話しているうちに、思ったよりも早く順番が回ってきた。"
+      },
+      {
+        "label": "しりとりをして待つ",
+        "result": "いつの間にか真剣なしりとり勝負になっていた。退屈する暇もなかった。"
+      },
+      {
+        "label": "周囲の景色を眺めて待つ",
+        "result": "行き交う人々やお正月の飾りを眺めながら、のんびりと順番を待った。"
+      },
+      {
+        "label": "諦めて別の場所へ向かう",
+        "result": "行列は諦めて、別の場所へ向かうことにした。初詣の楽しみはまだまだたくさんある。"
+      }
+    ],
+    "variants": {}
+  },
+  "h02": {
+    "id": "h02",
+    "k": 4,
+    "title": "はぐれてしまった",
+    "kind": "shared",
+    "body": "大勢の参拝客で賑わう境内。ほんの少し目を離した隙に、相手の姿が見えなくなってしまった。",
+    "post": "",
+    "options": [
+      {
+        "label": "大きな鳥居の前で落ち合う",
+        "result": "二人は大きな鳥居の前で無事に合流した。互いの顔を見て、ほっと胸を撫で下ろした。"
+      },
+      {
+        "label": "目立つ屋台の前で落ち合う",
+        "result": "目立つ屋台を目印に、二人は無事に再会できた。せっかくなので屋台も覗いていくことにした。"
+      },
+      {
+        "label": "互いに来た道を引き返す",
+        "result": "来た道を引き返していると、見覚えのある姿を発見した。どうやら相手も同じことを考えていたらしい。"
+      }
+    ],
+    "variants": {}
+  },
+  "h03": {
+    "id": "h03",
+    "k": 4,
+    "title": "大凶のおみくじ",
+    "kind": "badFortune",
+    "body": "新年の運勢を占おうと、二人はおみくじを引いた。しかし、開いた紙には思いもよらない文字が書かれていた。",
+    "post": "",
+    "options": [],
+    "variants": {},
+    "badResults": [
+      "{A}はまさかの大凶を引いてしまった。{B}は{fortuneB}。{A}を励ましながら、二人は大凶のおみくじを結んでいくことにした。",
+      "{B}はまさかの大凶を引いてしまった。{A}は{fortuneA}。{B}を励ましながら、二人は大凶のおみくじを結んでいくことにした。",
+      "なんと、二人揃って大凶を引いてしまった。ここまで運勢が一致するのも珍しい。二人は顔を見合わせ、思わず笑ってしまった。揃っておみくじを結び、今年の厄を置いていくことにした。"
+    ]
+  },
+  "h04": {
+    "id": "h04",
+    "k": 4,
+    "title": "突然の雪",
+    "kind": "shared",
+    "body": "ふと空を見上げると、白いものが舞い降りてきた。どうやら雪が降り始めたようだ。",
+    "post": "",
+    "options": [
+      {
+        "label": "軒下で雪宿りする",
+        "result": "二人は軒下に入り、舞い落ちる雪を眺めた。思いがけず、風情のある休憩時間になった。"
+      },
+      {
+        "label": "雪景色を楽しみながら歩く",
+        "result": "雪に彩られていく境内を、二人はゆっくりと歩いた。新年早々、美しい景色に出会えた。"
+      },
+      {
+        "label": "小さな雪だるまを作る",
+        "result": "うっすらと積もった雪を集め、小さな雪だるまを作った。二人の作った雪だるまは、仲良く並んで参拝客を見送っている。"
+      }
+    ],
+    "variants": {}
+  },
+  "h05": {
+    "id": "h05",
+    "k": 4,
+    "title": "売り切れ",
+    "kind": "shared",
+    "body": "気になっていた屋台に足を運んだものの、お目当ての品はちょうど売り切れてしまったらしい。",
+    "post": "",
+    "options": [
+      {
+        "label": "同じ屋台で別の品を選ぶ",
+        "result": "代わりに選んだ品が、思いのほか気に入った。たまには予定外の選択も悪くない。"
+      },
+      {
+        "label": "別の屋台を探す",
+        "result": "別の屋台を探して歩いているうちに、新たに気になるものを見つけた。"
+      },
+      {
+        "label": "次の楽しみに取っておく",
+        "result": "今回は諦めることにした。またいつか二人で訪れる理由が一つ増えた。"
+      }
+    ],
+    "variants": {}
+  },
+  "h06": {
+    "id": "h06",
+    "k": 4,
+    "title": "小銭がない",
+    "kind": "coin",
+    "body": "いざ賽銭を納めようとしたところ、財布の中にちょうどよい小銭が見当たらない。",
+    "post": "",
+    "options": [
+      {
+        "label": "相手に小銭を分けてもらう",
+        "result": "{hasCoin}が{noCoin}に小銭を分けてあげた。おかげで二人とも無事に参拝できた。"
+      },
+      {
+        "label": "二人分をまとめて納める",
+        "result": "{hasCoin}が二人分の賽銭を納めた。二人は揃って手を合わせ、新年の幸せを願った。"
+      },
+      {
+        "label": "小銭を用意してから戻ってくる",
+        "result": "二人は少し寄り道をしてから、改めて参拝することにした。今度は準備万端だ。"
+      }
+    ],
+    "variants": {}
+  },
+  "l01": {
+    "id": "l01",
+    "k": 5,
+    "title": "人混みの中で",
+    "kind": "none",
+    "body": "参拝客で賑わう境内を歩いていると、次第に二人の距離が近くなっていった。",
+    "post": "",
+    "options": [],
+    "variants": {
+      "one": {
+        "post": "はぐれないようにと、{R}が{L}の手を取った。きっと深い意味はないのだろう。それでも{L}は、もう少しだけ人混みが続けばいいのにと思った。"
+      },
+      "mutual": {
+        "post": "はぐれないようにと、二人は手を繋いだ。人混みを抜けても、どちらからも手を離そうとはしなかった。"
+      }
+    }
+  },
+  "l02": {
+    "id": "l02",
+    "k": 5,
+    "title": "恋みくじ",
+    "kind": "loveFortune",
+    "body": "小さな置物におみくじが納められた、かわいらしい恋みくじを見つけた。せっかくなので、二人も今年の恋愛運を占ってみることにした。",
+    "post": "",
+    "options": [
+      {
+        "label": "白い子羊"
+      },
+      {
+        "label": "桃色の子羊"
+      },
+      {
+        "label": "白うさぎ"
+      },
+      {
+        "label": "招き猫"
+      },
+      {
+        "label": "小さな狐"
+      },
+      {
+        "label": "梅の花を飾った小鳥"
+      }
+    ],
+    "variants": {
+      "one": {
+        "post": "互いのおみくじを見せ合った。{R}の恋愛運が気になる{L}は、その言葉の一つひとつを、つい自分に重ねて考えてしまう。"
+      },
+      "mutual": {
+        "post": "二人は互いのおみくじを見せ合った。今年も素敵な恋の思い出を重ねていけるよう、願いを込めた。"
+      }
+    }
+  },
+  "l03": {
+    "id": "l03",
+    "k": 5,
+    "title": "二人の願い事",
+    "kind": "none",
+    "body": "願いを込めて手を合わせる人々を眺めながら、二人は今年叶えたい願いについて考えた。",
+    "post": "",
+    "options": [],
+    "variants": {
+      "one": {
+        "post": "今年も{R}と一緒にいられますように。できることなら、今よりも少し特別な存在になれますように。{L}は誰にも聞こえないよう、心の中でそっと願った。"
+      },
+      "mutual": {
+        "post": "これからも二人で幸せな時間を過ごせますように。願い事を教え合うと、二人が願ったことはよく似ていた。"
+      }
+    }
+  },
+  "l04": {
+    "id": "l04",
+    "k": 5,
+    "title": "冷たい指先",
+    "kind": "none",
+    "body": "冬の冷たい風にさらされ、すっかり指先が冷えてしまった。",
+    "post": "",
+    "options": [],
+    "variants": {
+      "one": {
+        "post": "{L}の冷えた手に気づいた{R}が、その手を包み込んで温めてくれた。指先が温まるよりも早く、{L}の頬は熱くなってしまった。"
+      },
+      "mutual": {
+        "post": "二人は互いの手を包み込み、温め合った。まだまだ寒い冬だけれど、こうしていれば少しも苦にならない。"
+      }
+    }
+  },
+  "l05": {
+    "id": "l05",
+    "k": 5,
+    "title": "新年最初の口づけ",
+    "kind": "none",
+    "body": "賑やかな境内から少し離れると、二人きりになれる静かな場所があった。",
+    "post": "",
+    "options": [],
+    "variants": {
+      "one": {
+        "post": "すぐ隣にいる{R}の横顔を見つめながら、{L}はふと口づけを交わすところを想像してしまった。不思議そうに振り返る{R}に、慌てて何でもないと答えた。いつか本当に、そんな日が訪れたらいい。"
+      },
+      "mutual": {
+        "post": "周囲に人がいないことを確かめ、二人はそっと唇を重ねた。新年最初の口づけは、冬の冷たさも忘れてしまうほど温かかった。"
+      }
+    }
+  },
+  "l06": {
+    "id": "l06",
+    "k": 5,
+    "title": "恋守り",
+    "kind": "shared",
+    "body": "授与所に、恋愛成就や良縁を願う美しいお守りが並んでいる。",
+    "post": "",
+    "options": [
+      {
+        "label": "紅梅の恋守り"
+      },
+      {
+        "label": "桃色の結び守り"
+      },
+      {
+        "label": "貝合わせの恋守り"
+      },
+      {
+        "label": "紅白の組紐守り"
+      },
+      {
+        "label": "小さな花鈴の恋守り"
+      }
+    ],
+    "variants": {
+      "one": {
+        "post": "{L}は{choice}を授かった。どんな願いを込めたのか、隣にいる{R}にはまだ内緒だ。"
+      },
+      "mutual": {
+        "post": "二人はお揃いの{choice}を授かった。これからも互いを大切にしていこうと、改めて想いを確かめ合った。"
+      }
+    }
+  },
+  "l07": {
+    "id": "l07",
+    "k": 5,
+    "title": "新年最初の褒め言葉",
+    "kind": "none",
+    "body": "いつもとは少し違う、お正月の装い。ふと、相手の姿に見惚れてしまった。",
+    "post": "",
+    "options": [],
+    "variants": {
+      "one": {
+        "post": "今日の装いがよく似合っていると、{R}が{L}に伝えた。何気ない褒め言葉だったのかもしれないが、{L}にとっては新年早々の嬉しい贈り物になった。"
+      },
+      "mutual": {
+        "post": "互いの装いを褒め合っているうちに、なんだか照れくさくなってしまった。好きな人に見惚れる気持ちは、どうやらお互い様らしい。"
+      }
+    }
+  },
+  "l08": {
+    "id": "l08",
+    "k": 5,
+    "title": "二人きりの休憩",
+    "kind": "shared",
+    "body": "賑やかな境内から少し離れ、静かな場所で休憩することにした。",
+    "post": "",
+    "options": [
+      {
+        "label": "温かいお茶"
+      },
+      {
+        "label": "甘いココア"
+      },
+      {
+        "label": "柚子茶"
+      },
+      {
+        "label": "ホットミルク"
+      }
+    ],
+    "variants": {
+      "one": {
+        "post": "二人は{choice}を飲みながら、ゆっくりと過ごした。{R}を独り占めできているような気がして、{L}はこの時間が少しでも長く続くことを願った。"
+      },
+      "mutual": {
+        "post": "二人は{choice}を飲みながら、肩を寄せ合った。特別なことをしなくても、好きな人と過ごす時間はそれだけで幸せだ。"
+      }
+    }
+  },
+  "l09": {
+    "id": "l09",
+    "k": 5,
+    "title": "相合い傘",
+    "kind": "none",
+    "body": "ちらちらと雪が舞い始めた。二人は一本の傘に入って歩くことにした。",
+    "post": "",
+    "options": [],
+    "variants": {
+      "one": {
+        "post": "傘の中では、いつもより{R}との距離が近い。肩が触れるたびに胸が高鳴ってしまう。{L}は雪が降り止まないことを、こっそり願った。"
+      },
+      "mutual": {
+        "post": "二人はぴったりと寄り添い、一本の傘の下を歩いた。傘からはみ出さないようにという口実で、いつもよりも近くにいられるのが嬉しかった。"
+      }
+    }
+  },
+  "l10": {
+    "id": "l10",
+    "k": 5,
+    "title": "一口だけ",
+    "kind": "shared",
+    "body": "屋台で美味しそうな食べ物を購入した。せっかくなので、相手にも味わってもらうことにした。",
+    "post": "",
+    "options": [
+      {
+        "label": "たい焼き"
+      },
+      {
+        "label": "焼き団子"
+      },
+      {
+        "label": "ベビーカステラ"
+      },
+      {
+        "label": "りんご飴"
+      },
+      {
+        "label": "たこ焼き"
+      }
+    ],
+    "variants": {
+      "one": {
+        "post": "{R}が差し出した{choice}を、{L}はそのまま一口食べた。美味しいはずなのに、あまり味がわからなかった。胸の高鳴りを隠すので精一杯だった。"
+      },
+      "mutual": {
+        "post": "二人は{choice}を互いに食べさせ合った。少し照れくさいやり取りに、自然と笑顔がこぼれた。"
+      }
+    }
+  },
+  "l11": {
+    "id": "l11",
+    "k": 5,
+    "title": "特別な記念写真",
+    "kind": "shared",
+    "body": "初詣の思い出に、二人で写真を撮ることにした。せっかくなら、少し特別な一枚を残したい。",
+    "post": "",
+    "options": [
+      {
+        "label": "肩を寄せ合う"
+      },
+      {
+        "label": "腕を組む"
+      },
+      {
+        "label": "二人でハートを作る"
+      },
+      {
+        "label": "頬を寄せ合う"
+      }
+    ],
+    "variants": {
+      "one": {
+        "post": "いつもよりも{R}との距離が近い写真が撮れた。{L}は何度もその写真を見返してしまう。新年早々、大切な宝物ができた。"
+      },
+      "mutual": {
+        "post": "仲睦まじい二人の姿が写真に収まった。どちらも嬉しそうな顔をしている。今年もこんな写真がたくさん増えるといい。"
+      }
+    }
+  },
+  "l12": {
+    "id": "l12",
+    "k": 5,
+    "title": "次のお出かけ",
+    "kind": "shared",
+    "body": "初詣を楽しんでいるうちに、次はどこへ出かけようかという話になった。",
+    "post": "",
+    "options": [
+      {
+        "label": "水族館"
+      },
+      {
+        "label": "花の名所"
+      },
+      {
+        "label": "おしゃれな喫茶店"
+      },
+      {
+        "label": "遊園地"
+      },
+      {
+        "label": "温泉街"
+      },
+      {
+        "label": "夜景の美しい場所"
+      }
+    ],
+    "variants": {
+      "one": {
+        "post": "次は二人で{choice}へ出かけることになった。次の約束ができたことが嬉しくて、{L}は今からその日が待ち遠しい。"
+      },
+      "mutual": {
+        "post": "次のデートは{choice}に決まった。今年も二人でたくさんの場所を訪れ、素敵な思い出を増やしていこう。"
+      }
+    }
+  },
+  "goal": {
+    "id": "goal",
+    "k": 6,
+    "title": "初春の夕焼け",
+    "kind": "none",
+    "body": "境内を巡っているうちに、いつしか日が傾き始めていた。見晴らしの良い場所に辿り着くと、空は美しい茜色に染まっている。\n\n二人は並んで、新しい年の最初の夕焼けを眺めた。楽しかった今日という日を惜しむように、沈みゆく太陽をしばらく見送った。",
+    "post": "",
+    "options": [],
+    "variants": {}
+  }
+};
+const E=[
+  {
+    "id": "none.0",
+    "no": 1,
+    "mode": "none",
+    "k": 0,
+    "title": "美味しい一年の始まり",
+    "body": "美味しいものを楽しんで、すっかりお腹も満たされた。二人は腹ごなしにもう少し散策してから、帰路につくことにした。今年も一緒に、美味しいものをたくさん食べられますように。"
+  },
+  {
+    "id": "none.1",
+    "no": 2,
+    "mode": "none",
+    "k": 1,
+    "title": "新年のお土産",
+    "body": "今日手に入れた品々を眺めながら、二人は帰路についた。どれも新しい一年の始まりを彩る、素敵な思い出の品だ。家に帰ってからも、しばらくはお正月気分を楽しめそうだ。"
+  },
+  {
+    "id": "none.2",
+    "no": 3,
+    "mode": "none",
+    "k": 2,
+    "title": "福多き一年を",
+    "body": "お正月ならではの景色や体験を満喫し、二人は神社を後にした。今年はどんな出来事が待っているのだろう。互いにとって、実り多き一年になりますように。"
+  },
+  {
+    "id": "none.3",
+    "no": 4,
+    "mode": "none",
+    "k": 3,
+    "title": "今年もよろしく",
+    "body": "楽しい時間はあっという間に過ぎていく。二人は今日の思い出を語り合いながら、帰路についた。今年も一緒に、たくさん笑って過ごせたらいい。改めて、今年もよろしく。"
+  },
+  {
+    "id": "none.4",
+    "no": 5,
+    "mode": "none",
+    "k": 4,
+    "title": "笑う門には福来る",
+    "body": "思いがけない出来事もあったけれど、振り返ってみれば、それも楽しい思い出の一つだ。隣で笑う相手につられて、自然と笑顔になる。笑う門には福来る。今年もきっと、良い一年になるだろう。"
+  },
+  {
+    "id": "one.0",
+    "no": 6,
+    "mode": "one",
+    "k": 0,
+    "title": "恋する食べ歩き",
+    "body": "お腹も心も満たされて、二人はのんびりと帰路についた。{R}と一緒に食べるものは、どうしてこんなに美味しく感じられるのだろう。今年もこうして、一緒に食事をする機会がたくさんありますように。"
+  },
+  {
+    "id": "one.1",
+    "no": 7,
+    "mode": "one",
+    "k": 1,
+    "title": "初春の宝物",
+    "body": "今日手に入れた品々には、{R}と過ごした時間の思い出が詰まっている。これからはそれを目にするたび、今日のことを思い出すのだろう。{L}は新年早々、素敵な宝物を手に入れた。"
+  },
+  {
+    "id": "one.2",
+    "no": 8,
+    "mode": "one",
+    "k": 2,
+    "title": "願いが叶うなら",
+    "body": "初詣を満喫した二人は、そろそろ帰ることにした。今年も{R}にたくさんの幸せが訪れますように。そして、その幸せの中に自分もいられますように。{L}は心の中で、もう一度そっと願った。"
+  },
+  {
+    "id": "one.3",
+    "no": 9,
+    "mode": "one",
+    "k": 3,
+    "title": "今年は一歩、近くへ",
+    "body": "{R}と過ごす時間は、いつもあっという間に過ぎてしまう。今年も一緒に、たくさんの思い出を作れたらいい。できることなら、今よりもほんの少し近い距離で。{L}はそんなことを考えながら、{R}の隣を歩いた。"
+  },
+  {
+    "id": "one.4",
+    "no": 10,
+    "mode": "one",
+    "k": 4,
+    "title": "君が笑うから",
+    "body": "思いがけない出来事もあったけれど、楽しそうに笑う{R}を見ていると、そんなことはどうでもよくなってしまった。やっぱり、この笑顔が好きだ。今年もたくさん見られますように。"
+  },
+  {
+    "id": "one.5",
+    "no": 11,
+    "mode": "one",
+    "k": 5,
+    "title": "恋する年の始まり",
+    "body": "今日一日で、{R}のことがまた少し好きになってしまった。新年早々、こんなにも幸せな気持ちになれるなんて。今年はこの想いに、何か変化が訪れるだろうか。{L}は小さな期待を胸に、{R}の隣を歩いた。"
+  },
+  {
+    "id": "mutual.0",
+    "no": 12,
+    "mode": "mutual",
+    "k": 0,
+    "title": "福を味わう二人",
+    "body": "美味しいものをたくさん楽しんだ二人は、満ち足りた気持ちで帰路についた。好きな人と分け合う幸せは、いつだって格別だ。今年も二人で、美味しいものをたくさん見つけよう。"
+  },
+  {
+    "id": "mutual.1",
+    "no": 13,
+    "mode": "mutual",
+    "k": 1,
+    "title": "新春の記念品",
+    "body": "今日手に入れた品々は、二人で過ごした新年の記念だ。いつかそれを眺めながら、今日のことを懐かしく語り合う日が来るのだろう。そんな未来を思うだけで、幸せな気持ちになった。"
+  },
+  {
+    "id": "mutual.2",
+    "no": 14,
+    "mode": "mutual",
+    "k": 2,
+    "title": "二人に福を",
+    "body": "初詣を満喫した二人は、名残惜しさを感じながら神社を後にした。今年も二人にたくさんの幸せが訪れますように。そして、その幸せをいつも隣で分け合えますように。"
+  },
+  {
+    "id": "mutual.3",
+    "no": 15,
+    "mode": "mutual",
+    "k": 3,
+    "title": "今年も、これからも",
+    "body": "何気ない会話も、他愛ない笑い話も、好きな人と交わせば大切な思い出になる。今年もこんな時間をたくさん重ねていこう。二人は手を繋ぎ、これから始まる一年に想いを馳せた。"
+  },
+  {
+    "id": "mutual.4",
+    "no": 16,
+    "mode": "mutual",
+    "k": 4,
+    "title": "災い転じて福となす",
+    "body": "予定外の出来事さえ、二人でいれば楽しい思い出に変わってしまう。今日もたくさん笑った。これからどんなことがあっても、こうして一緒に笑い合えたらいい。二人は互いの手をぎゅっと握った。"
+  },
+  {
+    "id": "mutual.5",
+    "no": 17,
+    "mode": "mutual",
+    "k": 5,
+    "title": "新年も恋をして",
+    "body": "好きな人と過ごす新年最初のお出かけは、とても幸せな時間になった。今日もまた、相手の好きなところが増えた気がする。今年も、きっと何度だって恋をするのだろう。二人は寄り添いながら帰路についた。"
+  },
+  {
+    "id": "none.6",
+    "no": 18,
+    "mode": "none",
+    "k": 6,
+    "title": "福いっぱいの初詣",
+    "body": "境内を隅々まで巡り、初詣をすっかり満喫した二人。楽しかった出来事を一つずつ振り返っていると、今日だけでも随分たくさんの思い出ができたことに気づいた。\n\nまだ始まったばかりの一年。これから先には、きっともっとたくさんの楽しみが待っている。\n\n今年も、二人に数え切れないほどの福が訪れますように。"
+  },
+  {
+    "id": "one.6",
+    "no": 19,
+    "mode": "one",
+    "k": 6,
+    "title": "恋の初春",
+    "body": "初詣を満喫し、いよいよ帰る時間になった。楽しかった一日を名残惜しく思っていると、{R}が笑顔で、また一緒に出かけようと誘ってくれた。\n\nその言葉だけで、{L}の胸は幸せでいっぱいになった。\n\nこの恋がどこへ向かうのかは、まだわからない。けれど、新しい一年の始まりに、こんなにも素敵な思い出ができたのだ。\n\n今年は、何か良いことがありそうな気がした。"
+  },
+  {
+    "id": "mutual.6",
+    "no": 20,
+    "mode": "mutual",
+    "k": 6,
+    "title": "幾久しく、君と",
+    "body": "初詣を最後まで満喫した二人は、手を繋いで帰路についた。\n\n今年も一緒に、春の花を眺めて、夏の夜を楽しんで、秋の景色を愛でて、冬の寒さを分け合おう。そしてまた、新しい年を二人で迎えよう。\n\nこれから訪れる季節の一つひとつが、今から楽しみで仕方がない。\n\n互いに顔を見合わせ、微笑み合う。\n\n今年も、その先も。どうか、幾久しく幸せでありますように。"
+  }
+];
+const FORTUNES=[
+  {
+    "label": "大吉",
+    "result": "福多き一年となるでしょう。心のままに歩めば、思いがけない幸せにも恵まれます。",
+    "weight": 1
+  },
+  {
+    "label": "中吉",
+    "result": "穏やかな幸せが訪れるでしょう。身近な人との縁を大切にすると、さらに福が舞い込みます。",
+    "weight": 1
+  },
+  {
+    "label": "小吉",
+    "result": "日々の暮らしに小さな喜びが見つかるでしょう。何気ないひとときを大切に。",
+    "weight": 1
+  },
+  {
+    "label": "吉",
+    "result": "誠実な心が良い運を招くでしょう。焦らず、自分らしい歩みを続けることが吉。",
+    "weight": 1
+  },
+  {
+    "label": "末吉",
+    "result": "今はまだ蕾の時。積み重ねた努力は、やがて美しい花を咲かせるでしょう。",
+    "weight": 1
+  },
+  {
+    "label": "凶",
+    "result": "思うようにいかないこともあるでしょう。無理をせず、周囲の助けを借りれば道は開けます。",
+    "weight": 1
+  }
+];
+const BAD_FORTUNE={
+  "label": "大凶",
+  "result": "何事も慎重に進めるべき時。今日を運の底と心得れば、これからは上向くばかりです。"
+};
+const BAD_PATTERNS=[
+  {
+    "value": 0,
+    "weight": 1
+  },
+  {
+    "value": 1,
+    "weight": 1
+  },
+  {
+    "value": 2,
+    "weight": 1
+  }
+];
+const LOVE_FORTUNES=[
+  {
+    "label": "恋花満開",
+    "result": "想いが花開く時。素直な気持ちが、二人に大きな幸せをもたらすでしょう。",
+    "weight": 1
+  },
+  {
+    "label": "縁結び",
+    "result": "大切な人との縁が深まるでしょう。一緒に過ごす時間を大切に。",
+    "weight": 1
+  },
+  {
+    "label": "心重ね",
+    "result": "互いを思いやる心が、二人の距離を縮めます。何気ない優しさに福あり。",
+    "weight": 1
+  },
+  {
+    "label": "春待ち",
+    "result": "恋の蕾はゆっくりと育っています。焦らず、訪れる春を待ちましょう。",
+    "weight": 1
+  },
+  {
+    "label": "恋便り",
+    "result": "心を込めた言葉が幸せを招きます。伝えたい想いを言葉にしてみましょう。",
+    "weight": 1
+  },
+  {
+    "label": "恋日和",
+    "result": "楽しいお出かけに良縁あり。笑顔を分かち合うひとときが、恋を育てるでしょう。",
+    "weight": 1
+  },
+  {
+    "label": "結び糸",
+    "result": "目には見えない縁が、二人を結んでいます。巡り合えた幸せを大切に。",
+    "weight": 1
+  },
+  {
+    "label": "恋灯り",
+    "result": "小さな想いが、やがて大きな温もりとなるでしょう。心に灯る気持ちを大切に。",
+    "weight": 1
+  }
+];
+const RAFFLE_PRIZES=[
+  {
+    "label": "特賞",
+    "prize": "豪華なお菓子の詰め合わせ",
+    "weight": 2
+  },
+  {
+    "label": "一等",
+    "prize": "大きな羊のぬいぐるみ",
+    "weight": 8
+  },
+  {
+    "label": "二等",
+    "prize": "お正月限定の手拭い",
+    "weight": 15
+  },
+  {
+    "label": "三等",
+    "prize": "干支のキーホルダー",
+    "weight": 25
+  },
+  {
+    "label": "四等",
+    "prize": "紅白のお饅頭",
+    "weight": 30
+  },
+  {
+    "label": "参加賞",
+    "prize": "福を招く飴玉",
+    "weight": 20
+  }
+];
+const KEY='harumegu.sugoroku.progress.v2', COLLECT_KEY='harumegu.sugoroku.ends.v1', TRIAL_COLLECT_KEY='hatsumode.sugoroku.ends.v1';
+const SPACE_COUNT=27, INITIAL_DICE=6;
+const cats=['飲食','買い物','体験・観光','仲良し','ハプニング','恋愛','ゴール'];
+const short=['飲食','買物','体験','仲良し','ハプニング','恋愛','ゴール'];
+const icons=['','◇','❀','☆','！','♡','★'];
+const DANGO_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g transform="rotate(40 24 24)" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 38.8 V44" stroke-width="2.8"/><path d="M20 15.5 A6.8 6.8 0 1 1 28 15.5 M20 26.5 A6.8 6.8 0 1 1 28 26.5"/><circle cx="24" cy="32" r="6.8"/></g></svg>';
+const colors=['#f7d6a9','#f6e3a2','#d0e8e6','#dce9c4','#e5d8f1','#f7b4c7','#ffe59b'];
+const bonus='お助けルール発動！　ダイスが1個追加されました！';
+const modeOf=r=>r===0?'none':r===1?'mutual':'one';
+const rand=(n,rng=Math.random)=>Math.floor(rng()*n),pick=(a,rng=Math.random)=>a[rand(a.length,rng)];
+function weighted(a,rng=Math.random){let total=a.reduce((n,x)=>n+x.weight,0);let u=rng()*total;for(const x of a){u-=x.weight;if(u<0)return x;}return a.at(-1);}
+const distribution=r=>[5,5,5,r?2:8,3,r?6:0];
+function board(r,rng=Math.random){
+ const left=distribution(r),out=[];let prev=-1;
+ for(let n=1;n<=26;n++){
+  const rem=26-n,options=[];
+  left.forEach((v,k)=>{
+   if(!v||prev===k)return;
+   if(left.every((x,j)=>j===k?x-1<=Math.floor(rem/2):x<=Math.ceil(rem/2)))for(let i=0;i<v;i++)options.push(k);
+  });
+  // 数量を維持しつつ前作同様隣接カテゴリの連続を避ける。
+  const k=pick(options,rng);if(k===undefined)throw Error('盤面のカテゴリ配置エラー');
+  out.push(k);left[k]--;prev=k;
+ }
+ return out.concat(6);
+}
+function fresh(names,r,rng=Math.random){return {version:2,names:[...names],r,board:board(r,rng),position:0,remaining:INITIAL_DICE,history:[],phase:'roll',help:false,endId:null,end:null};}
+function fill(s,t,extra={}){
+ const i=Number(s.r===3),v={A:s.names[0],B:s.names[1],L:s.names[i],R:s.names[1-i],...extra};
+ return String(t??'').replace(/\{(\w+)\}/g,(all,k)=>Object.hasOwn(v,k)?String(v[k]):all);
+}
+function selectEvent(s,k,rng=Math.random){
+ if(k===6)return D.goal;
+ const seen=new Set(s.history.map(h=>h.id)),fortuneUsed=s.history.some(h=>['fortune','badFortune'].includes(D[h.id]?.kind));
+ const pool=Object.values(D).filter(d=>d.k===k&&(!fortuneUsed||!['fortune','badFortune'].includes(d.kind)));
+ const unused=pool.filter(d=>!seen.has(d.id));
+ if(unused.length)return pick(unused,rng);
+ // 候補が尽きたときだけ同カテゴリの既出候補を再利用。排他条件は維持。
+ if(pool.length)return pick(pool,rng);
+ // 将来の原稿追加/削除でも進行不能にしない。
+ return {id:'fallback-'+k,k,title:cats[k],kind:'none',body:'二人で'+cats[k]+'の時間を過ごした。',post:'',options:[],variants:{}};
+}
+function eventData(s,d){return {...d,...(d.variants?.[modeOf(s.r)]||{})};}
+const eachKind=k=>['each','shooting','rps','loveFortune'].includes(k);
+const joinResult=(...items)=>items.filter(Boolean).join('\n\n');
+function fortuneText(s,grades){return s.names.map((name,i)=>name+'：'+grades[i]+'\n'+([...FORTUNES,BAD_FORTUNE].find(f=>f.label===grades[i])?.result||'')).join('\n\n');}
+function roll(s,face,rng=Math.random){
+ if(s.phase!=='roll'||!s.remaining||!Number.isInteger(face)||face<1||face>6)return false;
+ const help=!s.help&&face===1&&s.history.at(-1)?.face===1;
+ if(help)s.help=true;
+ s.remaining+=Number(help)-1;
+ const from=s.position,to=s.position=Math.min(SPACE_COUNT,from+face),k=s.board[to-1],d=eventData(s,selectEvent(s,k,rng));
+ const h={from,to,k,id:d.id,title:d.title,face,help,kind:d.kind,pre:fill(s,d.body),opts:(d.options||[]).map(o=>[fill(s,o.label),o.result||'',fill(s,o.value??o.label)]),post:d.post||'',result:'',picks:[],draws:[]};
+ s.history.push(h);
+ switch(h.kind){
+  case 'fortune':case 'badFortune':{
+   const f=()=>weighted(FORTUNES,rng).label;
+   let template=h.post;
+   if(h.kind==='fortune')h.grades=[f(),f()];
+   else {const p=weighted(BAD_PATTERNS,rng).value;h.badPattern=p;h.grades=p===0?['大凶',f()]:p===1?[f(),'大凶']:['大凶','大凶'];template=d.badResults[p];}
+   h.result=joinResult(fill(s,template,{fortuneA:h.grades[0],fortuneB:h.grades[1]}),fortuneText(s,h.grades));break;
+  }
+  case 'raffle':{
+   h.draws=[weighted(RAFFLE_PRIZES,rng),weighted(RAFFLE_PRIZES,rng)];const [a,b]=h.draws;
+   h.result=fill(s,h.post,{rankA:a.label,prizeA:a.prize,rankB:b.label,prizeB:b.prize});break;
+  }
+  case 'coin':{
+   h.coinMissing=rand(2,rng);h.pre=joinResult(h.pre,s.names[h.coinMissing]+'は小銭を持っていなかった。');
+   s.phase='choice';return true;
+  }
+  case 'shared':case 'each':case 'shooting':case 'rps':case 'loveFortune':
+   if(h.opts.length){s.phase='choice';return true;}h.result=fill(s,h.post);break;
+  default:h.result=fill(s,h.post);
+ }
+ s.phase='read';return true;
+}
+function choose(s,i,rng=Math.random){
+ const h=s.history.at(-1);if(s.phase!=='choice'||!Number.isInteger(i)||i<0||i>=h.opts.length)return false;
+ const d=eventData(s,D[h.id]);
+ if(h.kind==='rps'){
+  // One button, two independent draws. A partially selected older save is replaced by a new two-person draw.
+  h.picks=[rand(3,rng),rand(3,rng)];
+  const [a,b]=h.picks;h.rpsOutcome=a===b?2:(b-a+3)%3===1?0:1;
+  h.result=joinResult(...h.picks.map((x,k)=>s.names[k]+'：'+h.opts[x][0]),fill(s,d.rpsResults[h.rpsOutcome]));
+  s.phase='read';return true;
+ }
+ h.picks.push(i);
+ if(eachKind(h.kind)){
+  const j=h.picks.length-1;
+  if(h.kind==='shooting')h.draws.push(rng()<0.60);
+  if(h.kind==='loveFortune')h.draws.push(weighted(LOVE_FORTUNES,rng));
+  // 選択したラベルと抽選結果を1人分ごと保持。再開後も結果を再抽選しない。
+  const parts=h.picks.map((x,k)=>{
+   const [label,,value]=h.opts[x];
+   if(h.kind==='shooting')return s.names[k]+'：'+label+'\n'+fill(s,h.draws[k]?d.success:d.failure,{name:s.names[k],choice:value});
+   if(h.kind==='loveFortune')return s.names[k]+'：'+label+'\n'+h.draws[k].label+'\n'+h.draws[k].result;
+   return s.names[k]+'：'+label;
+  });
+  h.result=parts.join('\n\n');
+  if(h.picks.length<2)return true;
+  h.result=joinResult(h.result,fill(s,h.post,{choiceA:h.opts[h.picks[0]][2],choiceB:h.opts[h.picks[1]][2]}));
+ }else{
+  const [label,optionResult,value]=h.opts[i];
+  const extra={choice:value};
+  if(h.kind==='coin'){extra.noCoin=s.names[h.coinMissing];extra.hasCoin=s.names[1-h.coinMissing];}
+  h.result=joinResult(label,fill(s,optionResult||h.post,extra));
+ }
+ s.phase='read';return true;
+}
+function endFor(s){const k=s.position===SPACE_COUNT?6:s.history.at(-1).k;return E.find(e=>e.mode===modeOf(s.r)&&e.k===k);}
+function finish(s){
+ if(s.phase!=='read')return false;
+ if(s.position===SPACE_COUNT||!s.remaining){const e=endFor(s);s.phase='end';s.endId=e.id;s.end=[e.title,fill(s,e.body)];}
+ else s.phase='roll';return true;
+}
+function valid(s){
+ if(!s||s.version!==2||!['roll','choice','read','end'].includes(s.phase)||![0,1,2,3].includes(s.r)||!Array.isArray(s.names)||s.names.length!==2||!s.names.every(n=>typeof n==='string'&&n.trim()&&n.length<=80))return false;
+ if(!Array.isArray(s.board)||s.board.length!==SPACE_COUNT||s.board.at(-1)!==6||s.board.slice(0,-1).some(k=>!Number.isInteger(k)||k<0||k>5)||distribution(s.r).some((v,k)=>s.board.filter(x=>x===k).length!==v))return false;
+ if(typeof s.help!=='boolean'||!Array.isArray(s.history)||s.history.length>7||!Number.isInteger(s.remaining)||s.remaining<0||s.remaining!==INITIAL_DICE+Number(s.help)-s.history.length)return false;
+ let pos=0,usedHelp=false,previous=0,fortune=false;
+ for(const h of s.history){
+  if(!h||pos===SPACE_COUNT||h.from!==pos||!Number.isInteger(h.face)||h.face<1||h.face>6||h.to!==Math.min(SPACE_COUNT,pos+h.face)||h.k!==s.board[h.to-1]||typeof h.title!=='string'||typeof h.pre!=='string'||typeof h.result!=='string'||typeof h.post!=='string'||!Array.isArray(h.opts)||!h.opts.every(x=>Array.isArray(x)&&x.length===3&&x.every(y=>typeof y==='string'))||!Array.isArray(h.picks)||!h.picks.every(i=>Number.isInteger(i)&&i>=0&&i<h.opts.length))return false;
+  if(!D[h.id]&&h.id!=='fallback-'+h.k||D[h.id]&&(D[h.id].k!==h.k||eventData(s,D[h.id]).kind!==h.kind))return false;
+  if(!Array.isArray(h.draws)||h.kind==='coin'&&![0,1].includes(h.coinMissing)||['shooting','loveFortune'].includes(h.kind)&&h.draws.length!==h.picks.length||h.kind==='raffle'&&h.draws.length!==2)return false;
+  if(h.help!==(!usedHelp&&h.face===1&&previous===1))return false;
+  if(h.help)usedHelp=true;
+  if(['fortune','badFortune'].includes(h.kind)){if(fortune||!Array.isArray(h.grades)||h.grades.length!==2)return false;fortune=true;}
+  previous=h.face;pos=h.to;
+ }
+ if(pos!==s.position||usedHelp!==s.help)return false;
+ const h=s.history.at(-1);
+ if(s.phase==='roll')return s.remaining>0&&pos<SPACE_COUNT&&s.endId===null;
+ if(!h)return false;
+ if(s.phase==='choice'&&(!['shared','each','shooting','rps','coin','loveFortune'].includes(h.kind)||!h.opts.length||h.picks.length>=(eachKind(h.kind)?2:1)))return false;
+ if(s.phase==='end')return (pos===SPACE_COUNT||!s.remaining)&&s.endId===endFor(s)?.id&&Array.isArray(s.end)&&s.end.length===2&&s.end.every(x=>typeof x==='string');
+ return s.endId===null;
+}
+const relations=([a,b])=>['恋愛なし','恋愛あり（両想い）',a+' → '+b+' の片想い',b+' → '+a+' の片想い'];
+const fmt=n=>n===0?'START':String(n).padStart(2,'0');
+const meta=h=>cats[h.k];
+const record=h=>[h.face+' が出た　'+fmt(h.from)+' → '+fmt(h.to)+' マス目',h.help?bonus:'',meta(h),h.title,h.pre,h.result].filter(Boolean).join('\n\n');
+const endLabel=e=>'END '+String(e.no).padStart(2,'0')+'　'+e.title;
+const people=s=>s.names.join(' ＆ ')+'\n'+relations(s.names)[s.r];
+const full=s=>['初春めぐり',people(s),...s.history.map((h,i)=>(i+1)+'回目　'+record(h)),endLabel(E.find(e=>e.id===s.endId))+'\n\n'+s.end[1]].join('\n\n──────────\n\n');
+
+/* UI */
+const $=id=>document.getElementById(id);
+const cells=new Map();
+const pips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+let state;
+function initBoard(){
+  // 各行を交互の向きにし、一本の道を可視化する。
+  for(let row=0;row<Math.ceil(SPACE_COUNT/6);row++){
+    for(let col=0;col<6;col++){
+      const n=row*6+(row%2===0?col+1:6-col);
+      if(n>SPACE_COUNT)continue;
+      const c=document.createElement('div');
+      c.className='cell'+(n===SPACE_COUNT?' finish':'');
+      c.dataset.number=String(n);
+      if(n<SPACE_COUNT)c.dataset.dir=n%6===0?'down':row%2===0?'right':'left';
+      const num=document.createElement('span');num.className='num';num.textContent=fmt(n);
+      const small=document.createElement('span');small.className='small';
+      const icon=document.createElement('span');icon.className='cat-icon';icon.setAttribute('aria-hidden','true');
+      c.append(num,icon,small);$('board').append(c);cells.set(n,c);
+    }
+  }
+}
+let diceRenderState=null,diceRenderCount=-1;
+function render(){
+  const visited=new Set(state.history.map(h=>h.to));
+  $('remaining').textContent=state.remaining;
+  $('position').textContent=fmt(state.position);
+  $('position-unit').textContent=state.position?' マス目':'';
+  $('start').classList.toggle('current',state.position===0);
+  if(state.position===0)$('start').setAttribute('aria-current','location');else $('start').removeAttribute('aria-current');
+  for(const [n,c] of cells){
+    const current=n===state.position,hit=visited.has(n),passed=n<state.position&&!hit;
+    c.classList.toggle('current',current);c.classList.toggle('visited',hit);c.classList.toggle('passed',passed);
+    const k=state.board[n-1];
+    c.style.setProperty('--tile',colors[k]);
+    c.querySelector('.small').textContent=short[k];
+    const icon=c.querySelector('.cat-icon');if(k===0){if(!icon.querySelector('svg'))icon.innerHTML=DANGO_SVG;}else icon.textContent=icons[k];
+    c.classList.toggle('happening',k===4);
+    c.dataset.mark=current?'◆':hit?'✓':passed?'·':'';
+    c.dataset.time='';
+    c.setAttribute('aria-label',n+'マス目 '+cats[k]+(current?' 現在地':hit?' 訪問済み':passed?' 通過済み':''));
+    if(current)c.setAttribute('aria-current','location');else c.removeAttribute('aria-current');
+  }
+  const diceTray=$('dice-tray'),newDice=state!==diceRenderState||state.history.length!==diceRenderCount;
+  if(newDice){
+   const animate=state===diceRenderState&&state.history.length>diceRenderCount;
+   diceTray.classList.toggle('rolling',animate);
+   diceTray.replaceChildren();
+   for(let i=0;i<6+Number(state.help);i++){
+    const die=document.createElement('div'),h=state.history[i];
+    die.className='die'+(h?' used':'')+(h&&i===state.history.length-1?' last':'');
+    die.setAttribute('aria-label',h?'使用済み・出目 '+h.face:'未使用のダイス');
+    if(h){for(let j=0;j<9;j++){const pip=document.createElement('span');pip.className='pip'+(pips[h.face].includes(j)?' on':'');die.append(pip);}}
+    else die.textContent='◇';
+    diceTray.append(die);
+   }
+   diceRenderState=state;diceRenderCount=state.history.length;
+  }else diceTray.classList.remove('rolling');
+  $('empty').hidden=state.history.length>0;
+  $('log').replaceChildren();
+  const s=state,h=s.history.at(-1),count=6+Number(s.help);
+  $('remaining').nextElementSibling.textContent=' / '+count+' 個';
+  $('dice-tray').style.gridTemplateColumns='repeat('+count+',1fr)';
+  $('position-unit').textContent=h?' マス目':'';
+  $('legend').replaceChildren();
+  cats.forEach((name,i)=>{
+    if(i===5&&!s.r)return;
+    let span=add($('legend'),'span',''),dot=add(span,'i','','dot');dot.style.background=colors[i];span.append(name)
+  });
+  add($('legend'),'span','◆ 現在地　✓ 訪問済　· 通過　無印 未到達');
+  s.history.forEach((item,i)=>{
+    let d=add($('log'),'details','');
+    add(d,'summary',(i+1)+'回目　'+item.face+' → '+item.to+'マス目　'+item.title);
+    add(d,'div',record(item),'prose')
+  });
+  let m=$('message');m.replaceChildren();
+  $('roll').hidden=s.phase!=='roll';
+  $('play-title').textContent=h?'出目 '+h.face:'ダイス';
+  if(s.phase==='roll'){
+    m.textContent=h?h.title+'　✓':'ダイスを振ると、出た目の分だけ進みます。';return
+  }
+  if(h.help)add(m,'b',bonus);
+  add(m,'small',meta(h));add(m,'h2',h.title);
+  add(m,'div',h.pre,'prose');
+  if(h.result&&!(s.phase==='choice'&&h.kind==='rps'))add(m,'p',h.result,'prose');
+  if(s.phase==='choice'){
+    if(h.kind==='rps'){add(m,'button','じゃんけんをする').onclick=()=>act(()=>choose(state,0));return;}
+    if(eachKind(h.kind))add(m,'b',s.names[h.picks.length]+'の選択');
+    h.opts.forEach(([label],i)=>add(m,'button',label).onclick=()=>act(()=>choose(state,i)))
+  }else add(m,'button','次へ').onclick=()=>act(()=>finish(state))
+}
+function add(parent,tag,str,cls=''){
+ let el=document.createElement(tag);el.className=cls;el.textContent=str;parent.append(el);return el
+}
+
+let collected=new Set();
+// 試遊版の進行は選択肢構造が変わるため新しいキーで管理。END収集IDだけ引き継ぐ。
+for(const key of [TRIAL_COLLECT_KEY,COLLECT_KEY])try{const raw=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(raw))for(const id of raw)if(E.some(e=>e.id===id))collected.add(id);}catch{}
+function recordEnd(id){if(!E.some(e=>e.id===id))return;collected.add(id);try{localStorage.setItem(COLLECT_KEY,JSON.stringify([...collected]));}catch{$('warning').textContent='図鑑を保存できません。このページ内では収集記録を保持します。';}}
+function renderCollection(){
+ $('collectionCount').textContent=collected.size+' / '+E.length;$('collectionRows').replaceChildren();$('collectionDetail').hidden=true;
+ for(const [mode,label] of [['none','恋愛なし'],['one','片想い'],['mutual','両想い']]){
+  add($('collectionRows'),'h3',label);
+  const grid=add($('collectionRows'),'div','','end-grid');
+  for(const e of E.filter(e=>e.mode===mode)){
+   const open=collected.has(e.id),b=add(grid,'button','END '+String(e.no).padStart(2,'0')+'　'+(open?e.title:'？？？'));b.type='button';b.disabled=!open;
+   b.onclick=()=>{if(!collected.has(e.id))return;const example=state?.r!==undefined&&modeOf(state.r)===e.mode?state:{names:['A','B'],r:e.mode==='one'?2:e.mode==='mutual'?1:0};$('collectionDetail').textContent=endLabel(e)+'\n\n'+fill(example,e.body);$('collectionDetail').hidden=false;$('collectionDetail').scrollIntoView({block:'nearest'});};
+  }
+ }
+}
+function show(){
+ const end=state.phase==='end';
+ $('setup').hidden=true;$('game').hidden=end;$('end').hidden=!end;
+ if(end){
+  $('people').textContent=people(state);$('title').textContent=endLabel(E.find(e=>e.id===state.endId));$('ending').textContent=state.end[1];$('full').textContent=full(state);$('notice').textContent='';$('full').parentNode.open=false;
+  window.scrollTo(0,0)
+ }else render();
+ $('collectionPanel').hidden=!end;renderCollection()
+}
+let locked=false,saved;
+function act(fn){
+ if(locked)return;locked=true;setTimeout(()=>locked=false,320);
+ const wasEnd=state?.phase==='end';fn();saved=state;
+ if(!wasEnd&&state.phase==='end')recordEnd(state.endId);
+ try{localStorage.setItem(KEY,JSON.stringify(state))}
+ catch{$('warning').textContent='自動保存できません。このページを閉じると進行状況が失われます。'}
+ show();
+ if(state.phase!=='end'){
+  const target=state.phase==='roll'?$('game'):$('message');
+  if(target.getBoundingClientRect().top<0||target.getBoundingClientRect().bottom>innerHeight&&state.phase!=='roll')target.scrollIntoView({block:'start'})
+ }
+}
+$('roll').onclick=()=>act(()=>roll(state,1+rand(6)));
+function labels(){
+ const arr=relations([$('a').value.trim()||'A',$('b').value.trim()||'B']);
+ arr.forEach((t,i)=>$('relations').children[i].lastChild.textContent=t)
+}
+for(let i=0;i<4;i++){
+ const l=add($('relations'),'label',''),radio=add(l,'input','');radio.type='radio';radio.name='relation';radio.value=i;radio.checked=!i;add(l,'span','')
+}
+for(let el of [$('a'),$('b')])el.oninput=()=>{el.setCustomValidity('');labels()};
+$('setup').onsubmit=e=>{
+ e.preventDefault();let names=[];
+ for(let el of [$('a'),$('b')]){
+   if(!el.value.trim()){el.setCustomValidity('名前を入力してください。');el.reportValidity();return}
+   names.push(el.value.trim())
+ }
+ if(saved&&saved.phase!=='end'&&!confirm('保存中のプレイを消して、はじめから遊びますか？'))return;
+ act(()=>state=fresh(names,Number(document.querySelector('[name=relation]:checked').value)))
+};
+function setup(){
+ $('game').hidden=$('end').hidden=true;$('setup').hidden=false;$('resume').hidden=!saved;
+ if(saved){
+  
+  $('a').value=saved.names[0];$('b').value=saved.names[1];document.querySelectorAll('[name=relation]')[saved.r].checked=true;
+  $('begin').textContent='はじめから'
+ }
+ labels();$('collectionPanel').hidden=false;renderCollection();scrollTo(0,0)
+}
+$('reset').onclick=$('again').onclick=setup;
+$('resume').onclick=()=>{state=saved;show()};
+try{
+ const raw=localStorage.getItem(KEY);
+ if(raw!==null){let s=JSON.parse(raw);if(!valid(s))throw Error();saved=s}
+}catch{$('warning').textContent='保存データを読み込めません。新しく遊ぶことはできます。'}
+initBoard();setup();
+function download(blob,ext){
+ let a=add(document.body,'a','');a.href=URL.createObjectURL(blob);a.download='harumegu_memories.'+ext;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('txt').onclick=()=>download(new Blob(['\ufeff',full(state)],{type:'text/plain;charset=utf-8'}),'txt');
+// Xシェア文
+const SHARE_URL='https://milk-tools.com/games/minigame/newyear/';
+const shareText=()=> '【初春めぐり】\n'+state.names.join('と')+'は、二人で初詣を楽しみました。\n\n✧ '+endLabel(E.find(e=>e.id===state.endId))+'\n#春めぐ'+(SHARE_URL?' '+SHARE_URL:'');
+$('share').onclick=()=>window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText()),'_blank','noopener,noreferrer');
+$('png').onclick=async()=>{
+ const s=state;
+ if(!s||s.phase!=='end')return;
+ const ending=E.find(e=>e.id===s.endId);
+ if(!ending)return;
+ try{
+  const c=document.createElement('canvas'),g=c.getContext('2d');
+  await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(r=>setTimeout(r,900))]);
+  const W=1080,center=W/2,ink='#63413b',red='#b83225',gold='#bc943f',jp=getComputedStyle(document.body).fontFamily+', "Noto Sans CJK JP", sans-serif';
+  c.width=W;
+  const rows=[],margin=142,maxWidth=W-margin*2;
+  let y=152;
+  // 日本語・長い名前に対応するため、必ず計測して文字単位で行を分ける。
+  // 濁点・絵文字等の書記素も可能な限り分割しない。
+  const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ja',{granularity:'grapheme'}):null;
+  function split(t,max){
+   const units=seg?[...seg.segment(String(t))].map(x=>x.segment):Array.from(String(t));
+   const result=[];let line='';
+   for(const ch of units){
+    if(ch==='\n'){result.push(line);line='';continue;}
+    if(line&&g.measureText(line+ch).width>max){result.push(line);line='';}
+    line+=ch;
+   }
+   result.push(line);return result;
+  }
+  function text(t,size,color=ink,weight=500,gap=1.4,x=center,max=maxWidth,align='center'){
+   const font=weight+' '+size+'px '+jp;g.font=font;
+   for(const line of split(t,max)){
+    rows.push({line,y,font,color,x,align});y+=Math.ceil(size*gap);
+   }
+  }
+  text('初春めぐり',78,red,700,1.26);
+  text('H A R U M E G U',26,gold,500,1.4);y+=38;
+  const namesSize=Math.max(...s.names.map(n=>Array.from(n).length))>26?36:48;
+  text(s.names.join(s.r===1?' ♡ ':' ＆ '),namesSize,red,700,1.42);y+=59;
+  const trailTop=y;
+  text('今回の足あと',39,red,700,1.5);y+=24;
+  const startY=y,firstTrailRow=rows.length;
+  for(const h of s.history){
+   const n=String(h.to).padStart(2,'0');
+   const tileY=y;
+   text(n,30,gold,700,1.4,212,80,'center');
+   y=tileY;
+   text(h.title,34,ink,500,1.45,center+35,maxWidth-165,'center');
+   y+=10;
+  }
+  const trailBottom=y+4;
+  for(let i=firstTrailRow;i<rows.length;i++)rows[i].y+=23;
+  y+=95;
+  const endTop=y;
+  text('E N D I N G',27,gold,500,1.5);y+=20;
+  text(endLabel(ending),44,red,700,1.45);y+=25;
+  c.height=Math.max(960,y+92);
+  const H=c.height;
+  // 黄みのある珊瑚色の絵葉書、紅白梅、ゆるい放射柄、細い金枠。
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#f7b49b');bg.addColorStop(.5,'#ffe9d7');bg.addColorStop(1,'#efad94');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  function rounded(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);g.closePath();}
+  // 金色の扇の放射を外枠に、内側の文字面は無地の乳白色に。
+  g.save();g.strokeStyle='#c9a24c';g.globalAlpha=.43;g.lineWidth=2;
+  for(const [fx,fy] of [[0,H],[W,0]]){
+   for(let i=0;i<=18;i++){const a=(i/18)*Math.PI/2;g.beginPath();g.moveTo(fx,fy);g.lineTo(fx===0?Math.cos(a)*650:W-Math.cos(a)*650,fy===0?Math.sin(a)*650:H-Math.sin(a)*650);g.stroke();}
+  }
+  g.restore();
+  rounded(49,52,W-98,H-104,23);g.fillStyle='#fffcf3';g.fill();g.strokeStyle=gold;g.lineWidth=3;g.stroke();
+  rounded(62,65,W-124,H-130,18);g.strokeStyle='#edc987';g.lineWidth=1.5;g.stroke();
+  function flower(x,fy,r,petal='#df654c'){
+   g.save();g.translate(x,fy);g.fillStyle=petal;g.strokeStyle='#fff3e6';g.lineWidth=2;
+   for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;g.beginPath();g.arc(Math.cos(a)*r*.46,Math.sin(a)*r*.46,r*.46,0,2*Math.PI);g.fill();g.stroke();}
+   g.fillStyle='#fff3d9';g.beginPath();g.arc(0,0,r*.25,0,2*Math.PI);g.fill();
+   g.strokeStyle='#b8893c';g.lineWidth=2;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*r*.18,Math.sin(a)*r*.18);g.stroke();}
+   g.restore();
+  }
+  flower(85,90,55,'#d74435');flower(151,62,36,'#f2b09a');
+  flower(W-85,H-90,55,'#d74435');flower(W-150,H-63,35,'#f2b09a');
+  flower(W-82,93,36,'#f5b5a0');flower(86,H-90,36,'#f5b5a0');
+  g.strokeStyle='#e1bd77';g.lineWidth=2;
+  for(const yy of [trailTop-44,endTop-42]){
+   g.beginPath();g.moveTo(margin,yy);g.lineTo(center-34,yy);g.moveTo(center+34,yy);g.lineTo(W-margin,yy);g.stroke();
+   flower(center,yy,18,'#efa58c');
+  }
+  // 足あと一覧は同じ高さで見切れないよう、個別テキストの行数を計算済み。
+  rounded(margin-15,startY-25,maxWidth+30,Math.max(45,trailBottom-startY+32),13);g.fillStyle='#fff3e8';g.fill();
+  g.strokeStyle='#eed4aa';g.lineWidth=1;g.stroke();
+  g.textBaseline='middle';
+  for(const row of rows){g.font=row.font;g.textAlign=row.align;g.fillStyle=row.color;g.fillText(row.line,row.x,row.y);}
+  c.toBlob(b=>b?download(b,'png'):$('notice').textContent='画像を保存できませんでした。','image/png');
+ }catch(e){$('notice').textContent='画像を保存できませんでした。';}
+};
+
+
+</script>
+</body>
+</html>
