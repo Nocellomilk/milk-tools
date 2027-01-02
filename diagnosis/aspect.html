@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>共通基礎資料｜「側面」について</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--bg:#e7e9ea;--paper:#f8f8f7;--ink:#252b2e;--muted:#687176;--line:#c5c9cb;--line2:#d9dcde;--navy:#3f5662;--soft:#f0f1f1;--soft2:#f4f5f5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+.wrap{width:min(980px,95%);margin:30px auto 64px}
+.topline{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:12px;font-size:11px;color:#68747a}
+.topline a{color:#435f6d;text-decoration:none;border-bottom:1px solid #8b9ca4}
+.system{border:1px solid #bfc4c7;background:#f4f5f5}
+.system-head{padding:20px 24px 18px;border-bottom:1px solid #bfc4c7;background:#eceeef}
+.system-code{font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:#6d777c;margin-bottom:7px}
+h1{font-size:21px;letter-spacing:.08em;margin:0 0 9px;font-weight:600}
+.lead{font-size:12px;line-height:1.85;color:#626d72;margin:0}
+.system-meta{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #cbd0d2;background:#f8f8f7}
+.system-meta div{padding:10px 14px;border-right:1px solid #d5d9db;font-size:10px;line-height:1.6;color:#657076}.system-meta div:last-child{border-right:0}.system-meta b{font-weight:600;color:#3f4d54;margin-right:6px}
+.content{padding:23px 24px 28px;background:var(--paper)}
+.notice{margin:0 0 22px;padding:12px 14px;border:1px solid #bcc5c9;background:#f0f2f2;font-size:11px;line-height:1.9;color:#48565d}
+.notice b{font-weight:600;color:#334249}
+.section{margin-top:24px;padding-top:20px;border-top:1px solid #cfd3d5}
+.section:first-of-type{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:15px;letter-spacing:.05em;margin:0 0 10px;font-weight:600;color:#303b40}
+h3{font-size:12px;letter-spacing:.04em;margin:18px 0 7px;font-weight:600;color:#3a474d}
+p{font-size:12px;line-height:1.95;color:#4f5b60;margin:8px 0}
+.small{font-size:9.5px;line-height:1.8;color:#747e83}
+.definition{margin:15px 0;padding:15px 16px;border-left:3px solid #81939c;background:#f0f1f1;font-size:12px;line-height:1.95;color:#445259}
+.definition b{color:#2f3d43}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.rule{border:1px solid #cbd0d2;background:#fbfbfa;padding:12px 13px;min-height:96px}
+.rule .n{font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#748087;margin-bottom:5px;letter-spacing:.08em}
+.rule b{display:block;font-size:11px;margin-bottom:5px;color:#36454c}.rule p{font-size:10.5px;line-height:1.8;margin:0;color:#59666c}
+.example-box{margin:14px 0;border-top:1px solid #c8cdcf}
+.case{padding:14px 2px 15px;border-bottom:1px solid #d6dadd}
+.case-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:6px}.case-name{font-size:12px;font-weight:600;color:#33434b}.case-tag{font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#66747a}.case p{font-size:11px;line-height:1.9;margin:4px 0;color:#536066}
+.result{margin-top:8px;padding:9px 11px;background:#f1f2f2;border:1px solid #d0d4d6;font-size:10px;line-height:1.8;color:#56636a}.result b{color:#38464d}
+.compare{width:100%;border-collapse:collapse;margin:14px 0 10px;font-size:10.5px;background:#fbfbfa}.compare th,.compare td{border:1px solid #c9ced0;padding:9px 10px;text-align:left;vertical-align:top}.compare th{background:#eceeef;color:#47545a;font-weight:600}.compare td{color:#566269;line-height:1.75}.compare .ok{font-weight:600;color:#3d535d}
+.extract{margin:14px 0;padding:12px 14px;border:1px solid #c8cdcf;background:#f0f1f1;font:10.5px/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#4e5a60}.extract b{color:#2f3d43}
+.linkbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.linkcard{padding:12px 13px;border:1px solid #cbd0d2;background:#f4f5f5}.linkcard b{display:block;font-size:10.5px;color:#405158;margin-bottom:4px}.linkcard span{font-size:9.5px;line-height:1.7;color:#707b80}
+.unofficial{margin:0 22px 20px;padding:12px 14px;border-top:1px solid #ccd1d3;color:#6f797e;font-size:9.5px;line-height:1.8}.footer{text-align:right;color:#8a9296;font:9px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;margin-top:10px}
+@media(max-width:700px){.wrap{margin:14px auto 46px}.topline{align-items:flex-start;flex-direction:column;gap:4px}.system-head{padding:17px 16px}.system-meta{grid-template-columns:1fr}.system-meta div{border-right:0;border-bottom:1px solid #d5d9db}.system-meta div:last-child{border-bottom:0}.content{padding:19px 14px 24px}.rule-grid,.linkbox{grid-template-columns:1fr}.compare{font-size:9.5px}.compare th,.compare td{padding:7px 6px}}
+
+.linkcard{display:block;text-decoration:none}.linkcard:hover,.linkcard:focus-visible{border-color:#60747d;background:#e9edef}.unofficial p{margin:8px 0}.unofficial .notice{font-size:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topline"><a href="https://milk-tools.com/">← みるくの診断・ツール置き場へ</a><span>閲覧セッション / 審神者（一般）</span></div>
+<main class="system">
+<header class="system-head">
+<div class="system-code">COMMON FOUNDATION / OBSERVATION REFERENCE</div>
+<h1>共通基礎資料｜「側面」について</h1>
+<p class="lead">個体観測において確認される《側面》の基本的な扱いと、異常判定との区別について記録しています。本資料は、個体観測および追加審査に共通する基礎資料です。</p>
+</header>
+<div class="system-meta">
+<div><b>資料区分</b>共通基礎資料</div>
+<div><b>閲覧権限</b>審神者（一般）</div>
+<div><b>適用範囲</b>個体観測・追加審査</div>
+</div>
+<article class="content">
+<div class="notice"><b>先に確認してください。</b><br/>《側面》の観測は、それ自体を異常、敵性化、人格分裂その他の危険状態として扱うものではありません。観測内容が対象個体の通常時と大きく異なる場合も、現在の個体状態とは分けて評価されます。</div>
+<section class="section">
+<h2>01｜「側面」とは</h2>
+<p>刀剣男士の個体観測では、本人の平常時の言動だけでは説明しきれない性質、象徴、姿、気配等が、一時的または継続的に観測されることがあります。本資料では、これらを便宜上《側面》と呼称します。</p>
+<div class="definition"><b>側面</b><br/>対象個体の内側に存在し、一定条件下で観測可能となる別様の性質・在り方。本人の隠された本性、別人格、過去の再現、将来予測のいずれかに限定されるものではない。</div>
+<p>観測される形は一定ではありません。人型、動物に近い姿、器物、植物、光や影、音、気配、本人とは異なる年齢印象を持つ姿など、個体によって大きく異なります。小児型の側面が観測された場合も、それを直ちに対象個体の「幼少期」とは扱いません。</p>
+<p>《側面》の観測は、対象個体の性質や在り方を多角的に把握するためのものです。観測される側面には、穏やかな性質を持つものから、顕在化した場合に危険を伴う可能性のあるものまで、さまざまなものが含まれます。</p>
+</section>
+<section class="section">
+<h2>02｜基本原則</h2>
+<div class="rule-grid">
+<div class="rule"><div class="n">RULE 01</div><b>側面の存在は、異常を意味しません。</b><p>外見や性質が不穏であっても、現在個体の状態とは別に評価します。</p></div>
+<div class="rule"><div class="n">RULE 02</div><b>本人と似ている必要はありません。</b><p>平常時の性格・姿・価値観と大きく異なる側面が観測されることがあります。</p></div>
+<div class="rule"><div class="n">RULE 03</div><b>本人の記憶だけを由来とはしません。</b><p>観測された側面が、対象個体自身の経験記録と一致しない場合があります。</p></div>
+<div class="rule"><div class="n">RULE 04</div><b>個体差を前提とします。</b><p>同名の刀剣男士に、同一の側面が必ず観測されるとは限りません。</p></div>
+</div>
+<div class="extract"><b>観測時の基本判断</b><br/>「対象個体らしいか」ではなく、「現在の個体状態に異常な変質が生じているか」を別途確認する。<br/>側面の内容のみを理由として危険性を判定しない。</div>
+</section>
+<section class="section">
+<h2>03｜既知記録と類似する側面</h2>
+<p>一部の個体では、対象個体自身の現在記録には存在しない一方、別の記録系統に残された同名刀剣男士の在り方と高い類似を示す側面が観測されています。</p>
+<p>現時点では、同名個体間の情報共有、霊的な共鳴、顕現時に参照される情報基盤の共通性、その他の要因のいずれによるものかは判別されていません。</p>
+<div class="example-box">
+<div class="case">
+<div class="case-head"><span class="case-name">稲葉江</span><span class="case-tag">既知記録類似例 / 敵性移行を想起させる側面</span></div>
+<p>既知の別記録において確認された、敵性側へ傾いた状態を想起させる特徴を持つ側面が観測された例。対象個体本人の現在状態について、敵性化・時間遡行軍への同調・存在基盤の異常変質はいずれも確認されていません。</p>
+<div class="result"><b>判定：</b>側面観測のみ。現在個体は正常域。</div>
+</div>
+<div class="case">
+<div class="case-head"><span class="case-name">倶利伽羅江</span><span class="case-tag">既知記録類似例 / 敵性干渉下を想起させる側面</span></div>
+<p>別記録系統に残された、外部干渉下で敵対行動を取った状態を想起させる特徴が観測された例。同記録には、その状態を脱した後の在り方も含まれています。本観測のみをもって、現在個体に敵性が存在すると判断する根拠はありません。</p>
+<div class="result"><b>判定：</b>側面観測のみ。現在個体は正常域。</div>
+</div>
+<div class="case">
+<div class="case-head"><span class="case-name">面影</span><span class="case-tag">既知記録類似例 / 現行情報と異なる姿・在り方</span></div>
+<p>現在個体とは異なる意匠・在り方を示す側面が観測された例。敵性や危険性を示す所見はなく、「現在の本人と一致しない側面」が必ずしも異常状態と結びつかないことを示す比較例として扱われています。</p>
+<div class="result"><b>判定：</b>側面観測のみ。危険所見なし。</div>
+</div>
+</div>
+<p class="small">※上記は各観測個体に関する記録です。同名の刀剣男士すべてに同一の側面が存在することを示すものではありません。</p>
+</section>
+<section class="section"><h2>04｜側面の観測と異常判定の区別</h2><p>追加審査では、存在の揺らぎに伴って顕在化し得る危険な傾向についても観測を行います。ただし、これらの傾向が観測されたことと、対象個体に実際の異常が生じていることは区別されます。</p><p>《存在の逸脱》に分類される傾向についても、その観測のみをもって、対象個体の存在基盤に変質が生じていると判断することはできません。</p><table class="compare"><thead><tr><th>確認項目</th><th>側面・傾向の観測</th><th>現在個体の異常判定</th></tr></thead><tbody><tr><td>現在個体の異常</td><td class="ok">必須ではない</td><td>実際の異常所見を確認</td></tr><tr><td>本人らしさとの一致</td><td>一致しない場合あり</td><td>一致の有無では判定しない</td></tr><tr><td>既知の別記録との類似</td><td>確認される場合あり</td><td>類似のみでは判定しない</td></tr><tr><td>危険性</td><td>潜在的な危険性を含む</td><td>現在の状態に基づき評価</td></tr></tbody></table></section>
+<section class="section"><h2>05｜観測結果の取り扱いについて</h2><p>側面の観測結果は、対象個体の性質や在り方を一義的に規定するものではありません。同一の分類に該当する場合であっても、その具体的な形態、性質および顕在化の条件には個体差があります。</p><p>観測結果のみを根拠として、対象個体の性格、行動、審神者との関係性等を断定しないよう留意してください。</p></section>
+<section class="section"><h2>関連資料</h2><div class="linkbox"><a class="linkcard" href="https://milk-tools.com/diagnosis/akatsuki/"><b>《暁》追加審査</b><span>安全な側面の観測結果を扱う追加審査。</span></a><a class="linkcard" href="https://milk-tools.com/diagnosis/tasogare/"><b>《黄昏》追加審査</b><span>危険な側面の観測結果を扱う追加審査。</span></a></div></section>
+</article>
+<div class="unofficial"><b>ご利用にあたって</b><br/>本ページは『刀剣乱舞ONLINE』を題材とした非公式ファンメイドコンテンツです。作中の政府機関・観測制度・研究記録・判定内容はすべて創作上の設定であり、公式設定ではありません。また、記載された観測例は各個体に関するものであり、同名の刀剣男士全体の性質を規定するものではありません。<p>《側面》は、刀剣男士を一つの解釈へ固定するためのものではありません。同じ観測結果であっても、本人がそれをどう感じるか、審神者や同本丸の刀剣男士がどう接するか、その側面が普段どこで何をしているのか等は、本丸ごとに自由に考えることができます。</p><p>本資料における説明は「こうでなければならない」という設定ではなく、個体差や本丸差を含めて想像を広げるための共通枠組みです。観測内容が少し不思議でも、かわいらしくても、本人と似ていなくても、それだけで問題視する必要はありません。</p><div class="notice" style="margin-top:15px;margin-bottom:0"><b>観測記録は、解釈の終点ではありません。</b><br/>結果を手がかりに、「この本丸のこの刀なら、どんな側面として現れるだろう」と自由に補完してください。</div></div>
+</main>
+<div class="footer">INDIVIDUAL OBSERVATION / COMMON FOUNDATION / ASPECTS</div>
+</div>
+</body>
+</html>
