@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>非公式・刀剣男士個体観測｜追加審査《暁》試作</title>
+<title>非公式・刀剣男士個体観測｜追加審査《暁》</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 :root{
@@ -17,7 +17,7 @@ body{margin:0;background:
 .wrap{width:min(980px,94%);margin:48px auto 76px}
 .back{display:inline-block;margin-bottom:15px;padding:9px 14px;border:1px solid #aeb4c0;background:#f6f6f3;color:#505a70;text-decoration:none;font-size:12px;font-weight:bold}
 .header{position:relative;text-align:center;padding:40px 26px 36px;margin-bottom:24px;background:rgba(250,249,246,.96);border:1px solid var(--line);border-top:5px solid var(--deep);box-shadow:0 9px 28px #30344318}
-.header:after{content:"ADDITIONAL OBSERVATION / AKATSUKI";position:absolute;right:18px;bottom:10px;color:#8b8993;font:10px/1.4 Arial,sans-serif;letter-spacing:.16em}
+.header:after{content:"ADDITIONAL EXAM / TOUKEN INDIVIDUAL";position:absolute;right:18px;bottom:10px;color:#8b8993;font:10px/1.4 Arial,sans-serif;letter-spacing:.16em}
 .seal{display:inline-flex;width:60px;height:60px;border:1px solid var(--violet);align-items:center;justify-content:center;color:var(--violet);font-weight:bold;letter-spacing:.08em;font-size:12px;margin-bottom:13px;transform:rotate(-2deg);background:#fbfaf7}
 .kicker{font-size:12px;letter-spacing:.28em;color:#8a8995}h1{font-size:30px;letter-spacing:.14em;margin:8px 0 10px}
 .sub{max-width:800px;margin:auto;font-size:13px;color:var(--muted);line-height:2}
@@ -100,9 +100,9 @@ button:hover{filter:brightness(1.08)}#error{min-height:18px;margin-top:12px;text
   margin:14px -12px 13px;padding:23px 16px 26px;text-align:center;
   background:linear-gradient(180deg,#e8e8f0 0%,#efeff4 42%,#f7f7f6 82%,rgba(248,248,246,0) 100%);
 }
-.result-report-kicker{font-size:11px;letter-spacing:.2em;color:#59647b;line-height:1.8;font-weight:500}
-.result-report-banner .result-report-heading{margin:8px 0 0;font-size:15px;font-weight:400;letter-spacing:.055em;line-height:1.8;color:#4d586c}
-@media(max-width:720px){.result-report-banner{margin:10px -8px 12px;padding:19px 12px 23px}.result-report-banner .result-report-heading{font-size:14px}}
+.result-report-kicker{font-size:14px;letter-spacing:.2em;color:#59647b;line-height:1.8;font-weight:500}
+.result-report-banner .result-report-heading{margin:8px 0 0;font-size:25px;font-weight:600;letter-spacing:.055em;line-height:1.8;color:#4d586c}
+@media(max-width:720px){.result-report-banner{margin:10px -8px 12px;padding:19px 12px 23px}.result-report-banner .result-report-heading{font-size:22px}}
 
 /* v0.8: result header and report-style summary */
 .result-panel{position:relative}
@@ -142,25 +142,26 @@ button:hover{filter:brightness(1.08)}#error{min-height:18px;margin-top:12px;text
 .aspect-note{margin-top:10px;font-size:12px;line-height:1.9;color:#73798a}
 .aspect-card .reference-links{margin-top:16px;padding-top:14px;border-top:1px solid #d0d2dc}
 @media(max-width:720px){.result-report-banner{margin:0 -18px 16px;padding:28px 14px 43px}.result-head .result-a-short{padding:10px 12px}.secondary-aspect-card{padding:14px}.secondary-aspect-name{font-size:18px}}
+.result-subject-label{font-size:.65em;font-weight:400;color:#59647b}
 </style>
+<style>.ak-export-modal{display:none;position:fixed;inset:0;z-index:1000;background:#22263b99;padding:22px;overflow:auto;align-items:center;justify-content:center}.ak-export-modal.open{display:flex}.ak-export-dialog{position:relative;width:min(760px,96vw);max-height:94vh;overflow:auto;background:#fafaf8;border:1px solid #aeb0c0;border-top:5px solid #555c74;box-shadow:0 18px 60px #22263b44;padding:20px}.ak-export-dialog h3{font-size:17px;margin:0 0 8px}.ak-export-dialog p{font-size:12px;line-height:1.8}.ak-export-dialog img{display:block;max-width:100%;max-height:62vh;margin:0 auto 14px;border:1px solid #c4c6d1}.ak-export-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ak-export-buttons button,.ak-export-buttons a{display:inline-flex;align-items:center;justify-content:center;min-width:140px;padding:10px 14px;margin:0;border:1px solid #777f96;background:#555c74;color:white;text-decoration:none;font-size:12px;cursor:pointer}.ak-export-close{float:right!important;border:0!important;background:transparent!important;color:#555c74!important;font-size:22px!important;min-width:0!important;padding:0!important}</style>
 </head>
 <body>
 <div class="wrap">
 <a class="back" href="https://milk-tools.com/">← みるくの診断・ツール置き場へ</a>
 
 <header class="header">
-  <div class="seal">暁</div>
+  <div class="seal">追加審査</div>
   <div class="kicker">非公式・本丸個体追加観測</div>
   <h1>刀剣男士個体観測・追加審査《暁》</h1>
   <p class="sub">通常の個体観測では表面化しにくい、対象個体の別側面および霊的性質について追加観測を行います。本審査は異常化・危険性を判定するものではありません。</p>
-  <span class="unofficial">UNOFFICIAL FAN-MADE / WORKING PROTOTYPE v0.2</span>
-  <div class="notice"><strong>試作版</strong><br>質問は《黄昏》と共通の内容に更新済み。結果Aの10分類配点と側面数の共通計算を実装しています。結果文と同点処理は引き続き調整中です。</div>
+  <span class="unofficial">UNOFFICIAL FAN-MADE / ver.1.0</span>
 </header>
 
 <section class="panel input-panel">
-<div class="section-code">AKATSUKI FILE 01 / SUBJECT DATA</div><h2>追加審査対象</h2>
+<div class="section-code">FILE 01 / SUBJECT DATA</div><h2>追加審査対象</h2>
 <p class="lead">「刀剣男士個体観測」の結果と、対象個体についての追加情報を入力してください。</p>
-<div class="field"><label for="formalName">刀剣名</label><input id="formalName" type="text" maxlength="40" placeholder="例：歌仙兼定"><div class="field-note">結果画面に表示する名前です。</div></div>
+<div class="field"><label for="formalName">刀剣名</label><input id="formalName" type="text" maxlength="40" placeholder="例：和泉守兼定"><div class="field-note">結果画面に表示する名前です。</div></div>
 <div class="exam-block"><div class="section-code">PREVIOUS OBSERVATION / REQUIRED</div><div class="question-label">個体観測結果</div><p class="lead" style="margin-bottom:14px">まだ個体観測を行っていない場合：<a href="https://milk-tools.com/">個体観測へ</a></p><div class="field" style="margin-bottom:14px"><label for="masterTendency">対主傾向</label><select id="masterTendency"><option value="">選択してください</option><option value="affectionate">愛情型</option><option value="reverent">敬愛型</option><option value="protective">保護型</option><option value="thoughtful">思慮型</option><option value="partner">相棒型</option><option value="dagger">懐剣型</option><option value="leading">先導型</option><option value="independent">自立型</option><option value="service">奉仕型</option><option value="free">自在型</option></select></div><div class="binary-row"><div class="field"><label for="emotion">情緒</label><input id="emotion" type="number" min="0" max="100" step="1" placeholder="0～100"></div><div class="field"><label for="divinity">神性</label><input id="divinity" type="number" min="0" max="100" step="1" placeholder="0～100"></div><div class="field"><label for="fluctuation">存在の揺らぎ</label><input id="fluctuation" type="number" min="0" max="100" step="1" placeholder="0～100"></div></div></div>
 <div class="exam-block"><div class="question-label">本丸での位置づけ <span class="question-hint">該当するものをすべて</span></div><div class="binary-row">
 <div class="binary-card"><label><input type="checkbox" id="isStarter"> 初期刀である</label></div><div class="binary-card"><label><input type="checkbox" id="isAttendant"> 現在の近侍である</label></div><div class="binary-card"><label><input type="checkbox" id="isSpecial"> 特別な一振りである</label><small>恋愛に限らず、あなた自身の感覚で選択してください。</small></div>
@@ -170,7 +171,7 @@ button:hover{filter:brightness(1.08)}#error{min-height:18px;margin-top:12px;text
 <label class="choice-option"><input type="radio" name="material" value="none"><span>資料なし</span></label><label class="choice-option"><input type="radio" name="material" value="personal"><span>私物</span></label><label class="choice-option"><input type="radio" name="material" value="battle"><span>装束（戦闘）</span></label><label class="choice-option"><input type="radio" name="material" value="duty"><span>装束（内番）</span></label><label class="choice-option"><input type="radio" name="material" value="accessory"><span>装身具</span></label><label class="choice-option"><input type="radio" name="material" value="treasure"><span>宝物</span></label><label class="choice-option"><input type="radio" name="material" value="observe"><span>観測札</span></label><label class="choice-option"><input type="radio" name="material" value="precision"><span>精密観測札</span></label>
 </div><div class="material-note">追加資料の提出は任意です。資料を提出しない場合でも、追加審査を行うことができます。</div></div>
 
-<div class="exam-block"><div class="section-code">ADDITIONAL FILE 02 / SUPPLEMENTARY DATA</div><h2>追加情報</h2><div class="question-label">あなたと対象の関係性にもっとも近いものをお答えください</div><div class="choice-options">
+<div class="exam-block"><div class="section-code">FILE 02 / SUPPLEMENTARY DATA</div><h2>追加情報</h2><div class="question-label">あなたと対象の関係性にもっとも近いものをお答えください</div><div class="choice-options">
 <label class="choice-option"><input type="radio" name="relation" value="master"><span>主従</span></label><label class="choice-option"><input type="radio" name="relation" value="friend"><span>友人</span></label><label class="choice-option"><input type="radio" name="relation" value="comrade"><span>戦友</span></label><label class="choice-option"><input type="radio" name="relation" value="bestfriend"><span>親友</span></label><label class="choice-option"><input type="radio" name="relation" value="partner"><span>恋人・配偶者</span></label><label class="choice-option"><input type="radio" name="relation" value="buddy"><span>相棒</span></label><label class="choice-option"><input type="radio" name="relation" value="sibling"><span>兄弟・姉妹</span></label><label class="choice-option"><input type="radio" name="relation" value="work"><span>上司・部下・同僚</span></label><label class="choice-option"><input type="radio" name="relation" value="mentor"><span>師弟</span></label><label class="choice-option"><input type="radio" name="relation" value="other"><span>その他</span></label>
 </div>
 </div>
@@ -184,23 +185,23 @@ button:hover{filter:brightness(1.08)}#error{min-height:18px;margin-top:12px;text
 </div><div class="other-wrap" id="faultOther"><input class="other-input" type="text" maxlength="50" placeholder="対象の欠点を入力（「なし」でも可）"></div>
 
 </div>
-<div class="actions"><button type="button" id="run">追加審査《暁》を開始する</button></div><div id="error"></div>
-<div class="dev-note"><strong>試作版：</strong>結果Aの10分類配点と、前作《黄昏》と共通の側面数計算を実装しています。神性・情緒の結果A補正と同点処理を適用しています。</div>
+<div class="actions"><button type="button" id="run">追加審査を開始する</button></div><div id="error"></div>
 </section>
 <section class="panel result-panel" id="resultPanel">
-<div class="result-report-banner"><div class="result-report-kicker">顕現個体追加審査</div><div class="result-name result-report-heading">審査対象：<span id="resultName"></span></div></div>
+<div class="result-report-banner"><div class="result-report-kicker">顕現個体追加審査</div><div class="result-name result-report-heading"><span class="result-subject-label">審査対象：</span><span id="resultName"></span></div></div>
 <div class="safety-verdict" role="status"><div class="safety-verdict-main"><span class="safety-label">危険な側面の兆候</span><span class="safety-divider" aria-hidden="true"></span><span class="safety-value">なし</span></div><span class="safety-note">本審査は安全な側面の観測を目的としています。</span></div>
 <div class="result-head"><div class="main-caption">確認された側面のうち、最も表出しやすい側面</div><div class="main-type" id="formResult"></div><div class="result-a-short" id="observationText"></div></div>
-<div class="result-summary-card"><div class="result-summary-label">ADDITIONAL OBSERVATION SUMMARY</div><div class="result-summary-text" id="observationLongText"></div></div>
+<div class="result-summary-card"><div class="result-summary-label">ADDITIONAL EXAM SUMMARY</div><div class="result-summary-text" id="observationLongText"></div></div>
 <div id="secondaryBox" class="secondary-aspect-card" style="display:none"><div class="secondary-aspect-label">次点で表出しやすい側面</div><div id="secondaryAspectList"></div></div>
+<div id="otherBox" class="secondary-aspect-card" style="display:none"><div class="secondary-aspect-label">その他の側面</div><div id="otherName" class="secondary-aspect-name"></div><div id="otherDesc" class="secondary-aspect-description"></div></div>
 <div class="result-grid">
-<div class="result-card aspect-card"><h3>側面観測</h3><div class="aspect-count-line"><span>現在確認されている側面数</span><span class="aspect-count-number" id="aspectCount"></span><span class="aspect-count-unit">側面</span></div><div class="aspect-note">※審神者が日常的に認識している対象個体の通常時の在り方は、この数に含まれません。</div><div class="reference-links"><a href="akatsuki_aspects_reference_v0_7_fulltext_summaries.html" target="_blank" rel="noopener">共通基礎資料｜「側面」について</a></div></div>
+<div class="result-card aspect-card"><h3>側面観測</h3><div class="aspect-count-line"><span>現在確認されている側面数</span><span class="aspect-count-number" id="aspectCount"></span><span class="aspect-count-unit">側面</span></div><div class="aspect-note">※審神者が日常的に認識している対象個体の通常時の在り方は、この数に含まれません。</div><div class="reference-links"><a href="./supplement.html" target="_blank" rel="noopener">共通基礎資料｜「側面」について</a></div></div>
 
 </div>
-<div class="result-actions"><div class="save-share-heading">審査結果を保存・共有</div><button type="button" id="saveResultButton">結果画像を保存</button><button type="button" id="saveDetailButton" class="secondary-action">詳細記録を保存</button><button type="button" id="shareButton" class="secondary-action">Xで結果をシェア</button><div class="export-status" id="exportStatus"></div><div class="save-share-guidance">投稿用の結果画像・シェア文には「刀剣名」を使用します。詳細記録には入力した観測情報をすべて保存します。<br><strong>詳細記録には、対象となる刀剣男士および本丸内の詳細な情報が含まれます。公開・共有の際は、取り扱いにご注意ください。</strong></div><div class="handling-notice"><strong>追加審査結果の取り扱いについて</strong><br>追加審査の特性上、刀剣名はシェア文に含まれません。必要に応じて、結果画像を添付してください。<br>審査結果の取り扱いには十分に注意してください。</div></div>
+<div class="result-actions"><div class="save-share-heading">審査結果を保存・共有</div><button type="button" id="saveResultButton">結果画像を保存</button><button type="button" id="saveDetailButton" class="secondary-action">詳細記録を保存</button><button type="button" id="shareButton" class="secondary-action">Xで結果をシェア</button><div class="export-status" id="exportStatus"></div><div class="save-share-guidance">投稿用の結果画像・シェア文には「刀剣名」を使用します。詳細記録には入力した観測情報をすべて保存します。<br><strong>詳細記録には、対象となる刀剣男士および本丸内の詳細な情報が含まれます。公開・共有の際は、取り扱いにご注意ください。</strong></div><div class="handling-notice"><strong>追加審査結果の取り扱いについて</strong><br>シェア文には刀剣名・主要側面・確認側面数・危険な側面の兆候が含まれます。次点やその他の側面を共有する場合は、結果画像を添付してください。<br>審査結果の取り扱いには十分に注意してください。</div></div>
 </section>
 <div class="disclaimer"><strong>ご利用にあたって</strong><br>この診断は『刀剣乱舞ONLINE』を題材にした非公式のファンメイド・二次創作補助ツールです。公式の設定・見解とは一切関係ありません。診断結果は、二次創作や想像を広げるきっかけのひとつとしてお楽しみください。</div>
-<div class="footer">UNOFFICIAL FAN-MADE / TOUKEN INDIVIDUAL OBSERVATION / AKATSUKI</div>
+<div class="footer">UNOFFICIAL FAN-MADE / INDIVIDUAL MANIFESTATION ADDITIONAL EXAM</div>
 </div>
 
 <script>
@@ -249,8 +250,8 @@ const $=s=>document.querySelector(s);
 function checked(name){return document.querySelector('input[name="'+name+'"]:checked')?.value||null}
 function prevValue(id){return Number(document.getElementById(id).value)}
 const AK_NAMES={spirit:'分霊：霊体型',animal:'分霊：動物型',incomplete:'分霊：不完全型',appearance:'変化：外見',inner:'変化：内面',yoso:'変化：妖素',alternate:'変化：異聞',reverse:'反転',normal:'通常側面',divine:'神霊'};
-const AK_SHORT_DESCRIPTIONS={"通常側面": "日常的に自然な範囲で切り替えている側面が優勢で、特殊な分類の側面が表れにくい状態。", "分霊：霊体型": "霊力が集まって生じた、実体を持たない分霊。光や火の玉のように見えることもあり、霊的な感覚を持たない者には認識されない場合もある。", "分霊：動物型": "霊力によって動物の姿を取った分霊。犬や猫などが多いが、大型あるいは獰猛な動物として現れる可能性もある。", "分霊：不完全型": "人の姿を取るだけの霊力を持ちながら、元となった刀剣男士の姿を完全には再現できていない分霊。", "変化：外見": "存在の揺らぎによって霊力の巡りが変化し、外見に通常とは異なる特徴が現れる側面。", "変化：内面": "存在の揺らぎが精神や思考に影響し、普段は表に出さない感情や性質が顕著に現れる側面。", "変化：妖素": "存在の揺らぎを補うように、人ならざる存在の特徴を一時的に取り込む側面。", "変化：異聞": "現在の顕現とは異なる時代、来歴、逸話、解釈に基づく姿が表出する側面。", "反転": "存在の揺らぎによって霊力が大きく変動し、本人が持つ性質の一部が反対の方向へ変化する側面。", "神霊": "刀剣男士の持つ神霊的な性質が、通常時より顕著に表出する側面。"};
-const AK_LONG_DESCRIPTIONS={"通常側面":"対象個体には複数の側面が存在しますが、特殊な変化よりも、日常的に見せている自然な側面が優勢です。通常側面が優勢であることと側面の数に相関は認められておらず、相手や状況によって多彩な顔を見せることもあります。通常側面が優勢だと判定されたからといって、他の特殊な側面が存在しないわけではありません。","分霊：霊体型":"対象個体の霊力から、実体を持たない小さな分霊が生じる可能性があります。人魂や鬼火、光の塊のような姿をとることが多く、見る者の霊的な感覚によっては認識できない場合もあります。人形やぬいぐるみなどの依り代を与えることで、安定した状態を保てると考えられます。","分霊：動物型":"対象個体の霊力から、動物の姿をした分霊が生じる可能性があります。犬や猫などの身近な動物が多く、毛並みや瞳の色には元の刀剣男士の特徴が反映されることがあります。ただし、大型動物や獰猛な動物として現れる事例もあり、その姿や性質に応じた対応が必要です。","分霊：不完全型":"対象個体の姿を不完全に再現した、人型の分霊が生じる可能性があります。元の刀剣男士より幼い姿や、小さな体格で現れることが多く、手のひらに収まるほどの事例も確認されています。潜在的な危険性は指摘されていますが、現行の政府基準では危険な側面には分類されません。","変化：外見":"存在の揺らぎが霊力の巡りに影響し、対象個体の外見に変化が現れる側面です。髪型や髪色、戦装束などの軽微な変化から、体格や性別そのものが変わる事例まで確認されています。ただし、変化の規模にかかわらず、本人の意識や記憶、内面にはほとんど影響がありません。","変化：内面":"普段は表に出さない感情や思考、本人も自覚していない性質などが、強く表出する側面です。些細な不満が大きく現れることもあれば、隠していた感謝や好意が明らかになる場合もあります。新しい人格や感情が生まれるわけではなく、もともと本人の内側に存在するものが強調、誇張されて現れます。","変化：妖素":"存在の揺らぎを補うため、対象個体が人ならざる存在の要素を一時的に取り込む側面です。動物の耳や尾が現れる程度の変化から、妖怪や伝承上の存在に近い姿や性質を示す事例まであります。外見が怪異に近づいたとしても、それだけで危険な状態にあるとは判断されません。","変化：異聞":"現在の顕現とは異なる時代や来歴、逸話、解釈に基づく姿が表出する側面です。装束や装備だけでなく、口調や物事の捉え方まで変化することがあります。別人のように見えても、あくまで同一の刀剣男士が持つ別の可能性であり、その由来を本人も把握していない場合があります。","反転":"存在の揺らぎによって、対象個体が持つ性質の一部が反対の方向へ変化する側面です。普段は物静かな刀剣男士が饒舌になるなど、性格や言動に変化が現れるほか、髪色や戦装束などの外見が変化する場合もあります。内面と外見のどちらか、あるいは両方が反転しますが、その条件は判明していません。","神霊":"対象個体が本来持つ神霊的な性質が、通常時より強く表出する側面です。神性や能力が大きく高まり、外見にも神々しい変化が現れることがあります。一方、姿がまったく変わらない事例や、ただ光り輝き続ける事例も存在します。刀剣男士としての存在は維持されており、完全な神へ変質したことを意味するものではありません。"};
+const AK_SHORT_DESCRIPTIONS={"通常側面": "日常的に自然な範囲で切り替えている側面が優勢で、特殊な分類の側面が表れにくい状態。", "分霊：霊体型": "霊力が集まって生じた、実体を持たない分霊。霊的な感覚の持ち主には、光や火の玉のような形に見えることがある。", "分霊：動物型": "霊力によって動物の姿を取った分霊。犬や猫などが多いが、大型あるいは獰猛な動物として現れる可能性もある。", "分霊：不完全型": "人の姿を取るだけの霊力を持ちながら、元となった刀剣男士の姿を完全には再現できていない分霊。", "変化：外見": "存在の揺らぎによって霊力の巡りが変化し、外見に通常とは異なる特徴が現れる側面。", "変化：内面": "存在の揺らぎが精神や思考に影響し、普段は表に出さない感情や性質が顕著に現れる側面。", "変化：妖素": "存在の揺らぎを補うように、人ならざる存在の特徴を一時的に取り込む側面。", "変化：異聞": "現在の顕現とは異なる時代、来歴、逸話、解釈に基づく姿が表出する側面。", "反転": "存在の揺らぎによって霊力が大きく変動し、本人が持つ性質の一部が逆方向へ変化する側面。", "神霊": "刀剣男士の持つ神霊的な性質が、通常時より顕著に表出する側面。"};
+const AK_LONG_DESCRIPTIONS={"通常側面":"対象個体には複数の側面が存在しますが、特殊な変化よりも、日常的に見せている自然な側面が優勢です。通常側面が優勢であることと側面の数に相関は認められておらず、相手や状況によって多彩な顔を見せることもあります。通常側面が優勢だと判定されたからといって、他の特殊な側面が存在しないわけではありません。","分霊：霊体型":"対象個体の霊力から、実体を持たない小さな分霊が生じる可能性があります。人魂や鬼火、光の塊のような姿をとることが多く、見る者の霊的な感覚によっては認識できない場合もあります。人形やぬいぐるみなどの依り代を与えることで、安定した状態を保てると考えられます。","分霊：動物型":"対象個体の霊力から、動物の姿をした分霊が生じる可能性があります。犬や猫などの身近な動物が多く、毛並みや瞳の色には元の刀剣男士の特徴が反映されることがあります。ただし、大型動物や獰猛な動物として現れる事例もあり、その姿や性質に応じた対応が必要です。","分霊：不完全型":"対象個体の姿を不完全に再現した、人型の分霊が生じる可能性があります。元の刀剣男士より幼い姿や、小さな体格で現れることが多く、手のひらに収まるほどの事例も確認されています。潜在的な危険性は指摘されていますが、現行の政府基準では危険な側面には分類されません。","変化：外見":"存在の揺らぎが霊力の巡りに影響し、対象個体の外見に変化が現れる側面です。髪型や髪色、戦装束などの軽微な変化から、体格や性別そのものが変わる事例まで確認されています。ただし、変化の規模にかかわらず、本人の意識や記憶、内面そのものに変化は生じません。","変化：内面":"普段は表に出さない感情や思考、本人も自覚していない性質などが、強く表出する側面です。些細な不満が大きく現れることもあれば、隠していた感謝や好意が明らかになる場合もあります。新しい人格や感情が生まれるわけではなく、もともと本人の内側に存在するものが強調、誇張されて現れます。","変化：妖素":"存在の揺らぎを補うため、対象個体が人ならざる存在の要素を一時的に取り込む側面です。動物の耳や尾が現れる程度の変化から、妖怪や伝承上の存在に近い姿や性質を示す事例まであります。外見が怪異に近づいたとしても、それだけで危険な状態にあるとは判断されません。","変化：異聞":"現在の顕現とは異なる時代や来歴、逸話、解釈に基づく姿が表出する側面です。装束や装備だけでなく、口調や物事の捉え方まで変化することがあります。別人のように見えても、あくまで同一の刀剣男士が持つ別の可能性であり、その由来を本人も把握していない場合があります。","反転":"存在の揺らぎによって、対象個体が持つ性質の一部が反対の方向へ変化する側面です。普段は物静かな刀剣男士が饒舌になるなど、性格や言動に変化が現れるほか、髪色や戦装束などの外見が変化する場合もあります。内面と外見のどちらか、あるいは両方が反転しますが、その条件は判明していません。","神霊":"対象個体が本来持つ神霊的な性質が、通常時より強く表出する側面です。神性や能力が大きく高まり、外見にも神々しい変化が現れることがあります。一方、姿がまったく変わらない事例や、ただ光り輝き続ける事例も存在します。刀剣男士としての存在は維持されており、完全な神へ変質したことを意味するものではありません。"};
 const AK_PREV={
  affectionate:['yoso','appearance'],reverent:['incomplete','reverse'],protective:['appearance','divine'],thoughtful:['divine','inner'],partner:['reverse','animal'],dagger:['inner','incomplete'],leading:['alternate','spirit'],independent:['spirit','yoso'],service:['normal','alternate'],free:['animal','normal']
 };
@@ -290,9 +291,8 @@ function computeAkatsuki(material,relation,appeal,fault){
   candidates=tied.filter(k=>k!==(preferred==='yoso'?'divine':'yoso'));
  }
  const main=priority.find(k=>candidates.includes(k))||candidates[0];
- const second=Math.max(...AK_ORDER.filter(k=>k!==main).map(k=>scores[k]));
- const secondary=(max-second<=1)?[...AK_ORDER.filter(k=>k!==main&&scores[k]===second)].sort((a,b)=>{const ai=priority.indexOf(a),bi=priority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||AK_ORDER.indexOf(a)-AK_ORDER.indexOf(b)}).slice(0,1):[];
- return {main,secondary,provisionalTie:false,scores};
+ const ranked=AK_ORDER.filter(k=>k!==main).sort((a,b)=>scores[b]-scores[a]||(priority.indexOf(a)<0?999:priority.indexOf(a))-(priority.indexOf(b)<0?999:priority.indexOf(b))||AK_ORDER.indexOf(a)-AK_ORDER.indexOf(b));
+ return {main,secondary:ranked.slice(0,1),other:ranked[1],provisionalTie:false,scores};
 }
 function validNum(id){const raw=$(id).value.trim();return raw!==''&&Number.isInteger(Number(raw))&&Number(raw)>=0&&Number(raw)<=100}
 for(const group of ['appeal','fault']){
@@ -313,33 +313,110 @@ $('#run').addEventListener('click',()=>{
  $('#aspectCount').textContent=String(count);
  $('#secondaryBox').style.display=ak.secondary.length?'block':'none';
  $('#secondaryAspectList').replaceChildren(...ak.secondary.slice(0,1).map(k=>{const item=document.createElement('div');item.className='secondary-aspect-item';const title=document.createElement('div');title.className='secondary-aspect-name';title.textContent=AK_NAMES[k];const desc=document.createElement('div');desc.className='secondary-aspect-description';desc.textContent=AK_SHORT_DESCRIPTIONS[AK_NAMES[k]]||'';item.append(title,desc);return item;}));
+ $('#otherBox').style.display=count>=3?'block':'none';
+ $('#otherName').textContent=AK_NAMES[ak.other];$('#otherDesc').textContent=AK_SHORT_DESCRIPTIONS[AK_NAMES[ak.other]]||'';
  $('#observationText').textContent=AK_SHORT_DESCRIPTIONS[AK_NAMES[ak.main]]||'結果Aの説明は調整中です。';
  $('#observationLongText').textContent=AK_LONG_DESCRIPTIONS[AK_NAMES[ak.main]]||'';
-  window.akatsukiLastResult={name,aspect:AK_NAMES[ak.main],count,description:$('#observationLongText').textContent,secondary:ak.secondary.slice(0,1).map(k=>AK_NAMES[k]),provisionalTie:ak.provisionalTie};
+  window.akatsukiLastResult={name,aspect:AK_NAMES[ak.main],count,description:$('#observationLongText').textContent,shortDescription:$('#observationText').textContent,secondary:ak.secondary.slice(0,1).map(k=>AK_NAMES[k]),other:count>=3?AK_NAMES[ak.other]:null,provisionalTie:ak.provisionalTie,inputs:[['刀剣名',name],['対主傾向',$('#masterTendency').selectedOptions[0].textContent],['情緒',$('#emotion').value],['神性',$('#divinity').value],['存在の揺らぎ',$('#fluctuation').value],['初期刀',$('#isStarter').checked?'該当':'非該当'],['現在の近侍',$('#isAttendant').checked?'該当':'非該当'],['特別な一振り',$('#isSpecial').checked?'該当':'非該当'],['事前提出資料',document.querySelector('input[name=material]:checked')?.closest('label')?.innerText.trim()||''],['関係性',document.querySelector('input[name=relation]:checked')?.closest('label')?.innerText.trim()||''],['魅力',appeal==='other'?($('#appealOther input')?.value||'その他'):document.querySelector('input[name=appeal]:checked')?.closest('label')?.innerText.trim()||''],['欠点',fault==='other'?($('#faultOther input')?.value||'その他'):document.querySelector('input[name=fault]:checked')?.closest('label')?.innerText.trim()||'']]};
  $('#resultPanel').classList.add('show');$('#resultPanel').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
-// Export prototype: no external libraries required; both image types are generated locally.
-function akDownloadCanvas(canvas,filename){canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/png')}
-function akImage(detailed){
- const r=window.akatsukiLastResult,c=document.createElement('canvas');c.width=1200;c.height=detailed?1530:1230;const x=c.getContext('2d');
- const serif='"Yu Mincho","Hiragino Mincho ProN",serif';
- x.fillStyle='#e1e4ea';x.fillRect(0,0,c.width,c.height);x.fillStyle='#f8f8f5';x.fillRect(60,58,1080,c.height-116);x.strokeStyle='#aeb4c0';x.lineWidth=2;x.strokeRect(60,58,1080,c.height-116);
- x.fillStyle='#4b5267';x.fillRect(60,58,1080,9);x.textAlign='center';x.fillStyle='#666f82';x.font='24px '+serif;x.fillText('非公式・刀剣男士個体観測｜追加審査《暁》',600,146);
- x.font='bold 36px '+serif;x.fillStyle='#343b4c';x.fillText(r.name,600,225);
- x.font='22px '+serif;x.fillStyle='#707786';x.fillText('確認された側面のうち、最も表出しやすい側面',600,286);
- x.font='bold 62px '+serif;x.fillStyle='#353d50';x.fillText(r.aspect,600,388);
- x.strokeStyle='#c5c9d2';x.beginPath();x.moveTo(130,435);x.lineTo(1070,435);x.stroke();
- x.textAlign='left';x.font='26px '+serif;x.fillStyle='#626b7c';x.fillText('危険な側面の兆候',145,520);x.font='bold 43px '+serif;x.fillStyle='#343b4c';x.fillText('なし',145,580);
- x.font='26px '+serif;x.fillStyle='#626b7c';x.fillText('現在確認されている側面数',145,685);x.font='bold 43px '+serif;x.fillStyle='#343b4c';x.fillText(r.count+' 側面',145,745);
- x.font='22px '+serif;x.fillStyle='#5f6676';x.fillText('※通常時の在り方は側面数に含みません。',145,810);
- if(detailed){x.font='bold 27px '+serif;x.fillStyle='#414b60';x.fillText('結果A｜観測記録',145,908);akWrap(x,r.description,145,962,910,34,24);if(r.secondary.length){x.font='21px '+serif;x.fillText('次点で表出しやすい側面：'+r.secondary.join('／'),145,1320)}}
- x.textAlign='center';x.font='19px '+serif;x.fillStyle='#777f8c';x.fillText('UNOFFICIAL FAN-MADE / WORKING PROTOTYPE',600,c.height-115);return c;
+// 個体観測と共通のCanvas PNG保存方式。画像内容は《暁》専用。
+function akFont(n,bold=false){return `${bold?'bold ':''}${n}px "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif`}
+function akWrap(ctx,text,x,y,width,line=31){let cur='',lines=[];for(const ch of String(text)){if(ctx.measureText(cur+ch).width>width&&cur){lines.push(cur);cur=ch}else cur+=ch}if(cur)lines.push(cur);for(const t of lines){ctx.fillText(t,x,y);y+=line}return y}
+function akSafeName(t){return (t||'touken').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40)}
+let akExportUrl='';
+function akTouch(){return (navigator.maxTouchPoints||0)>0||(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)}
+function akCloseModal(){const m=document.getElementById('akExportModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');if(akExportUrl){URL.revokeObjectURL(akExportUrl);akExportUrl=''}}
+function akShowModal(blob,name){const m=document.getElementById('akExportModal');if(akExportUrl)URL.revokeObjectURL(akExportUrl);akExportUrl=URL.createObjectURL(blob);document.getElementById('akExportPreview').src=akExportUrl;const a=document.getElementById('akExportDownload');a.href=akExportUrl;a.download=name;const share=document.getElementById('akExportShare');const file=new File([blob],name,{type:'image/png'});const can=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));share.style.display=can?'inline-flex':'none';share.onclick=async()=>{try{await navigator.share({files:[file],title:'刀剣男士個体観測・追加審査《暁》'})}catch(e){if(e.name!=='AbortError')console.warn(e)}};m.classList.add('open');m.setAttribute('aria-hidden','false')}
+function akDownloadCanvas(c,name){c.toBlob(blob=>{if(!blob){document.getElementById('exportStatus').textContent='画像の生成に失敗しました。';return}if(akTouch()){akShowModal(blob,name);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/png')}
+
+// 投稿用保存画像（1200 × 1660）。詳細記録の描画処理とは独立。
+function akPostingImage(){
+ const r=window.akatsukiLastResult,c=document.createElement('canvas');c.width=1200;c.height=1660;
+ const x=c.getContext('2d');
+ const box=(a,b,w,h,fill,stroke)=>{x.fillStyle=fill;x.fillRect(a,b,w,h);x.strokeStyle=stroke;x.strokeRect(a,b,w,h)};
+ const line=(y)=>{x.strokeStyle='#c8cad5';x.beginPath();x.moveTo(100,y);x.lineTo(1100,y);x.stroke()};
+ const txt=(t,a,b,n,color,bold=false,maxWidth)=>{x.font=akFont(n,bold);x.fillStyle=color;if(maxWidth)x.fillText(t,a,b,maxWidth);else x.fillText(t,a,b)};
+ // 横幅を計測して折り返し、句読点を行頭に残さない。
+ const wrap=(t,a,b,w,n,leading,color)=>{
+  x.font=akFont(n);x.fillStyle=color;
+  const chars=Array.from(String(t||''));let cur='';
+  for(const ch of chars){
+   if(cur&&x.measureText(cur+ch).width>w){
+    if('、。）」』】！？：；'.includes(ch)&&cur.length>1){const prev=cur.slice(-1);cur=cur.slice(0,-1);x.fillText(cur,a,b);cur=prev+ch}
+    else{x.fillText(cur,a,b);cur=ch}
+    b+=leading;
+   }else cur+=ch;
+  }
+  if(cur){x.fillText(cur,a,b);b+=leading}
+  return b;
+ };
+ x.lineWidth=2;x.fillStyle='#e7e8ed';x.fillRect(0,0,1200,1660);
+ box(58,55,1084,1550,'#fafaf8','#a8aab8');
+ x.fillStyle='#555c74';x.fillRect(58,55,1084,11);
+ x.textAlign='left';x.fillStyle='#778095';x.font='22px Arial';x.fillText('TOUKEN INDIVIDUAL ADDITIONAL EXAM',100,119);
+ txt('顕現個体追加審査',100,181,39,'#384156',true);
+ x.textAlign='right';txt('審査対象',1090,119,18,'#657086');
+ let ns=36;x.font=akFont(ns,true);while(x.measureText(r.name).width>430&&ns>22){ns-=1;x.font=akFont(ns,true)}
+ txt(r.name,1090,176,ns,'#384156',true,430);x.textAlign='left';
+ line(235);
+ box(100,270,1000,127,'#f5f5f5','#c7c8d2');
+ txt('危険な側面の兆候',130,313,22,'#646d82');
+ txt('なし',130,367,40,'#384257',true);
+ const compact=!!r.other;
+ box(100,433,1000,compact?420:543,'#eeedf3','#b9bbc9');
+ txt('確認された側面のうち、最も表出しやすい側面',130,483,23,'#6a7285');
+ txt(r.aspect,130,570,66,'#354058',true,940);
+ wrap(r.description,130,compact?625:650,940,29,compact?40:48,'#5c6579');
+ box(100,compact?875:1013,1000,compact?110:143,'#eeedf3','#c8c9d3');
+ txt('側面観測',130,compact?910:1060,24,'#59647a');
+ txt('現在確認されている側面数',130,compact?955:1116,24,'#59647a');
+ txt(r.count+' 側面',525,compact?959:1120,39,'#354058',true);
+ if(r.secondary.length){
+  txt('次点で表出しやすい側面',110,compact?1045:1236,23,'#657087');
+  txt(r.secondary[0],110,compact?1090:1293,37,'#414a60',true);
+  wrap(AK_SHORT_DESCRIPTIONS[r.secondary[0]]||'',110,compact?1127:1336,980,25,compact?34:40,'#5c6579');
+ }
+ if(compact){txt('その他の側面',110,1230,23,'#657087');txt(r.other,110,1275,37,'#414a60',true);wrap(AK_SHORT_DESCRIPTIONS[r.other]||'',110,1312,980,25,34,'#5c6579');}
+ line(1400);
+ txt('本審査は安全な側面の観測を目的としています。',110,1446,22,'#647084');
+ txt('※通常時の在り方は確認された側面数に含みません。',110,1486,19,'#647084');
+ x.fillStyle='#858a9b';x.font='16px Arial';x.fillText('UNOFFICIAL FAN-MADE',100,1573);x.textAlign='right';x.fillText('ADDITIONAL EXAM RECORD',1100,1573);
+ return c;
 }
-function akWrap(ctx,text,left,top,maxWidth,lineHeight,fontSize){ctx.font=fontSize+'px "Yu Mincho",serif';let line='',y=top;for(const char of text){if(ctx.measureText(line+char).width>maxWidth){ctx.fillText(line,left,y);y+=lineHeight;line=char}else line+=char}if(line)ctx.fillText(line,left,y)}
-document.getElementById('saveResultButton').addEventListener('click',()=>{if(!window.akatsukiLastResult)return;akDownloadCanvas(akImage(false),'暁_結果.png');document.getElementById('exportStatus').textContent='結果画像を作成しました。'});
-document.getElementById('saveDetailButton').addEventListener('click',()=>{if(!window.akatsukiLastResult)return;akDownloadCanvas(akImage(true),'暁_詳細記録.png');document.getElementById('exportStatus').textContent='詳細記録画像を作成しました。'});
-document.getElementById('shareButton').addEventListener('click',()=>{if(!window.akatsukiLastResult)return;const r=window.akatsukiLastResult;const text='刀剣男士個体観測・追加審査《暁》\n刀剣名：'+r.name+'\n結果A：'+r.aspect+'\n危険な側面の兆候：なし\n#刀剣男士個体観測';window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank','noopener')});
+
+function akImage(detailed){
+ if(!detailed)return akPostingImage();
+ const r=window.akatsukiLastResult,c=document.createElement('canvas');c.width=1200;c.height=2050;const x=c.getContext('2d');
+ x.fillStyle='#e7e8ed';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fafaf8';x.fillRect(58,55,1084,c.height-110);x.strokeStyle='#a8aab8';x.lineWidth=2;x.strokeRect(58,55,1084,c.height-110);x.fillStyle='#555c74';x.fillRect(58,55,1084,11);
+ x.textAlign='left';x.fillStyle='#778095';x.font='19px Arial';x.fillText(detailed?'TOUKEN INDIVIDUAL DETAILED ADDITIONAL EXAM':'TOUKEN INDIVIDUAL ADDITIONAL EXAM',100,119);
+ x.fillStyle='#384156';x.font=akFont(39,true);x.fillText(detailed?'顕現個体追加審査・詳細記録':'顕現個体追加審査',100,181);
+ x.textAlign='right';x.fillStyle='#657086';x.font=akFont(18);x.fillText('審査対象',1090,119);x.font=akFont(31,true);let nameSize=31;while(x.measureText(r.name).width>430&&nameSize>18){nameSize-=2;x.font=akFont(nameSize,true)}x.fillText(r.name,1090,176);x.textAlign='left';
+ x.strokeStyle='#c8cad5';x.beginPath();x.moveTo(100,215);x.lineTo(1100,215);x.stroke();
+ x.fillStyle='#f0f0f4';x.fillRect(100,246,1000,120);x.strokeStyle='#c7c8d2';x.strokeRect(100,246,1000,120);x.fillStyle='#646d82';x.font=akFont(22);x.fillText('危険な側面の兆候',127,293);x.fillStyle='#384257';x.font=akFont(40,true);x.fillText('なし',127,344);
+ x.fillStyle='#6a7285';x.font=akFont(20);x.fillText('確認された側面のうち、最も表出しやすい側面',110,423);x.fillStyle='#354058';x.font=akFont(52,true);x.fillText(r.aspect,110,496);
+ x.fillStyle='#5c6579';x.font=akFont(20);let y=akWrap(x,r.description,112,543,970,33);
+ y+=23;x.fillStyle='#f1f1f5';x.fillRect(100,y-30,1000,116);x.strokeStyle='#c8c9d3';x.strokeRect(100,y-30,1000,116);x.fillStyle='#59647a';x.font=akFont(22);x.fillText('側面観測',126,y+8);x.font=akFont(20);x.fillText('現在確認されている側面数',126,y+48);x.fillStyle='#354058';x.font=akFont(33,true);x.fillText(r.count+' 側面',465,y+52);y+=116;
+ if(r.secondary.length){x.fillStyle='#657087';x.font=akFont(19);x.fillText('次点で表出しやすい側面',110,y+25);x.fillStyle='#414a60';x.font=akFont(29,true);x.fillText(r.secondary[0],110,y+67);x.fillStyle='#5c6579';x.font=akFont(20);y=akWrap(x,AK_LONG_DESCRIPTIONS[r.secondary[0]]||'',112,y+105,970,33)+12}
+ if(r.other){x.fillStyle='#657087';x.font=akFont(19);x.fillText('その他の側面',110,y+15);x.fillStyle='#414a60';x.font=akFont(29,true);x.fillText(r.other,110,y+50);x.fillStyle='#5c6579';x.font=akFont(20);y=akWrap(x,AK_LONG_DESCRIPTIONS[r.other]||'',112,y+83,970,29)+8}
+ if(!detailed){x.fillStyle='#647084';x.font=akFont(20);x.fillText('本審査は安全な側面の観測を目的としています。',110,y+35);x.font=akFont(17);x.fillText('※通常時の在り方は確認された側面数に含みません。',110,y+78)}
+ else {
+  y=Math.max(y+22,950);x.fillStyle='#e8e9f0';x.fillRect(100,y,1000,46);x.fillStyle='#424d64';x.font=akFont(23,true);x.fillText('事前提出・観測情報',122,y+32);y+=85;
+  const rowHeight=r.other?32:43;
+  x.save();x.textBaseline='middle';
+  for(const [label,value] of r.inputs){x.fillStyle='#677186';x.font=akFont(17,true);x.fillText(label,125,y);x.fillStyle='#374258';x.font=akFont(18);x.fillText(String(value),405,y,675);x.strokeStyle='#e0e1e8';x.beginPath();x.moveTo(120,y+rowHeight/2);x.lineTo(1080,y+rowHeight/2);x.stroke();y+=rowHeight}
+  x.restore();
+  x.fillStyle='#727b8d';x.font=akFont(15);akWrap(x,'本記録には、対象となる刀剣男士および本丸内の詳細な情報が含まれます。公開・共有の際は、取り扱いにご注意ください。',100,1900,970,23);
+ }
+ x.fillStyle='#858a9b';x.font='16px Arial';x.fillText('UNOFFICIAL FAN-MADE',100,c.height-85);x.textAlign='right';x.fillText(detailed?'DETAILED ADDITIONAL EXAM RECORD':'ADDITIONAL EXAM RECORD',1100,c.height-85);
+ return c;
+}
+document.getElementById('saveResultButton').addEventListener('click',()=>{if(!window.akatsukiLastResult)return;akDownloadCanvas(akImage(false),'akatsuki_'+akSafeName(window.akatsukiLastResult.name)+'.png')});
+document.getElementById('saveDetailButton').addEventListener('click',()=>{if(!window.akatsukiLastResult)return;akDownloadCanvas(akImage(true),'akatsuki_detailed_'+akSafeName(window.akatsukiLastResult.name)+'.png')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')akCloseModal()});
+document.getElementById('shareButton').addEventListener('click',()=>{if(!window.akatsukiLastResult)return;const r=window.akatsukiLastResult;const aspect=r.aspect.replace(/^([^：]+)：(.+)$/,'$1（$2）');const text='【刀剣乱舞・非公式ファンメイド】個体観測の追加審査を行いました。\n\n審査対象：'+r.name+'\n主要側面：'+aspect+'\n確認側面数：'+r.count+'側面\n危険な側面の兆候：なし\n\n#非公式個体観測追加審査 https://milk-tools.com/diagnosis/akatsuki/';window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank','noopener')});
 </script>
+<div class="ak-export-modal" id="akExportModal" aria-hidden="true"><div class="ak-export-dialog" role="dialog" aria-modal="true" aria-label="画像を保存・共有"><button type="button" class="ak-export-close" onclick="akCloseModal()" aria-label="閉じる">×</button><h3>画像を保存・共有</h3><p>生成した画像です。端末やブラウザに合う方法で保存してください。</p><img id="akExportPreview" alt="生成した審査結果画像"><div class="ak-export-buttons"><button type="button" id="akExportShare">画像を共有</button><a id="akExportDownload" href="#" download>画像をダウンロード</a><button type="button" onclick="akCloseModal()">閉じる</button></div></div></div>
 </body>
 </html>
